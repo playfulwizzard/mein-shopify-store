@@ -1,0 +1,338 @@
+{
+  "global": {
+    "color": {
+      "midnight": {
+        "950": { "value": "#050E1A", "type": "color", "description": "Tiefster Dunkelton" },
+        "900": { "value": "#09192D", "type": "color", "description": "Core – primäre Dark Surface" },
+        "800": { "value": "#0D2440", "type": "color", "description": "Leicht aufgehellt" },
+        "700": { "value": "#1A3A5C", "type": "color", "description": "Mittel-dunkel" },
+        "600": { "value": "#2B5080", "type": "color", "description": "Dunkelblau" },
+        "500": { "value": "#3A6EA8", "type": "color", "description": "Blau-Mitte" },
+        "400": { "value": "#5A90C8", "type": "color", "description": "Hellblau" },
+        "300": { "value": "#8AB4DA", "type": "color", "description": "Sehr hell" },
+        "100": { "value": "#D0E2F0", "type": "color", "description": "Fast weiß" }
+      },
+      "violet": {
+        "950": { "value": "#1A1030", "type": "color", "description": "Tiefviolett" },
+        "900": { "value": "#2D2445", "type": "color", "description": "Sehr dunkel" },
+        "800": { "value": "#3D3260", "type": "color", "description": "Dunkelviolett" },
+        "700": { "value": "#4A3D72", "type": "color", "description": "Tief" },
+        "600": { "value": "#584980", "type": "color", "description": "Core – primärer Akzent" },
+        "500": { "value": "#6F5E98", "type": "color", "description": "Mitte" },
+        "400": { "value": "#8D7CB0", "type": "color", "description": "Hell" },
+        "300": { "value": "#A899C8", "type": "color", "description": "Pastell" },
+        "200": { "value": "#C4BCE0", "type": "color", "description": "Sehr hell" },
+        "100": { "value": "#D4CEEA", "type": "color", "description": "Fast weiß" }
+      },
+      "gold": {
+        "900": { "value": "#5C3D08", "type": "color", "description": "Dunkelstmöglich" },
+        "800": { "value": "#7B540F", "type": "color", "description": "Sehr dunkel" },
+        "700": { "value": "#BA8219", "type": "color", "description": "Core – dunkles Gold" },
+        "600": { "value": "#CC9420", "type": "color", "description": "Warm dunkel" },
+        "500": { "value": "#D9A123", "type": "color", "description": "Core – primäres Gold" },
+        "400": { "value": "#E8B840", "type": "color", "description": "Heller" },
+        "300": { "value": "#FFCE60", "type": "color", "description": "Core – helles Gold / CTA" },
+        "200": { "value": "#FFE099", "type": "color", "description": "Goldcreme" },
+        "100": { "value": "#FFF0CC", "type": "color", "description": "Sehr hell" },
+        "50":  { "value": "#FFF5D6", "type": "color", "description": "Kaum sichtbar" }
+      },
+      "lavender": {
+        "200": { "value": "#E8E6FF", "type": "color", "description": "Sichtbar" },
+        "100": { "value": "#F5F4FF", "type": "color", "description": "Core – helle Section-BG" },
+        "50":  { "value": "#FAFAFF", "type": "color", "description": "Core – Seitenhintergrund" }
+      },
+      "cream": {
+        "100": { "value": "#F5EDE0", "type": "color", "description": "Warm beige" },
+        "50":  { "value": "#FEFCFA", "type": "color", "description": "Core – warmweiß" }
+      },
+      "neutral": {
+        "900": { "value": "#111827", "type": "color" },
+        "800": { "value": "#1F2937", "type": "color" },
+        "700": { "value": "#374151", "type": "color" },
+        "600": { "value": "#4B5563", "type": "color" },
+        "500": { "value": "#6B7280", "type": "color" },
+        "400": { "value": "#9CA3AF", "type": "color" },
+        "300": { "value": "#D1D5DB", "type": "color" },
+        "200": { "value": "#E5E7EB", "type": "color" },
+        "100": { "value": "#F3F4F6", "type": "color" },
+        "50":  { "value": "#F9FAFB", "type": "color" }
+      },
+      "status": {
+        "success":       { "value": "#2D7A3E", "type": "color" },
+        "success-light": { "value": "#D1FAE5", "type": "color" },
+        "error":         { "value": "#C0392B", "type": "color" },
+        "error-light":   { "value": "#FEE2E2", "type": "color" },
+        "warning":       { "value": "#D97706", "type": "color" },
+        "warning-light": { "value": "#FEF3C7", "type": "color" }
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "display": { "value": "FONTSPRING DEMO - Arida Medium", "type": "fontFamilies", "description": "Headlines – Charakter & Persönlichkeit" },
+        "body":    { "value": "Wotfard", "type": "fontFamilies", "description": "Fließtext & UI" }
+      },
+      "fontWeight": {
+        "light":    { "value": "300", "type": "fontWeights" },
+        "regular":  { "value": "400", "type": "fontWeights" },
+        "medium":   { "value": "500", "type": "fontWeights" },
+        "semibold": { "value": "600", "type": "fontWeights" },
+        "bold":     { "value": "700", "type": "fontWeights" }
+      },
+      "fontSize": {
+        "overline": { "value": "11",  "type": "fontSizes", "description": "Badges, Uppercase Labels" },
+        "caption":  { "value": "12",  "type": "fontSizes", "description": "Bildtexte, Hints" },
+        "sm":       { "value": "14",  "type": "fontSizes", "description": "Sekundärtext" },
+        "base":     { "value": "16",  "type": "fontSizes", "description": "Standard Body" },
+        "lg":       { "value": "18",  "type": "fontSizes", "description": "Intro-Absätze" },
+        "xl":       { "value": "20",  "type": "fontSizes", "description": "H5" },
+        "2xl":      { "value": "24",  "type": "fontSizes", "description": "H4" },
+        "3xl":      { "value": "28",  "type": "fontSizes", "description": "H4 groß" },
+        "4xl":      { "value": "36",  "type": "fontSizes", "description": "H3" },
+        "5xl":      { "value": "48",  "type": "fontSizes", "description": "H2" },
+        "6xl":      { "value": "60",  "type": "fontSizes", "description": "H1" },
+        "7xl":      { "value": "72",  "type": "fontSizes", "description": "H1 groß" },
+        "display":  { "value": "96",  "type": "fontSizes", "description": "Display / Hero" }
+      },
+      "lineHeight": {
+        "none":    { "value": "1",    "type": "lineHeights" },
+        "tight":   { "value": "1.1",  "type": "lineHeights" },
+        "snug":    { "value": "1.25", "type": "lineHeights" },
+        "normal":  { "value": "1.4",  "type": "lineHeights" },
+        "relaxed": { "value": "1.65", "type": "lineHeights" },
+        "loose":   { "value": "1.75", "type": "lineHeights" }
+      },
+      "letterSpacing": {
+        "tighter": { "value": "-0.02em", "type": "letterSpacing", "description": "Display, H1" },
+        "tight":   { "value": "-0.01em", "type": "letterSpacing", "description": "H2, H3" },
+        "normal":  { "value": "0",       "type": "letterSpacing", "description": "Body" },
+        "wide":    { "value": "0.04em",  "type": "letterSpacing", "description": "Buttons" },
+        "wider":   { "value": "0.08em",  "type": "letterSpacing", "description": "Labels" },
+        "widest":  { "value": "0.12em",  "type": "letterSpacing", "description": "Overline / Badges" }
+      }
+    },
+    "spacing": {
+      "0":  { "value": "0",   "type": "spacing" },
+      "1":  { "value": "4",   "type": "spacing" },
+      "2":  { "value": "8",   "type": "spacing" },
+      "3":  { "value": "12",  "type": "spacing" },
+      "4":  { "value": "16",  "type": "spacing" },
+      "5":  { "value": "20",  "type": "spacing" },
+      "6":  { "value": "24",  "type": "spacing" },
+      "8":  { "value": "32",  "type": "spacing" },
+      "10": { "value": "40",  "type": "spacing" },
+      "12": { "value": "48",  "type": "spacing" },
+      "14": { "value": "56",  "type": "spacing" },
+      "16": { "value": "64",  "type": "spacing" },
+      "20": { "value": "80",  "type": "spacing" },
+      "24": { "value": "96",  "type": "spacing" },
+      "30": { "value": "120", "type": "spacing" },
+      "40": { "value": "160", "type": "spacing" }
+    },
+    "borderRadius": {
+      "none": { "value": "0",    "type": "borderRadius" },
+      "sm":   { "value": "4",    "type": "borderRadius", "description": "Inputs, Tags" },
+      "md":   { "value": "8",    "type": "borderRadius", "description": "Cards klein" },
+      "lg":   { "value": "16",   "type": "borderRadius", "description": "Cards, Panels" },
+      "xl":   { "value": "24",   "type": "borderRadius", "description": "Große Cards, Modals" },
+      "2xl":  { "value": "32",   "type": "borderRadius", "description": "Hero-Elemente" },
+      "pill": { "value": "9999", "type": "borderRadius", "description": "Buttons, Badges" }
+    },
+    "boxShadow": {
+      "sm": {
+        "value": {
+          "x": "0", "y": "1", "blur": "4", "spread": "0",
+          "color": "rgba(9,25,45,0.08)", "type": "dropShadow"
+        },
+        "type": "boxShadow",
+        "description": "Subtle Cards"
+      },
+      "md": {
+        "value": {
+          "x": "0", "y": "4", "blur": "16", "spread": "0",
+          "color": "rgba(9,25,45,0.10)", "type": "dropShadow"
+        },
+        "type": "boxShadow",
+        "description": "Standard Cards"
+      },
+      "lg": {
+        "value": {
+          "x": "0", "y": "8", "blur": "32", "spread": "0",
+          "color": "rgba(9,25,45,0.14)", "type": "dropShadow"
+        },
+        "type": "boxShadow",
+        "description": "Featured Elements"
+      },
+      "xl": {
+        "value": {
+          "x": "0", "y": "16", "blur": "64", "spread": "0",
+          "color": "rgba(9,25,45,0.18)", "type": "dropShadow"
+        },
+        "type": "boxShadow",
+        "description": "Modals, Overlays"
+      },
+      "gold": {
+        "value": {
+          "x": "0", "y": "4", "blur": "24", "spread": "0",
+          "color": "rgba(217,161,35,0.35)", "type": "dropShadow"
+        },
+        "type": "boxShadow",
+        "description": "Gold CTA Glow"
+      }
+    }
+  },
+
+  "semantic": {
+    "color": {
+      "background": {
+        "page":    { "value": "{global.color.lavender.50}",  "type": "color", "description": "#FAFAFF – Seitenhintergrund" },
+        "surface": { "value": "{global.color.cream.50}",     "type": "color", "description": "#FEFCFA – Cards, Panels" },
+        "raised":  { "value": "{global.color.lavender.100}", "type": "color", "description": "#F5F4FF – Abgehobene Fläche" },
+        "dark":    { "value": "{global.color.midnight.900}", "type": "color", "description": "#09192D – Dunkle Sections" },
+        "overlay": { "value": "rgba(9,25,45,0.6)",           "type": "color", "description": "Overlay auf Bildern" }
+      },
+      "foreground": {
+        "primary":   { "value": "{global.color.midnight.900}", "type": "color", "description": "Primärtext" },
+        "secondary": { "value": "{global.color.midnight.700}", "type": "color", "description": "Sekundärtext" },
+        "muted":     { "value": "{global.color.neutral.500}",  "type": "color", "description": "Hinweistext, Captions" },
+        "inverse":   { "value": "{global.color.cream.50}",     "type": "color", "description": "Text auf dunkel" }
+      },
+      "accent": {
+        "primary":  { "value": "{global.color.gold.500}",   "type": "color", "description": "#D9A123 – Haupt-Akzent" },
+        "bright":   { "value": "{global.color.gold.300}",   "type": "color", "description": "#FFCE60 – CTA, Highlights" },
+        "deep":     { "value": "{global.color.gold.700}",   "type": "color", "description": "#BA8219 – Dunkles Gold" },
+        "violet":   { "value": "{global.color.violet.600}", "type": "color", "description": "#584980 – Violet Akzent" }
+      },
+      "border": {
+        "subtle":  { "value": "rgba(9,25,45,0.08)", "type": "color" },
+        "default": { "value": "rgba(9,25,45,0.15)", "type": "color" },
+        "strong":  { "value": "rgba(9,25,45,0.30)", "type": "color" }
+      },
+      "status": {
+        "success": { "value": "{global.color.status.success}", "type": "color" },
+        "error":   { "value": "{global.color.status.error}",   "type": "color" },
+        "warning": { "value": "{global.color.status.warning}", "type": "color" }
+      }
+    },
+
+    "typography": {
+      "display": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.display}", "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.medium}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.display}",   "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.tight}",   "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.tighter}", "type": "letterSpacing" }
+      },
+      "h1": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.display}", "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.medium}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.7xl}",       "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.tight}",   "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.tighter}", "type": "letterSpacing" }
+      },
+      "h2": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.display}", "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.medium}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.5xl}",       "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.snug}",    "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.tight}", "type": "letterSpacing" }
+      },
+      "h3": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.display}", "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.medium}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.4xl}",       "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.snug}",    "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.tight}", "type": "letterSpacing" }
+      },
+      "h4": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",    "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.semibold}", "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.3xl}",       "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.normal}",  "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.normal}", "type": "letterSpacing" }
+      },
+      "h5": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",    "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.semibold}", "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.xl}",        "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.normal}",  "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.normal}", "type": "letterSpacing" }
+      },
+      "body-lg": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",   "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.light}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.lg}",       "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.loose}",  "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.normal}", "type": "letterSpacing" }
+      },
+      "body": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",     "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.regular}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.base}",       "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.relaxed}",  "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.normal}", "type": "letterSpacing" }
+      },
+      "body-sm": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",     "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.regular}",  "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.sm}",         "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.relaxed}",  "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.normal}", "type": "letterSpacing" }
+      },
+      "caption": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",   "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.medium}", "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.caption}",  "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.normal}", "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.wide}", "type": "letterSpacing" }
+      },
+      "overline": {
+        "fontFamily":    { "value": "{global.typography.fontFamily.body}",     "type": "fontFamilies" },
+        "fontWeight":    { "value": "{global.typography.fontWeight.bold}",     "type": "fontWeights" },
+        "fontSize":      { "value": "{global.typography.fontSize.overline}",   "type": "fontSizes" },
+        "lineHeight":    { "value": "{global.typography.lineHeight.normal}",   "type": "lineHeights" },
+        "letterSpacing": { "value": "{global.typography.letterSpacing.widest}", "type": "letterSpacing" }
+      }
+    },
+
+    "component": {
+      "button-primary": {
+        "background":    { "value": "{global.color.gold.500}",          "type": "color" },
+        "backgroundHover": { "value": "{global.color.gold.300}",        "type": "color" },
+        "text":          { "value": "{global.color.midnight.900}",      "type": "color" },
+        "borderRadius":  { "value": "{global.borderRadius.pill}",       "type": "borderRadius" },
+        "paddingY":      { "value": "{global.spacing.4}",               "type": "spacing" },
+        "paddingX":      { "value": "{global.spacing.8}",               "type": "spacing" },
+        "shadow":        { "value": "{global.boxShadow.gold}",          "type": "boxShadow" }
+      },
+      "button-secondary": {
+        "background":      { "value": "transparent",                    "type": "color" },
+        "backgroundHover": { "value": "rgba(9,25,45,0.05)",             "type": "color" },
+        "text":            { "value": "{global.color.midnight.900}",    "type": "color" },
+        "border":          { "value": "{global.color.midnight.900}",    "type": "color" },
+        "borderRadius":    { "value": "{global.borderRadius.pill}",     "type": "borderRadius" },
+        "paddingY":        { "value": "{global.spacing.4}",             "type": "spacing" },
+        "paddingX":        { "value": "{global.spacing.8}",             "type": "spacing" }
+      },
+      "button-dark": {
+        "background":      { "value": "rgba(255,255,255,0.12)",         "type": "color" },
+        "backgroundHover": { "value": "rgba(255,255,255,0.22)",         "type": "color" },
+        "text":            { "value": "{global.color.cream.50}",        "type": "color" },
+        "border":          { "value": "rgba(255,255,255,0.2)",          "type": "color" },
+        "borderRadius":    { "value": "{global.borderRadius.pill}",     "type": "borderRadius" }
+      },
+      "badge": {
+        "background":   { "value": "{global.color.gold.500}",          "type": "color" },
+        "text":         { "value": "{global.color.midnight.900}",       "type": "color" },
+        "borderRadius": { "value": "{global.borderRadius.pill}",        "type": "borderRadius" },
+        "paddingY":     { "value": "{global.spacing.1}",                "type": "spacing" },
+        "paddingX":     { "value": "{global.spacing.3}",                "type": "spacing" }
+      },
+      "card": {
+        "background":   { "value": "{semantic.color.background.surface}", "type": "color" },
+        "borderRadius": { "value": "{global.borderRadius.xl}",            "type": "borderRadius" },
+        "shadow":       { "value": "{global.boxShadow.md}",               "type": "boxShadow" },
+        "padding":      { "value": "{global.spacing.8}",                  "type": "spacing" }
+      }
+    }
+  }
+}
