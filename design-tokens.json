@@ -130,11 +130,11 @@
     },
     "borderRadius": {
       "none": { "value": "0",    "type": "borderRadius" },
-      "sm":   { "value": "4",    "type": "borderRadius", "description": "Inputs, Tags" },
-      "md":   { "value": "8",    "type": "borderRadius", "description": "Cards klein" },
-      "lg":   { "value": "16",   "type": "borderRadius", "description": "Cards, Panels" },
-      "xl":   { "value": "24",   "type": "borderRadius", "description": "Große Cards, Modals" },
-      "2xl":  { "value": "32",   "type": "borderRadius", "description": "Hero-Elemente" },
+      "sm":   { "value": "6",    "type": "borderRadius", "description": "Inputs, Tags" },
+      "md":   { "value": "12",   "type": "borderRadius", "description": "Cards klein" },
+      "lg":   { "value": "20",   "type": "borderRadius", "description": "Cards, Panels, Hero-Elemente" },
+      "xl":   { "value": "24",   "type": "borderRadius", "description": "Reserve — noch nicht im Theme implementiert (größte Elemente, z.B. Modals)" },
+      "2xl":  { "value": "32",   "type": "borderRadius", "description": "Reserve — noch nicht im Theme implementiert" },
       "pill": { "value": "9999", "type": "borderRadius", "description": "Buttons, Badges" }
     },
     "boxShadow": {
@@ -329,7 +329,7 @@
       },
       "card": {
         "background":   { "value": "{semantic.color.background.surface}", "type": "color" },
-        "borderRadius": { "value": "{global.borderRadius.xl}",            "type": "borderRadius" },
+        "borderRadius": { "value": "{global.borderRadius.lg}",            "type": "borderRadius" },
         "shadow":       { "value": "{global.boxShadow.md}",               "type": "boxShadow" },
         "padding":      { "value": "{global.spacing.8}",                  "type": "spacing" }
       }

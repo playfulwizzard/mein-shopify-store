@@ -184,12 +184,12 @@ Basis: **4px-Grid**. Alle Abstände sind Vielfache von 4.
 
 | Token | Wert | Verwendung |
 |---|---|---|
-| `radius-sm` | 4px | Inputs, kleine Tags |
-| `radius-md` | 8px | Kleine Cards, Tooltips |
-| `radius-lg` | 16px | Standard Cards, Panels |
-| `radius-xl` | 24px | Große Cards, Modals |
-| `radius-2xl` | 32px | Hero-Elemente, Feature Panels |
+| `radius-sm` | 6px | Inputs, kleine Tags |
+| `radius-md` | 12px | Kleine Cards, Tooltips |
+| `radius-lg` | 20px | Standard Cards, Panels, Hero-Elemente |
 | `radius-pill` | 9999px | Buttons, Badges |
+
+> `radius-xl` (24px) und `radius-2xl` (32px) sind in Figma/Tokens Studio als Reserve für künftige große Elemente (z.B. Modals) angelegt, aber im Theme-Code (`snippets/css-variables.liquid`) noch nicht implementiert — dort deckt `radius-lg` (20px) aktuell den größten Anwendungsfall ab.
 
 ---
 
@@ -254,7 +254,7 @@ Font:         Wotfard Bold, 11px, uppercase, +0.12em
 ### Card
 ```
 Background:   cream-50 (#FEFCFA)
-Border-Radius: radius-xl (24px)
+Border-Radius: radius-lg (20px)
 Shadow:       shadow-md
 Padding:      spacing-8 (32px)
 ```
