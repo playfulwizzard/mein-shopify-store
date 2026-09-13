@@ -79,5 +79,17 @@
         "default": 4
       }
     ]
+  },
+  {
+    "name": "Animationen",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Scroll-Animationen aktivieren",
+        "default": true,
+        "info": "Elemente erscheinen beim Scrollen mit sanften Einblend-Effekten. Wird automatisch deaktiviert wenn der Nutzer 'Animationen reduzieren' im Betriebssystem aktiviert hat."
+      }
+    ]
   }
 ]

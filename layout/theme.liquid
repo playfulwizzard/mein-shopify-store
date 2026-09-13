@@ -17,6 +17,11 @@
       {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
 
+    {% # Custom fonts (Arida, Wotfard) — Liquid snippet so asset_url resolves %}
+    <link rel="preload" href="{{ 'arida-medium.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="{{ 'wotfard-regular.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin="anonymous">
+    {% render 'fonts' %}
+
     {% # Load and preload the critical CSS %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
 
@@ -24,6 +29,9 @@
     {% render 'meta-tags' %}
 
     {{ content_for_header }}
+    {%- if settings.enable_animations == false -%}
+      <script>window.__lcNoAnim = true;</script>
+    {%- endif -%}
   </head>
 
   <body>
@@ -32,5 +40,6 @@
     {{ content_for_layout }}
 
     {% sections 'footer-group' %}
+    <script src="{{ 'scroll-reveal.js' | asset_url }}" defer></script>
   </body>
 </html>

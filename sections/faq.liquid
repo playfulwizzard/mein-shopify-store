@@ -1,0 +1,279 @@
+{% style %}
+  #shopify-section-{{ section.id }} .faq {
+    background-color: {{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<div class="faq full-width">
+  <div class="faq__inner">
+
+    {%- comment -%}── Header ──{%- endcomment -%}
+    <div class="faq__header">
+      {%- if section.settings.overline != blank -%}
+        <p class="faq__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="faq__heading" data-reveal="fade-up" data-reveal-delay="0.08">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="faq__subheading" data-reveal="fade-up" data-reveal-delay="0.15">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%}── Q&A Grid ──{%- endcomment -%}
+    {%- if section.blocks.size > 0 -%}
+      {%- assign stagger_delays = '0,0.06,0.12,0.18,0.24,0.24,0.24,0.24' | split: ',' -%}
+      <div class="faq__grid">
+        {%- for block in section.blocks -%}
+          {%- assign d = forloop.index0 | at_most: 7 -%}
+          <div class="faq__item" data-reveal="fade-up" data-reveal-delay="{{ stagger_delays[d] }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.question != blank -%}
+              <h3 class="faq__question">{{ block.settings.question | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.answer != blank -%}
+              <div class="faq__answer">{{ block.settings.answer }}</div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%}── FAQPage Structured Data für SEO ──{%- endcomment -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {%- for block in section.blocks -%}
+              {%- if block.settings.question != blank and block.settings.answer != blank -%}
+                {
+                  "@type": "Question",
+                  "name": {{ block.settings.question | strip_html | json }},
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": {{ block.settings.answer | strip_html | json }}
+                  }
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+  .faq {
+    padding-block: var(--section-py, 5rem);
+  }
+
+  .faq__inner {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  /* ── Header ─────────────────────────────────────────────── */
+  .faq__header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq__overline {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-overline, 0.6875rem);
+    font-weight: 400;
+    letter-spacing: var(--ls-overline, 0.12em);
+    text-transform: uppercase;
+    color: var(--color-gold, #D9A123);
+    margin: 0;
+  }
+
+  .faq__heading {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-h1-5, clamp(2.75rem, 4.5vw + 0.5rem, 4rem));
+    font-weight: 400;
+    line-height: var(--lh-heading, 1.1);
+    letter-spacing: var(--ls-heading, -0.005em);
+    color: var(--color-foreground, #333);
+    margin: 0;
+  }
+
+  .faq__subheading {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-lg, 1.0625rem);
+    font-weight: 300;
+    line-height: var(--lh-body, 1.6);
+    color: var(--color-foreground, #333);
+    opacity: 0.65;
+    margin: 0;
+    max-width: 56ch;
+    text-align: center;
+  }
+
+  /* ── Q&A Grid ────────────────────────────────────────────── */
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    row-gap: 0;
+  }
+
+  .faq__item {
+    padding-block: var(--space-lg, 2.5rem);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .faq__question {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-lg, 1.0625rem);
+    font-weight: 400;
+    line-height: var(--lh-subhead, 1.25);
+    color: var(--color-foreground, #333);
+    margin: 0 0 0.875rem;
+  }
+
+  .faq__answer {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body, 0.9375rem);
+    font-weight: 300;
+    line-height: var(--lh-body, 1.6);
+    color: var(--color-foreground, #333);
+    opacity: 0.75;
+  }
+
+  .faq__answer p { margin: 0 0 0.75em; }
+  .faq__answer p:last-child { margin-bottom: 0; }
+
+  .faq__answer strong {
+    font-weight: 600;
+    color: var(--color-foreground, #333);
+    opacity: 1;
+  }
+
+  /* ── Mobile ──────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+    }
+
+    .faq__heading {
+      font-size: clamp(2rem, 8vw, 2.75rem);
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#FEFCFA"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "HÄUFIGE FRAGEN"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "FAQ – Rohkakao kaufen"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Unterüberschrift",
+      "default": "Alles Wichtige rund ums Thema Rohkakao kaufen, Kakaobohnen aus Ecuador und zeremonielle Kakaoprodukte.",
+      "info": "Leer lassen um auszublenden"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Frage",
+          "default": "Was ist Rohkakao?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort",
+          "default": "<p>Antwort eingeben</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "FAQ",
+      "category": "Collection",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was ist Rohkakao und worin unterscheidet er sich von normalem Kakao?",
+            "answer": "<p><strong>Rohkakao</strong> wird unter 42°C kalt verarbeitet – ohne Röstung, ohne Erhitzung. Normaler Kakao hingegen wird bei über 100°C geröstet, dabei gehen wertvolle Antioxidantien, Enzyme und Nährstoffe verloren.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Ist Rohkakao gesund? Was sind die Vorteile?",
+            "answer": "<p>Rohkakao ist eines der nährstoffreichsten Lebensmittel überhaupt. Er enthält <strong>Magnesium, Eisen, Theobromin, Phenylethylamin (PEA), Anandamid</strong> und eine hohe Konzentration an Flavonoiden.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was sind bio Kakaonibs und wie verwendet man sie?",
+            "answer": "<p><strong>Bio Kakaonibs kaufen</strong> lohnt sich für alle, die Rohkakao pur erleben möchten. Kakaonibs sind grob gehackte Kakaobohnen – knusprig, leicht bitter, intensiv im Aroma.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wozu verwendet man Kakaobutter als Lebensmittel?",
+            "answer": "<p><strong>Kakaobutter kaufen</strong> als Lebensmittel eignet sich ideal für rohe Schokoladenrezepte, Backen, Smoothies und herzhafte Gerichte. <strong>Kakaobutter als Lebensmittel</strong> ist reich an gesunden Fettsäuren und Vitamin E.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was bedeutet Kakaopulver ohne Zucker und warum ist das wichtig?",
+            "answer": "<p><strong>Kakaopulver ohne Zucker</strong> ist reines Kakaopulver ohne Zusatzstoffe, Aromen oder Süßungsmittel – ein echtes Superfoodzutat, flexibel dosierbar.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was ist zeremonieller Kakao und wie unterscheidet er sich?",
+            "answer": "<p><strong>Zeremoniellen Kakao kaufen</strong> bedeutet, die reinste Form des Kakaos zu wählen: 100% Kakaomasse, kalt verarbeitet, ohne Zusätze, in zeremonieller Qualitätsstufe.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

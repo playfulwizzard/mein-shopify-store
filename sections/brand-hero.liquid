@@ -1,0 +1,290 @@
+{%- comment -%}
+  Marken-Hero (z.B. Herencia Esmeraldas): Vollbild-Hintergrundmedium
+  (Bild/Video/YouTube) + Farbüberlagerung. Markenname zentriert,
+  knappe Eckdaten am unteren Bildrand, kein CTA. Anchor-ID fürs
+  Untermenü.
+{%- endcomment -%}
+
+{%- assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0 -%}
+{%- assign media_type = section.settings.media_type -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .brand-hero {
+    min-height: {{ section.settings.min_height }}px;
+  }
+{% endstyle %}
+
+<div class="brand-hero full-width" id="{{ section.settings.anchor_id | default: 'brand-herencia' }}">
+
+  {%- comment -%}── Hintergrundmedium (absolut, hinter allem) ──{%- endcomment -%}
+  <div class="brand-hero__media" aria-hidden="true">
+    {%- if media_type == 'video' and section.settings.video != blank -%}
+      {{- section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'brand-hero__bg-media' -}}
+    {%- elsif media_type == 'youtube' and section.settings.video_url != blank -%}
+      {%- assign yt_id = section.settings.video_url.id -%}
+      <div class="brand-hero__youtube-wrapper">
+        <iframe
+          class="brand-hero__bg-media brand-hero__youtube"
+          src="https://www.youtube-nocookie.com/embed/{{ yt_id }}?autoplay=1&mute=1&loop=1&playlist={{ yt_id }}&controls=0&showinfo=0&rel=0&playsinline=1"
+          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"
+          title="{{ section.settings.heading | escape }}"
+        ></iframe>
+      </div>
+    {%- elsif section.settings.image != blank -%}
+      {{- section.settings.image | image_url: width: 2400 | image_tag:
+          loading: 'eager', fetchpriority: 'high',
+          class: 'brand-hero__bg-media',
+          alt: section.settings.image.alt | default: section.settings.heading | escape -}}
+    {%- endif -%}
+  </div>
+
+  {%- comment -%}── Overlay ──{%- endcomment -%}
+  <div class="brand-hero__overlay" style="background-color:{{ section.settings.overlay_color }};opacity:{{ overlay_opacity }};" aria-hidden="true"></div>
+
+  {%- comment -%}── Markenname, zentriert ──{%- endcomment -%}
+  {%- if section.settings.heading != blank -%}
+    <div class="brand-hero__center">
+      <h2 class="brand-hero__heading" data-reveal="fade-up">{{ section.settings.heading | escape }}</h2>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}── Eckdaten, unten ──{%- endcomment -%}
+  {%- if section.settings.category != blank or section.settings.tagline != blank -%}
+    <div class="brand-hero__footer">
+      {%- if section.settings.category != blank -%}
+        <p class="brand-hero__category" data-reveal="fade-up" data-reveal-delay="0.1">{{ section.settings.category | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="brand-hero__tagline" data-reveal="fade-up" data-reveal-delay="0.18">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% stylesheet %}
+
+  /* ──────────────────────────────────────────────────────────
+     BRAND HERO — Grundstruktur
+  ────────────────────────────────────────────────────────── */
+  .brand-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Hintergrundmedium ───────────────────────────────────── */
+  .brand-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .brand-hero__bg-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .brand-hero__youtube-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .brand-hero__youtube {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: max(100%, calc(100vh * 16 / 9));
+    height: max(100%, calc(100vw * 9 / 16));
+    transform: translate(-50%, -50%);
+    border: 0;
+  }
+
+  /* ── Overlay ────────────────────────────────────────────── */
+  .brand-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* ── Markenname, zentriert ────────────────────────────────── */
+  .brand-hero__center {
+    position: relative;
+    z-index: 2;
+    min-height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--page-margin);
+    text-align: center;
+  }
+
+  .brand-hero__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+  }
+
+  /* ── Eckdaten, unten ───────────────────────────────────────── */
+  .brand-hero__footer {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    padding-inline: var(--page-margin);
+    text-align: center;
+  }
+
+  .brand-hero__category {
+    font-family: var(--font-body);
+    font-size: var(--type-overline);
+    font-weight: 600;
+    letter-spacing: var(--ls-overline);
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+  }
+
+  .brand-hero__tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--type-body-lg);
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+  }
+
+  /* ── Mobile ────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .brand-hero__heading {
+      font-size: clamp(1.75rem, 8vw, 2.5rem);
+      letter-spacing: 0.05em;
+    }
+
+    .brand-hero__footer {
+      bottom: var(--space-md);
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Marken-Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor-ID",
+      "default": "brand-herencia",
+      "info": "Für Sprunglinks (z.B. aus dem Marken-Untermenü)"
+    },
+    {
+      "type": "header",
+      "content": "Hintergrundmedium"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Medientyp",
+      "options": [
+        { "value": "image",   "label": "Bild" },
+        { "value": "video",   "label": "Video (hochgeladen)" },
+        { "value": "youtube", "label": "YouTube" }
+      ],
+      "default": "youtube"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hintergrundbild",
+      "info": "Empfohlen: min. 2400px breit, Querformat"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "MP4, max. 10 MB, kein Ton"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "YouTube-URL",
+      "accept": ["youtube"],
+      "default": "https://www.youtube.com/watch?v=JcXIME49KP0",
+      "info": "Platzhalter-Video — bitte durch Herencia-Material ersetzen"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Mindesthöhe",
+      "min": 400,
+      "max": 900,
+      "step": 50,
+      "default": 600,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Farbüberlagerung"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Farbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Stärke",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 65,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Markenname",
+      "default": "Herencia Esmeraldas",
+      "info": "Zentriert in der Bildschirmmitte"
+    },
+    {
+      "type": "text",
+      "id": "category",
+      "label": "Kategorie",
+      "default": "Kakao · Ecuador",
+      "info": "Kurz, unten am Bildrand"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Kurztext",
+      "default": "Wilder Kakao aus dem Urwald Esmeraldas.",
+      "info": "Ein Satz, unten am Bildrand"
+    }
+  ],
+  "presets": [
+    { "name": "Marken-Hero", "category": "Über Uns" }
+  ]
+}
+{% endschema %}

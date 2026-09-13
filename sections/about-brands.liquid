@@ -1,0 +1,409 @@
+{%- comment -%}
+  Über-uns Marken: zentrierter Header + 3-spaltiges Card-Grid.
+  Blocks ohne "name" werden automatisch als Placeholder-Karte
+  dargestellt ("Weitere Marke").
+{%- endcomment -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .about-brands {
+    background-color: {{ section.settings.background_color | default: '#FAFAFF' }};
+  }
+  #shopify-section-{{ section.id }} .about-brands__card {
+    background-color: {{ section.settings.card_color | default: '#ffffff' }};
+  }
+{% endstyle %}
+
+<div class="about-brands full-width">
+  <div class="about-brands__inner">
+
+    <div class="about-brands__header">
+      {%- if section.settings.overline != blank -%}
+        <p class="about-brands__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="about-brands__heading" data-reveal="fade-up" data-reveal-delay="0.1">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="about-brands__subheading" data-reveal="fade-up" data-reveal-delay="0.18">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="about-brands__grid">
+        {%- for block in section.blocks -%}
+          {%- assign is_placeholder = false -%}
+          {%- if block.settings.name == blank -%}
+            {%- assign is_placeholder = true -%}
+          {%- endif -%}
+
+          <div class="about-brands__card{% if is_placeholder %} about-brands__card--placeholder{% endif %}" data-reveal="fade-up" data-reveal-delay="{{ forloop.index0 | times: 0.1 | round: 2 }}" {{ block.shopify_attributes }}>
+
+            {%- if is_placeholder -%}
+              <span class="about-brands__placeholder-text">Weitere Marke</span>
+            {%- else -%}
+              {%- if block.settings.logo != blank -%}
+                <div class="about-brands__logo">
+                  {{- block.settings.logo
+                    | image_url: width: 240
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'about-brands__logo-img',
+                      alt: block.settings.name | escape
+                  -}}
+                </div>
+              {%- endif -%}
+              <h3 class="about-brands__name">{{ block.settings.name | escape }}</h3>
+              {%- if block.settings.category != blank -%}
+                <span class="about-brands__category">{{ block.settings.category | escape }}</span>
+              {%- endif -%}
+            {%- endif -%}
+
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.submenu_link_1_label != blank or section.settings.submenu_link_2_label != blank -%}
+      <div class="about-brands__submenu-wrap">
+        <span class="about-brands__submenu-label">Direkt zu</span>
+        <nav class="about-brands__submenu" aria-label="Marken-Untermenü">
+          {%- if section.settings.submenu_link_1_label != blank -%}
+            <a class="about-brands__submenu-link" href="{{ section.settings.submenu_link_1_url | default: '#brand-herencia' }}">
+              {{- section.settings.submenu_link_1_label | escape -}}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.submenu_link_2_label != blank -%}
+            <a class="about-brands__submenu-link" href="{{ section.settings.submenu_link_2_url | default: '#brand-merchant' }}">
+              {{- section.settings.submenu_link_2_label | escape -}}
+            </a>
+          {%- endif -%}
+        </nav>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   ABOUT BRANDS
+══════════════════════════════════════════════════════ */
+.about-brands {
+  padding-block: var(--section-py, 5rem);
+}
+
+.about-brands__inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.about-brands__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-brands__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0;
+}
+
+.about-brands__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-foreground);
+  margin: 0;
+  max-width: 32ch;
+}
+
+.about-brands__subheading {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  opacity: 0.7;
+  margin: 0;
+  max-width: 56ch;
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+.about-brands__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+.about-brands__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  min-height: 11rem;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-md, 0.875rem);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.about-brands__card--placeholder {
+  border-style: dashed;
+  border-color: rgba(0, 0, 0, 0.15);
+  background-color: transparent !important;
+}
+
+.about-brands__placeholder-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--type-body-lg);
+  color: var(--color-foreground);
+  opacity: 0.4;
+}
+
+.about-brands__logo {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-brands__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.about-brands__name {
+  font-family: var(--font-display);
+  font-size: var(--type-h3, clamp(1.125rem, 1.5vw, 1.375rem));
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-foreground);
+  margin: 0;
+}
+
+.about-brands__category {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 600;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* ── Untermenü ──────────────────────────────────────────── */
+.about-brands__submenu-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(9, 25, 45, 0.1);
+}
+
+.about-brands__submenu-label {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 600;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  opacity: 0.45;
+}
+
+.about-brands__submenu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.about-brands__submenu-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.25rem 0.25rem;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-midnight);
+  transition: color 0.2s ease;
+}
+
+.about-brands__submenu-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  transition: right 0.25s ease;
+}
+
+.about-brands__submenu-link:hover {
+  color: var(--color-gold);
+}
+
+.about-brands__submenu-link:hover::after {
+  right: 0;
+}
+
+.about-brands__submenu-link:first-child {
+  padding-left: 0;
+}
+
+.about-brands__submenu-link + .about-brands__submenu-link {
+  border-left: 1px solid rgba(9, 25, 45, 0.15);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .about-brands__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .about-brands__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Über uns – Marken",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Marke",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "info": "Leer lassen für eine Placeholder-Karte (\"Weitere Marke\")",
+          "default": "Herencia Esmeraldas"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Kategorie",
+          "default": "Kakao · Ecuador"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Sektionshintergrund",
+      "default": "#FAFAFF"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Karten-Hintergrund",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "Unsere Marken"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Sorgfältig ausgewählt. Persönlich überzeugt."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Unterüberschrift",
+      "default": "Wir vertreiben ausschließlich Marken, hinter denen wir zu 100% stehen — mit direktem Kontakt zu den Produzenten und persönlicher Überzeugung von Qualität, Herkunft und Haltung.",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "header",
+      "content": "Untermenü"
+    },
+    {
+      "type": "text",
+      "id": "submenu_link_1_label",
+      "label": "Link 1 – Text",
+      "default": "Herencia"
+    },
+    {
+      "type": "url",
+      "id": "submenu_link_1_url",
+      "label": "Link 1 – Ziel",
+      "info": "Standard: Sprung zur Herencia-Section darunter (#brand-herencia)"
+    },
+    {
+      "type": "text",
+      "id": "submenu_link_2_label",
+      "label": "Link 2 – Text",
+      "default": "Merchant Coffee"
+    },
+    {
+      "type": "url",
+      "id": "submenu_link_2_url",
+      "label": "Link 2 – Ziel"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Über uns – Marken",
+      "category": "Über Uns",
+      "blocks": [
+        {
+          "type": "brand",
+          "settings": { "name": "Herencia Esmeraldas", "category": "Kakao · Ecuador" }
+        },
+        {
+          "type": "brand",
+          "settings": { "name": "Merchant Coffee", "category": "Specialty Coffee" }
+        },
+        {
+          "type": "brand",
+          "settings": { "name": "", "category": "" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

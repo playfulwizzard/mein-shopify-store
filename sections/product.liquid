@@ -1,50 +1,1264 @@
-{% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign main_img_id = 'product-main-img-' | append: section.id -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
-{% endcomment %}
+{%- comment -%}── Hero ──{%- endcomment -%}
+<div class="product-hero">
+  <div class="product-hero__inner">
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
-</div>
+    {%- comment -%}── Bildergalerie ──{%- endcomment -%}
+    <div class="product-gallery">
+      {%- render 'product-breadcrumb' -%}
+      <div class="product-gallery__main">
+        {%- if product.featured_image != blank -%}
+          {{- product.featured_image
+            | image_url: width: 900
+            | image_tag:
+              id: main_img_id,
+              class: 'product-gallery__main-img',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: product.featured_image.alt | default: product.title | escape
+          -}}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'product-gallery__main-img' }}
+        {%- endif -%}
+      </div>
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
+      {%- if product.images.size > 1 -%}
+        <div class="product-gallery__thumbs" role="list">
+          {%- for image in product.images -%}
+            <button
+              class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+              data-src="{{ image | image_url: width: 900 }}"
+              data-srcset="{{ image | image_url: width: 450 }} 450w, {{ image | image_url: width: 900 }} 900w"
+              aria-label="{{ image.alt | default: product.title | escape }}"
+              type="button"
+            >
+              {{- image
+                | image_url: width: 160
+                | image_tag:
+                  loading: 'lazy',
+                  alt: image.alt | default: product.title | escape
+              -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
+    {%- comment -%}── Produkt-Info ──{%- endcomment -%}
+    <div class="product-info">
 
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
+      {%- comment -%}── Anbieter ──{%- endcomment -%}
+      {%- if product.vendor != blank -%}
+        <p class="product-info__vendor">{{ product.vendor | escape }}</p>
+      {%- endif -%}
+
+      {%- comment -%}── Titel ──{%- endcomment -%}
+      <h1 class="product-info__title">{{ product.title }}</h1>
+
+      {%- comment -%}── Preis — nur Rabatt-Elemente anzeigen wenn compare_at_price gesetzt ──{%- endcomment -%}
+      <div class="product-info__price" id="product-price-{{ section.id }}">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          {%- assign discount_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price | round -%}
+          <span class="product-info__price-compare">{{ current_variant.compare_at_price | money }}</span>
+          <span class="product-info__price-current">{{ current_variant.price | money }}</span>
+          <span class="product-info__price-badge">−{{ discount_pct }}%</span>
+        {%- else -%}
+          <span class="product-info__price-current">{{ current_variant.price | money }}</span>
+        {%- endif -%}
+        {%- if section.settings.price_per_unit != blank -%}
+          <span class="product-info__price-unit">{{ section.settings.price_per_unit | escape }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%}── Produkt-Formular ──{%- endcomment -%}
+      {%- form 'product', product,
+        id: 'product-form-{{ section.id }}',
+        novalidate: 'novalidate'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ current_variant.id }}"
+          id="product-variant-id-{{ section.id }}"
         >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
-      {% endfor %}
-    </select>
 
-    <input type="text" name="quantity" min="1" value="1">
+        {%- comment -%}── Varianten-Selector ──{%- endcomment -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="product-info__variants">
+            {%- for option in product.options_with_values -%}
+              <div class="product-info__option">
+                <label
+                  class="product-info__option-label"
+                  for="option-{{ section.id }}-{{ forloop.index0 }}"
+                >{{ option.name | escape }}</label>
+                <select
+                  class="product-info__option-select"
+                  id="option-{{ section.id }}-{{ forloop.index0 }}"
+                  name="options[{{ option.name | escape }}]"
+                >
+                  {%- for value in option.values -%}
+                    <option
+                      value="{{ value | escape }}"
+                      {% if option.selected_value == value %}selected{% endif %}
+                    >{{ value | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
+        {%- comment -%}── Menge + CTAs ──{%- endcomment -%}
+        <div class="product-info__actions">
+          <div class="product-qty" aria-label="Menge">
+            <button class="product-qty__btn" data-action="minus" type="button" aria-label="Menge verringern">−</button>
+            <input
+              class="product-qty__input"
+              type="number"
+              name="quantity"
+              min="1"
+              value="1"
+              aria-label="Menge"
+            >
+            <button class="product-qty__btn" data-action="plus" type="button" aria-label="Menge erhöhen">+</button>
+          </div>
+
+          <div class="product-info__ctas">
+            <button
+              type="submit"
+              name="add"
+              class="product-cta product-cta--outline"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}In den Warenkorb{%- else -%}Ausverkauft{%- endif -%}
+            </button>
+
+            {%- comment -%}Sofort kaufen — rendert nativ nur wenn Shop Pay / Apple Pay aktiv{%- endcomment -%}
+            <div class="product-cta-payment">
+              {{ form | payment_button }}
+            </div>
+          </div>
+        </div>
+
+      {%- endform -%}
+
+      {%- comment -%}── Beschreibung ──{%- endcomment -%}
+      {%- if product.description != blank -%}
+        <div class="product-info__description">
+          <h3 class="product-info__description-label">Beschreibung</h3>
+          <div class="rte">{{ product.description }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%}── Trust Badges ──{%- endcomment -%}
+      {%- assign trust_blocks = section.blocks | where: 'type', 'trust_badge' -%}
+      {%- if trust_blocks.size > 0 -%}
+        <ul class="product-trust" role="list">
+          {%- for block in trust_blocks -%}
+            <li class="product-trust__item" {{ block.shopify_attributes }}>
+              <span class="product-trust__icon" aria-hidden="true">
+                {%- case block.settings.icon -%}
+                  {%- when 'leaf' -%}
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3C9 3 5 8 4 16c3-3 6-5 13-13z"/><path d="M4 16c0-3 1-6 3-8"/></svg>
+                  {%- when 'return' -%}
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10a5.5 5.5 0 1 0 .9-3"/><polyline points="2,4 6,8 2,12"/></svg>
+                  {%- when 'shipping' -%}
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="11" height="9" rx="1"/><path d="M12 8h3l3 3v3h-6V8z"/><circle cx="5" cy="16" r="1.5"/><circle cx="15" cy="16" r="1.5"/></svg>
+                  {%- when 'lock' -%}
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>
+                  {%- else -%}
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 3"/></svg>
+                {%- endcase -%}
+              </span>
+              <span class="product-trust__label">{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- comment -%}── Lager-Status ──{%- endcomment -%}
+      {%- if section.settings.stock_text != blank -%}
+        <p class="product-info__stock{% if current_variant.available %} is-available{% endif %}">
+          {%- if current_variant.available -%}
+            <span class="product-info__stock-dot" aria-hidden="true"></span>
+            {{- section.settings.stock_text | escape -}}
+          {%- else -%}
+            Aktuell nicht vorrätig
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+
+    </div>
+  </div>
 </div>
+
+{%- comment -%}
+  Nachhaltigkeit / Zutaten & Nährwerte / Details werden bevorzugt aus
+  Produkt-Metafeldern (custom.*) gelesen — so pflegt man sie pro Produkt
+  direkt im Produkt-Editor. Section-Settings/Blocks bleiben als Fallback
+  für ältere, noch nicht umgestellte Produkte erhalten.
+{%- endcomment -%}
+{%- assign nutrition_rows = product.metafields.custom.nutrition_rows.value -%}
+{%- assign legacy_nutrition = section.blocks | where: 'type', 'nutrition_row' -%}
+{%- assign has_nutrition = false -%}
+{%- if nutrition_rows.size > 0 or legacy_nutrition.size > 0 -%}
+  {%- assign has_nutrition = true -%}
+{%- endif -%}
+
+{%- comment -%} rich_text_field-Metafelder brauchen `metafield_tag`, um als HTML statt als Roh-JSON zu rendern {%- endcomment -%}
+{%- if product.metafields.custom.sustainability.value != blank -%}
+  {%- assign sustainability_content = product.metafields.custom.sustainability | metafield_tag -%}
+{%- else -%}
+  {%- assign sustainability_content = section.settings.sustainability_text -%}
+{%- endif -%}
+
+{%- if product.metafields.custom.details.value != blank -%}
+  {%- assign details_content = product.metafields.custom.details | metafield_tag -%}
+{%- else -%}
+  {%- assign details_content = section.settings.details_text -%}
+{%- endif -%}
+
+{%- comment -%} Erster verfügbarer Tab ist standardmäßig aktiv: Nährwerte → Nachhaltigkeit → Details {%- endcomment -%}
+{%- assign first_tab = '' -%}
+{%- if has_nutrition -%}
+  {%- assign first_tab = 'nutrition' -%}
+{%- elsif sustainability_content != blank -%}
+  {%- assign first_tab = 'sustainability' -%}
+{%- elsif details_content != blank -%}
+  {%- assign first_tab = 'details' -%}
+{%- endif -%}
+
+{%- comment -%}── Tab-Navigation (full-width dark bar + Panels) ──{%- endcomment -%}
+{%- if first_tab != blank -%}
+<div class="product-tabs full-width">
+
+  <div class="product-tabs__nav" role="tablist" aria-label="Produktinformationen">
+    <div class="product-tabs__nav-inner">
+      {%- if has_nutrition -%}
+        <button
+          class="product-tabs__btn{% if first_tab == 'nutrition' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if first_tab == 'nutrition' %}true{% else %}false{% endif %}"
+          aria-controls="tab-nutrition-{{ section.id }}"
+          data-tab="tab-nutrition-{{ section.id }}"
+          type="button"
+        >Zutaten &amp; Nährwerte</button>
+      {%- endif -%}
+
+      {%- if sustainability_content != blank -%}
+        <button
+          class="product-tabs__btn{% if first_tab == 'sustainability' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if first_tab == 'sustainability' %}true{% else %}false{% endif %}"
+          aria-controls="tab-sustainability-{{ section.id }}"
+          data-tab="tab-sustainability-{{ section.id }}"
+          type="button"
+        >Nachhaltigkeit</button>
+      {%- endif -%}
+
+      {%- if details_content != blank -%}
+        <button
+          class="product-tabs__btn{% if first_tab == 'details' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if first_tab == 'details' %}true{% else %}false{% endif %}"
+          aria-controls="tab-details-{{ section.id }}"
+          data-tab="tab-details-{{ section.id }}"
+          type="button"
+        >Details</button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%}── Tab: Nährwerte ──{%- endcomment -%}
+  {%- if has_nutrition -%}
+    {%- assign nutrition_heading = product.metafields.custom.nutrition_heading.value | default: section.settings.nutrition_heading -%}
+    {%- assign nutrition_per = product.metafields.custom.nutrition_unit.value | default: section.settings.nutrition_per | default: 'pro 100g' -%}
+    <div
+      class="product-tabs__panel product-tabs__panel--dark"
+      id="tab-nutrition-{{ section.id }}"
+      role="tabpanel"
+      aria-label="Zutaten und Nährwerte"
+      {% unless first_tab == 'nutrition' %}hidden{% endunless %}
+    >
+      <div class="product-tabs__panel-inner">
+        {%- if nutrition_heading != blank -%}
+          <p class="product-nutrition__heading">{{ nutrition_heading | escape }}</p>
+        {%- endif -%}
+        <table class="product-nutrition">
+          <thead>
+            <tr>
+              <th scope="col">Nährwert</th>
+              <th scope="col">{{ nutrition_per | escape }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- if nutrition_rows.size > 0 -%}
+              {%- for row in nutrition_rows -%}
+                <tr>
+                  <td>{{ row.nutrient.value.name.value | escape }}</td>
+                  <td>{{ row.value.value | escape }}</td>
+                </tr>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for block in legacy_nutrition -%}
+                <tr {{ block.shopify_attributes }}>
+                  <td>{{ block.settings.label | escape }}</td>
+                  <td>{{ block.settings.value | escape }}</td>
+                </tr>
+              {%- endfor -%}
+            {%- endif -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}── Tab: Nachhaltigkeit ──{%- endcomment -%}
+  {%- if sustainability_content != blank -%}
+    <div
+      class="product-tabs__panel"
+      id="tab-sustainability-{{ section.id }}"
+      role="tabpanel"
+      aria-label="Nachhaltigkeit"
+      {% unless first_tab == 'sustainability' %}hidden{% endunless %}
+    >
+      <div class="product-tabs__panel-inner rte">
+        {{ sustainability_content }}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}── Tab: Details ──{%- endcomment -%}
+  {%- if details_content != blank -%}
+    <div
+      class="product-tabs__panel product-tabs__panel--dark"
+      id="tab-details-{{ section.id }}"
+      role="tabpanel"
+      aria-label="Details"
+      {% unless first_tab == 'details' %}hidden{% endunless %}
+    >
+      <div class="product-tabs__panel-inner rte">
+        {{ details_content }}
+      </div>
+    </div>
+  {%- endif -%}
+
+</div>
+{%- endif -%}
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   HERO — 2-Spalten-Layout
+   Direktes Kind von .shopify-section → grid-column: 2 (auto)
+══════════════════════════════════════════════════════ */
+.product-hero {
+  padding-block: var(--space-2xl);
+  padding-top: calc(var(--nav-height) + var(--space-xl));
+}
+
+.product-hero__inner {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ── Galerie ──────────────────────────────────────── */
+.product-gallery {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-md));
+}
+
+.product-gallery .product-breadcrumb {
+  margin-bottom: var(--space-sm);
+}
+
+.product-gallery__main {
+  background-color: var(--color-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.product-gallery__main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: var(--space-md);
+}
+
+.product-gallery__thumbs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.product-gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.product-gallery__thumb {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background-color: var(--color-background);
+  padding: 0;
+  transition: border-color 0.2s ease;
+}
+
+.product-gallery__thumb.is-active {
+  border-color: var(--color-midnight);
+}
+
+.product-gallery__thumb:hover:not(.is-active) {
+  border-color: rgba(9, 25, 45, 0.3);
+}
+
+.product-gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 6px;
+}
+
+/* ── Produkt-Info ─────────────────────────────────── */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ── Breadcrumb ───────────────────────────────────── */
+.product-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.product-breadcrumb__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.product-breadcrumb__sep {
+  opacity: 0.5;
+}
+
+.product-breadcrumb__current {
+  color: var(--color-foreground);
+  opacity: 0.6;
+}
+
+/* ── Anbieter ─────────────────────────────────────── */
+.product-info__vendor {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-midnight);
+  margin: 0;
+}
+
+/* ── Titel ────────────────────────────────────────── */
+.product-info__title {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  /* Rückt den Titel näher an den Anbieter — beide sollen als Einheit wirken */
+  margin: -1.125rem 0 0;
+  color: var(--color-gold);
+}
+
+/* ── Preis ────────────────────────────────────────── */
+.product-info__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--space-sm);
+  row-gap: 0.375rem;
+}
+
+.product-info__price-compare {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  font-weight: 400;
+  text-decoration: line-through;
+  color: var(--color-foreground);
+  opacity: 0.45;
+}
+
+.product-info__price-current {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  color: var(--color-midnight);
+  line-height: 1;
+}
+
+.product-info__price-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-midnight);
+  color: #fff;
+  padding: 0.2em 0.55em;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.product-info__price-unit {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.55;
+  width: 100%;
+  flex-basis: 100%;
+}
+
+/* ── Varianten ────────────────────────────────────── */
+.product-info__variants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.product-info__option-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin-bottom: 0.375rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.product-info__option-select {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 1.5px solid rgba(9, 25, 45, 0.2);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  cursor: pointer;
+  appearance: auto;
+  transition: border-color 0.2s;
+}
+
+.product-info__option-select:focus {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+/* ── Aktionen (Menge + Buttons) ───────────────────── */
+.product-info__actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* Mengen-Wähler */
+.product-qty {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid rgba(9, 25, 45, 0.2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.product-qty__btn {
+  width: 2.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s;
+}
+
+.product-qty__btn:hover {
+  background-color: rgba(9, 25, 45, 0.05);
+}
+
+.product-qty__input {
+  width: 3.25rem;
+  text-align: center;
+  border: none;
+  border-left: 1.5px solid rgba(9, 25, 45, 0.2);
+  border-right: 1.5px solid rgba(9, 25, 45, 0.2);
+  padding: 0.625rem 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  color: var(--color-foreground);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+
+.product-qty__input::-webkit-outer-spin-button,
+.product-qty__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* CTA-Buttons */
+.product-info__ctas {
+  display: flex;
+  gap: var(--space-sm);
+  flex: 1;
+  align-items: stretch;
+}
+
+.product-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+  flex: 1;
+}
+
+.product-cta--outline {
+  background-color: var(--color-gold);
+  color: var(--color-midnight);
+  border: 2px solid var(--color-gold);
+}
+
+.product-cta--outline:hover:not(:disabled) {
+  background-color: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+}
+
+.product-cta--outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Shopify payment button (Sofort kaufen) */
+.product-cta-payment {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+
+.product-cta-payment .shopify-payment-button {
+  flex: 1;
+  width: 100%;
+}
+
+.product-cta-payment .shopify-payment-button__button--unbranded {
+  background-color: transparent !important;
+  color: var(--color-midnight) !important;
+  border: 2px solid var(--color-midnight) !important;
+  border-radius: var(--radius-md) !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--type-body) !important;
+  font-weight: 600 !important;
+  min-height: unset !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+.product-cta-payment .shopify-payment-button__button--unbranded:hover {
+  background-color: var(--color-midnight) !important;
+  color: #fff !important;
+}
+
+/* ── Beschreibung ─────────────────────────────────── */
+.product-info__description {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(9, 25, 45, 0.1);
+}
+
+.product-info__description-label {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  opacity: 0.6;
+  margin: 0 0 0.625rem;
+}
+
+/* ── Trust Badges ─────────────────────────────────── */
+.product-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  list-style: none;
+  padding: var(--space-md) 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(9, 25, 45, 0.1);
+}
+
+.product-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-trust__icon {
+  color: var(--color-gold);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.product-trust__label {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  white-space: nowrap;
+}
+
+/* ── Lager-Status ─────────────────────────────────── */
+.product-info__stock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.7;
+  margin: 0;
+}
+
+.product-info__stock.is-available {
+  opacity: 1;
+}
+
+.product-info__stock-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #22c55e;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   TAB-NAVIGATION
+   .product-tabs.full-width → grid-column: 1/-1 (auto)
+   Intern eigenes content-grid für full-width Tab-Bar
+══════════════════════════════════════════════════════ */
+.product-tabs {
+  display: grid;
+  grid-template-columns: var(--content-grid);
+}
+
+/* ── Tab-Leiste (full-width, dark) ────────────────── */
+.product-tabs__nav {
+  grid-column: 1 / -1;
+  background-color: var(--color-midnight);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-tabs__nav-inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.product-tabs__nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.product-tabs__btn {
+  padding: 1.125rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -1px;
+}
+
+.product-tabs__btn.is-active,
+.product-tabs__btn[aria-selected="true"] {
+  color: #fff;
+  border-bottom-color: var(--color-gold);
+}
+
+.product-tabs__btn:hover:not(.is-active) {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Tab-Panels ───────────────────────────────────── */
+.product-tabs__panel {
+  grid-column: 2;
+  padding-block: var(--space-2xl);
+}
+
+.product-tabs__panel-inner {
+  max-width: 72ch;
+}
+
+/* ── Panel: Nährwerte (dunkel) ────────────────────── */
+.product-tabs__panel--dark {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--content-grid);
+  background-color: var(--color-midnight);
+}
+
+/* Author-CSS schlägt sonst die UA-Regel [hidden]{display:none} */
+.product-tabs__panel--dark[hidden] {
+  display: none;
+}
+
+.product-tabs__panel--dark .product-tabs__panel-inner {
+  grid-column: 2;
+}
+
+.product-tabs__panel--dark .rte h2,
+.product-tabs__panel--dark .rte h3,
+.product-tabs__panel--dark .rte h4,
+.product-tabs__panel--dark .rte p,
+.product-tabs__panel--dark .rte li {
+  color: #fff;
+}
+
+.product-tabs__panel--dark .product-nutrition__heading {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.product-tabs__panel--dark .product-nutrition thead tr {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.product-tabs__panel--dark .product-nutrition td {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.product-tabs__panel--dark .product-nutrition tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ── RTE-Inhalte ──────────────────────────────────── */
+.rte h2, .rte h3, .rte h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin-bottom: var(--space-sm);
+}
+
+.rte p {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  margin-bottom: var(--space-sm);
+}
+
+.rte ul, .rte ol {
+  padding-left: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.rte li {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--lh-body);
+  margin-bottom: 0.375rem;
+}
+
+/* ── Nährwert-Tabelle ─────────────────────────────── */
+.product-nutrition__heading {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  opacity: 0.6;
+  margin: 0 0 var(--space-sm);
+}
+
+.product-nutrition {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+}
+
+.product-nutrition thead tr {
+  background-color: var(--color-midnight);
+  color: #fff;
+}
+
+.product-nutrition th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.product-nutrition td {
+  padding: 0.625rem 1rem;
+  color: var(--color-foreground);
+  border-bottom: 1px solid rgba(9, 25, 45, 0.07);
+}
+
+.product-nutrition tbody tr:nth-child(even) td {
+  background-color: rgba(9, 25, 45, 0.03);
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .product-hero {
+    padding-top: calc(var(--nav-height) + var(--space-md));
+    padding-block-end: var(--space-lg);
+  }
+
+  /* Galerie oben, Info unten */
+  .product-hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Galerie nicht mehr sticky auf Mobile */
+  .product-gallery {
+    position: static;
+  }
+
+  /* Thumbnails horizontal scrollbar */
+  .product-gallery__thumbs {
+    padding-bottom: 0.25rem;
+  }
+
+  /* Preis etwas kleiner */
+  .product-info__price-current {
+    font-size: var(--type-h2);
+  }
+
+  /* Aktionen untereinander */
+  .product-info__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* CTAs full-width untereinander */
+  .product-info__ctas {
+    flex-direction: column;
+  }
+
+  /* Trust Badges 2×2 Grid */
+  .product-trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .product-trust__label {
+    white-space: normal;
+  }
+
+  /* Tab-Panels volle Breite */
+  .product-tabs__panel {
+    padding-block: var(--space-xl);
+  }
+}
+
+{% endstylesheet %}
+
+<script>
+(function () {
+  var sid = '{{ section.id }}';
+  var scope = '#shopify-section-' + sid + ' ';
+
+  // ── Bildergalerie ────────────────────────────────────────
+  var mainImg = document.getElementById('product-main-img-' + sid);
+  document.querySelectorAll(scope + '.product-gallery__thumb').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      if (mainImg) {
+        mainImg.src = this.dataset.src;
+        if (this.dataset.srcset) mainImg.srcset = this.dataset.srcset;
+      }
+      document.querySelectorAll(scope + '.product-gallery__thumb').forEach(function (t) {
+        t.classList.remove('is-active');
+      });
+      this.classList.add('is-active');
+    });
+  });
+
+  // ── Mengen-Wähler ────────────────────────────────────────
+  document.querySelectorAll(scope + '.product-qty__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var input = this.closest('.product-qty').querySelector('.product-qty__input');
+      var val = parseInt(input.value, 10) || 1;
+      if (this.dataset.action === 'minus') input.value = Math.max(1, val - 1);
+      if (this.dataset.action === 'plus') input.value = val + 1;
+    });
+  });
+
+  // ── Tab-Navigation ────────────────────────────────────────
+  document.querySelectorAll(scope + '.product-tabs__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll(scope + '.product-tabs__btn').forEach(function (b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll(scope + '.product-tabs__panel').forEach(function (p) {
+        p.hidden = true;
+      });
+      this.classList.add('is-active');
+      this.setAttribute('aria-selected', 'true');
+      var panel = document.getElementById(this.dataset.tab);
+      if (panel) panel.hidden = false;
+    });
+  });
+
+  // ── Varianten-Switching ───────────────────────────────────
+  var variants = {{ product.variants | json }};
+  var variantInput = document.getElementById('product-variant-id-' + sid);
+  var priceEl = document.getElementById('product-price-' + sid);
+  var addBtn = document.querySelector(scope + '[name="add"]');
+  var pricePerUnit = {{ section.settings.price_per_unit | json }};
+
+  function formatMoney(cents) {
+    return (cents / 100).toLocaleString('de-DE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + ' EUR';
+  }
+
+  function renderPrice(variant) {
+    if (!priceEl || !variant) return;
+    var html = '';
+    if (variant.compare_at_price > variant.price) {
+      var pct = Math.round((variant.compare_at_price - variant.price) * 100 / variant.compare_at_price);
+      html += '<span class="product-info__price-compare">' + formatMoney(variant.compare_at_price) + '</span>';
+      html += '<span class="product-info__price-current">' + formatMoney(variant.price) + '</span>';
+      html += '<span class="product-info__price-badge">−' + pct + '%</span>';
+    } else {
+      html += '<span class="product-info__price-current">' + formatMoney(variant.price) + '</span>';
+    }
+    if (pricePerUnit) {
+      html += '<span class="product-info__price-unit">' + pricePerUnit + '</span>';
+    }
+    priceEl.innerHTML = html;
+  }
+
+  function updateVariant() {
+    var selects = document.querySelectorAll(scope + '.product-info__option-select');
+    var selectedOptions = Array.from(selects).map(function (s) { return s.value; });
+    var variant = variants.find(function (v) {
+      return v.options.every(function (opt, i) { return opt === selectedOptions[i]; });
+    });
+    if (!variant) return;
+
+    if (variantInput) variantInput.value = variant.id;
+    renderPrice(variant);
+
+    if (addBtn) {
+      addBtn.disabled = !variant.available;
+      addBtn.textContent = variant.available ? 'In den Warenkorb' : 'Ausverkauft';
+    }
+
+    // URL aktualisieren ohne Seitenreload
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set('variant', variant.id);
+      window.history.replaceState({}, '', url.toString());
+    } catch (e) {}
+
+    // Bild der Variante anzeigen wenn vorhanden
+    if (variant.featured_image && mainImg) {
+      mainImg.src = variant.featured_image.src;
+    }
+  }
+
+  document.querySelectorAll(scope + '.product-info__option-select').forEach(function (sel) {
+    sel.addEventListener('change', updateVariant);
+  });
+})();
+</script>
 
 {% schema %}
 {
-  "name": "t:general.product",
-  "settings": [],
+  "name": "Produkt",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Preis"
+    },
+    {
+      "type": "text",
+      "id": "price_per_unit",
+      "label": "Preis pro Einheit",
+      "info": "Z.B. '16,33 EUR / 100g' — leer lassen um auszublenden",
+      "placeholder": "16,33 EUR / 100g"
+    },
+    {
+      "type": "header",
+      "content": "Verfügbarkeit"
+    },
+    {
+      "type": "text",
+      "id": "stock_text",
+      "label": "Lager-Text (wenn verfügbar)",
+      "info": "Leer lassen um auszublenden",
+      "default": "Auf Lager: Versand in 2–3 Werktagen"
+    },
+    {
+      "type": "header",
+      "content": "Tab: Zutaten & Nährwerte (Fallback)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Wird pro Produkt bevorzugt über die Metafelder „Nährwerte Überschrift“, „Nährwerte Bezugsgröße“ und „Nährwert-Zeilen“ im Produkt-Editor gepflegt. Die Felder hier greifen nur, wenn im Produkt keine Metafelder gesetzt sind."
+    },
+    {
+      "type": "text",
+      "id": "nutrition_heading",
+      "label": "Tabellen-Überschrift",
+      "placeholder": "Nährwerte pro 100g"
+    },
+    {
+      "type": "text",
+      "id": "nutrition_per",
+      "label": "Spaltenheader (Mengenbezug)",
+      "default": "pro 100g",
+      "info": "Z.B. 'pro 100g' oder 'pro Portion (30g)'"
+    },
+    {
+      "type": "header",
+      "content": "Tab: Nachhaltigkeit (Fallback)"
+    },
+    {
+      "type": "richtext",
+      "id": "sustainability_text",
+      "label": "Text zur Nachhaltigkeit",
+      "info": "Wird pro Produkt bevorzugt über das Metafeld „Nachhaltigkeit“ im Produkt-Editor gepflegt. Dieses Feld greift nur als Fallback."
+    },
+    {
+      "type": "header",
+      "content": "Tab: Details (Fallback)"
+    },
+    {
+      "type": "richtext",
+      "id": "details_text",
+      "label": "Detail-Informationen",
+      "info": "Wird pro Produkt bevorzugt über das Metafeld „Details“ im Produkt-Editor gepflegt. Dieses Feld greift nur als Fallback."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nutrition_row",
+      "name": "Nährwert-Zeile (Fallback)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Bezeichnung",
+          "placeholder": "Energie"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Wert",
+          "placeholder": "2.389 kJ / 571 kcal"
+        }
+      ]
+    },
+    {
+      "type": "trust_badge",
+      "name": "Trust Badge",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Text",
+          "placeholder": "Bio-Zertifiziert"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Blatt (z.B. Bio)" },
+            { "value": "return", "label": "Pfeil (z.B. Rückgabe)" },
+            { "value": "shipping", "label": "Paket (z.B. Versand)" },
+            { "value": "lock", "label": "Schloss (z.B. Zahlung)" },
+            { "value": "check", "label": "Haken (allgemein)" }
+          ],
+          "default": "check"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produkt",
+      "blocks": [
+        { "type": "trust_badge", "settings": { "label": "Bio-Zertifiziert" } },
+        { "type": "trust_badge", "settings": { "label": "30 Tage Rückgabe" } },
+        { "type": "trust_badge", "settings": { "label": "Versand 2–3 Tage" } },
+        { "type": "trust_badge", "settings": { "label": "Sichere Zahlung" } }
+      ]
+    }
+  ],
   "disabled_on": {
     "groups": ["header", "footer"]
   }

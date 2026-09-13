@@ -1,0 +1,421 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "b2b_hero": {
+      "type": "b2b-hero",
+      "blocks": {
+        "tag_1": {
+          "type": "tag",
+          "settings": {
+            "label": "Arriba Nacional"
+          }
+        },
+        "tag_2": {
+          "type": "tag",
+          "settings": {
+            "label": "Fino de Aroma"
+          }
+        },
+        "tag_3": {
+          "type": "tag",
+          "settings": {
+            "label": "Biodynamisch"
+          }
+        },
+        "tag_4": {
+          "type": "tag",
+          "settings": {
+            "label": "Mischkultur"
+          }
+        }
+      },
+      "block_order": [
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "tag_4"
+      ],
+      "settings": {
+        "min_height": 550,
+        "background_color": "#09192d",
+        "image": "shopify://shop_images/header-zeremonie.webp",
+        "heading": "Bio-Kakao aus Ecuador. Direkt importiert. Für Profis.",
+        "primary_label": "Preisliste anfordern",
+        "primary_url": "#b2b-anfrage-formular",
+        "secondary_label": "Sortiment ansehen",
+        "secondary_url": "#b2b-sortiment"
+      }
+    },
+    "b2b_variety": {
+      "type": "b2b-variety",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "label": "Herkunft",
+            "value": "Esmeraldas,\nEcuador"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "label": "Anbau",
+            "value": "Biodynamisch\nMischkultur"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "label": "Zertifikat",
+            "value": "Bio DE-ÖKO-039\nFairtrade"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "label": "Ernte",
+            "value": "Handerlesen\nKalt verarbeitet"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
+      "settings": {
+        "background_color": "#09192d",
+        "image": "shopify://shop_images/20226-06-Herencia-123.webp",
+        "image_caption": "Esmeraldas, Ecuador · Arriba Nacional Varietät",
+        "overline": "DIE SORTE",
+        "heading": "Arriba Nacional Fino de Aroma",
+        "body": "<p>Arriba Nacional gilt als einer der edelsten Kakaos der Welt. Die Varietät macht weniger als 5% der globalen Kakaoproduktion aus und ist bekannt für ihr blumig-nuanciertes Aroma ohne Bitterkeit.</p>"
+      }
+    },
+    "b2b_products": {
+      "type": "b2b-products",
+      "blocks": {
+        "product_1": {
+          "type": "product_card",
+          "settings": {
+            "product": "zeremonieller-kakao",
+            "badge_label": "Kernprodukt",
+            "subtitle": "",
+            "price_label": "Preis auf Anfrage"
+          }
+        },
+        "product_2": {
+          "type": "product_card",
+          "settings": {
+            "product": "",
+            "badge_label": "",
+            "subtitle": "",
+            "price_label": "Preis auf Anfrage"
+          }
+        },
+        "product_3": {
+          "type": "product_card",
+          "settings": {
+            "product": "",
+            "badge_label": "",
+            "subtitle": "",
+            "price_label": "Preis auf Anfrage"
+          }
+        },
+        "product_4": {
+          "type": "product_card",
+          "settings": {
+            "product": "",
+            "badge_label": "",
+            "subtitle": "",
+            "price_label": "Preis auf Anfrage"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "anchor_id": "b2b-sortiment",
+        "overline": "DAS SORTIMENT",
+        "heading": "Vollständige Produktlinie\nfür den B2B-Bezug",
+        "cta_label": "Preisliste auf Anfrage",
+        "form_anchor": "b2b-anfrage-formular",
+        "columns": "4"
+      }
+    },
+    "b2b_audience": {
+      "type": "b2b-audience",
+      "blocks": {
+        "aud_1": {
+          "type": "audience",
+          "settings": {
+            "heading": "Gastronomie & Hotels",
+            "text": "Für Küchen, Desserts, Getränkekarten und Tasting-Menüs.",
+            "bullets": "Kakaomasse & Kuverture\nZeremonielle Zubereitung\nStorytelling für die Karte"
+          }
+        },
+        "aud_2": {
+          "type": "audience",
+          "settings": {
+            "heading": "Bean-to-Bar Manufakturen",
+            "text": "Direkt ab Bauernhof — sorgfältig fermentiert und getrocknet.",
+            "bullets": "Kakaobohnen direkt\nTransparente Herkunft\nKleinstmengen möglich"
+          }
+        },
+        "aud_3": {
+          "type": "audience",
+          "settings": {
+            "heading": "Patisserien & Konditoreien",
+            "text": "Premium-Zutaten für handwerkliche Qualität auf höchstem Niveau.",
+            "bullets": "Kakaobutter kalt gepresst\nKakaopulver versch. Fettgehalt\nVerlässliche Chargenqualität"
+          }
+        },
+        "aud_4": {
+          "type": "audience",
+          "settings": {
+            "heading": "Großhandel & Importeure",
+            "text": "Stabile Lieferkette, direkt aus Esmeraldas.",
+            "bullets": "Große Gebindemengen\nZertifizierte Dokumente\nPrivate Label möglich"
+          }
+        }
+      },
+      "block_order": [
+        "aud_1",
+        "aud_2",
+        "aud_3",
+        "aud_4"
+      ],
+      "settings": {
+        "background_color": "#09192d",
+        "overline": "FÜR WEN",
+        "heading": "Maßgeschneidert für Profis",
+        "background_image": "shopify://shop_images/bg-pattern.webp",
+        "overlay_opacity": 85
+      }
+    },
+    "b2b_why": {
+      "type": "b2b-why",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "heading": "Farmer Owned",
+            "text": "Der Betrieb gehört der Familie Vera seit 3 Generationen"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "heading": "Produktion vor Ort",
+            "text": "Verarbeitung in Ecuador — nicht erst beim Import"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "heading": "Bio-zertifiziert",
+            "text": "EU-Bio DE-ÖKO-039 · jährlich geprüft"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "heading": "Stabile Partnerschaft",
+            "text": "Langfristige Abnahmevereinbarungen möglich"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "overline": "WARUM LA CHOCOLATERA",
+        "heading": "Wir kennen dieMenschen hinter dem Kakao.",
+        "body": "<p>La Chocolatera importiert direkt vom Familienbetrieb in Esmeraldas, Ecuador. Kein Broker, kein Zwischenhandel. Das bedeutet: faire Preise für die Bauern, transparente Herkunft für Sie und gleichbleibend hohe Qualität.</p>",
+        "image": "shopify://shop_images/ecuador-img.webp",
+        "quote_text": "Wir wollen, dass jeder, der unseren Kakao verarbeitet, weiß, wer ihn angebaut hat.",
+        "quote_author": "Miriam Vera, La Chocolatera Ecuador"
+      }
+    },
+    "b2b_cta_banner": {
+      "type": "b2b-banner",
+      "settings": {
+        "min_height": 500,
+        "enable_parallax": true,
+        "parallax_strength": 12,
+        "overlay_color": "#09192d",
+        "gradient_direction": "to top",
+        "content_position": "center",
+        "heading": "Kakao für Unternehmen & Gastro",
+        "body": "<p>Du führst ein Café, eine Rösterei oder eine Manufaktur? Wir liefern zeremonielle Qualität auch in größeren Mengen — mit persönlicher Beratung und fairen Konditionen.</p>",
+        "text_color": "#ffffff",
+        "cta_label": "B2B Anfrage stellen",
+        "cta_url": "#b2b-anfrage-formular",
+        "cta_style": "filled",
+        "cta_color": "#d9a123",
+        "cta_text_color": "#09192d"
+      }
+    },
+    "b2b_testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_B3dznV": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Der beste Kakao, den ich je probiert habe.",
+            "avatar": "shopify://shop_images/AMK-06.webp",
+            "name": "Sarah M."
+          }
+        },
+        "testimonial_JWQJWq": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Der beste Kakao, den ich je probiert habe.",
+            "avatar": "shopify://shop_images/simongehr_sgrail_raceday-77.webp",
+            "name": "Sarah M."
+          }
+        },
+        "testimonial_JA3cNP": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Der beste Kakao, den ich je probiert habe.",
+            "avatar": "shopify://shop_images/ecuador-img-5.webp",
+            "name": "Sarah M."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_B3dznV",
+        "testimonial_JWQJWq",
+        "testimonial_JA3cNP"
+      ],
+      "settings": {
+        "heading": "Was unsere B2B-Kunden sagen",
+        "heading_color": "#ffffff",
+        "background_color": "#09192d",
+        "overlay_opacity": 85,
+        "corner_radius": 24,
+        "card_background_color": "#fefcfa",
+        "card_text_color": "#09192d",
+        "star_color": "#d9a123"
+      }
+    },
+    "b2b_contact_form": {
+      "type": "b2b-contact-form",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_point",
+          "settings": {
+            "label": "Antwort innerhalb 24h"
+          }
+        },
+        "trust_2": {
+          "type": "trust_point",
+          "settings": {
+            "label": "Keine Weitergabe von Daten"
+          }
+        },
+        "trust_3": {
+          "type": "trust_point",
+          "settings": {
+            "label": "Unverbindliche Anfrage"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ],
+      "settings": {
+        "background_color": "#fafaff",
+        "anchor_id": "b2b-anfrage-formular",
+        "overline": "KONTAKT & PREISLISTE",
+        "heading": "Anfrage stellen",
+        "subheading": "Fülle das Formular aus — wir melden uns innerhalb von 24 Stunden mit der Preisliste.",
+        "categories": "Gastronomie & Hotels\nBean-to-Bar Manufakturen\nPatisserien & Konditoreien\nGroßhandel & Importeure\nSonstiges",
+        "categories_placeholder": "Gastronomie / Bean-to-Bar / Patisserie / Großhandel",
+        "consent_label": "Ich stimme der Verarbeitung meiner Daten gemäß Datenschutzerklärung zu.",
+        "button_label": "Preisliste anfordern",
+        "success_message": "Danke für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden bei Ihnen."
+      }
+    },
+    "b2b_faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Gibt es eine Mindestbestellmenge?",
+            "answer": "<p>Ja, für Gewerbekunden gilt eine Mindestbestellmenge, die je nach Produkt variiert. Sprich uns einfach an — wir finden gemeinsam die passende Größe für deinen Bedarf.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>Die Lieferzeit hängt von der bestellten Menge und Verfügbarkeit ab. In der Regel liefern wir innerhalb von <strong>5–10 Werktagen</strong> nach Bestellbestätigung.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Bekomme ich als Gewerbekunde eine Preisliste?",
+            "answer": "<p>Ja — über das Kontaktformular oder den Button „Preisliste anfordern“ senden wir dir unsere aktuelle B2B-Preisliste mit Staffelpreisen zu.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich Muster bestellen, bevor ich eine größere Menge kaufe?",
+            "answer": "<p>Selbstverständlich. Wir empfehlen, vor einer Großbestellung Muster zu testen — sprich uns dazu einfach an.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "overline": "HÄUFIGE FRAGEN",
+        "heading": "FAQ – Kakao für Unternehmen",
+        "subheading": "Alles Wichtige zu Mindestbestellmenge, Lieferzeiten und Konditionen für Gewerbekunden."
+      }
+    }
+  },
+  "order": [
+    "b2b_hero",
+    "b2b_variety",
+    "b2b_products",
+    "b2b_audience",
+    "b2b_why",
+    "b2b_cta_banner",
+    "b2b_testimonials",
+    "b2b_contact_form",
+    "b2b_faq"
+  ]
+}

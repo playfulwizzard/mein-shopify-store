@@ -1,0 +1,467 @@
+{%- if section.blocks.size > 0 -%}
+{%- assign cocoa_mask_url = 'cocoa-bean.svg' | asset_url -%}
+<section class="product-showcase full-width" id="product-showcase-{{ section.id }}">
+  <div class="product-showcase__track-wrapper">
+    <button class="product-showcase__arrow product-showcase__arrow--prev" aria-label="Zurück">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+
+    <div class="product-showcase__track" id="ps-track-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        <div
+          class="product-showcase__item"
+          style="--ps-bg: {{ block.settings.background_color }}; --ps-text: {{ block.settings.text_color }}; min-height: {% if section.settings.use_viewport_height %}{{ section.settings.viewport_height | default: 70 }}vh{% else %}{{ section.settings.min_height | default: 560 }}px{% endif %};"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            <div class="ps-img ps-img--default">
+              {{- block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: block.settings.title -}}
+            </div>
+          {%- else -%}
+            <div class="ps-img ps-img--default ps-img--placeholder"></div>
+          {%- endif -%}
+
+          <div class="ps-img ps-img--hover">
+            {%- if block.settings.image_hover != blank -%}
+              {{- block.settings.image_hover | image_url: width: 1200 | image_tag: loading: 'lazy', alt: block.settings.title -}}
+            {%- elsif block.settings.image != blank -%}
+              {{- block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: block.settings.title -}}
+            {%- endif -%}
+          </div>
+
+          <div class="ps-content">
+            <div class="ps-content__top">
+              {%- if block.settings.badge_label != blank -%}
+                <span class="ps-badge">{{ block.settings.badge_label | escape }}</span>
+              {%- endif -%}
+              <h3 class="ps-name">{{ block.settings.title }}</h3>
+            </div>
+            <a href="{{ block.settings.url | default: '#' }}" class="ps-cta">
+              {{ section.settings.cta_label | default: 'Entdecke das Produkt' }}
+            </a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <button class="product-showcase__arrow product-showcase__arrow--next" aria-label="Weiter">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  /* ── Layout ───────────────────────────────────────── */
+  #product-showcase-{{ section.id }} {
+    overflow: hidden;
+    background: var(--color-cream);
+  }
+
+  #product-showcase-{{ section.id }} .product-showcase__track-wrapper {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  #product-showcase-{{ section.id }} .product-showcase__track {
+    display: flex;
+    width: 100%;
+  }
+
+  /* ── Card ─────────────────────────────────────────── */
+  #product-showcase-{{ section.id }} .product-showcase__item {
+    flex: 0 0 calc(100% / 3);
+    min-width: calc(100% / 3);
+    background-color: var(--ps-bg, #3d2314);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* ── Full-bleed images ────────────────────────────── */
+  #product-showcase-{{ section.id }} .ps-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #product-showcase-{{ section.id }} .ps-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #product-showcase-{{ section.id }} .ps-img--placeholder {
+    background: var(--ps-bg, #3d2314);
+  }
+
+  /* ── Hover image: cocoa bean mask ─────────────────── */
+  #product-showcase-{{ section.id }} .ps-img--hover {
+    -webkit-mask-image: url("{{ cocoa_mask_url }}");
+    mask-image: url("{{ cocoa_mask_url }}");
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    will-change: -webkit-mask-size, mask-size;
+  }
+
+  /* ── Text overlay ─────────────────────────────────── */
+  #product-showcase-{{ section.id }} .ps-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 36px 24px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  #product-showcase-{{ section.id }} .ps-content__top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  #product-showcase-{{ section.id }} .ps-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1.5px solid var(--ps-text, #ffffff);
+    border-radius: var(--radius-pill, 9999px);
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-overline, 0.6875rem);
+    font-weight: 600;
+    letter-spacing: var(--ls-overline, 0.12em);
+    text-transform: uppercase;
+    color: var(--ps-text, #ffffff);
+    opacity: 0.85;
+  }
+
+  #product-showcase-{{ section.id }} h3.ps-name {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-h2);
+    font-weight: 500;
+    letter-spacing: var(--ls-heading);
+    color: var(--ps-text, #ffffff);
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+    margin: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  #product-showcase-{{ section.id }} .ps-badge {
+    transition: opacity 0.4s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #product-showcase-{{ section.id }} .product-showcase__item:hover h3.ps-name,
+    #product-showcase-{{ section.id }} .product-showcase__item:hover .ps-badge {
+      opacity: 0;
+    }
+  }
+
+  #product-showcase-{{ section.id }} .ps-cta {
+    display: inline-block;
+    padding: 13px 30px;
+    background: var(--ps-text, #ffffff);
+    color: var(--ps-bg, #3d2314);
+    font-family: var(--font-primary--family);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 100px;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(10px);
+    white-space: nowrap;
+    transition: none;
+    will-change: opacity, transform;
+  }
+
+  /* ── Arrows ───────────────────────────────────────── */
+  #product-showcase-{{ section.id }} .product-showcase__arrow {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  #product-showcase-{{ section.id }} .product-showcase__arrow:hover {
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+
+  #product-showcase-{{ section.id }} .product-showcase__arrow--prev { left: 16px; }
+  #product-showcase-{{ section.id }} .product-showcase__arrow--next { right: 16px; }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 749px) {
+    #product-showcase-{{ section.id }} .product-showcase__item {
+      flex: 0 0 100%;
+      min-width: 100%;
+    }
+
+    #product-showcase-{{ section.id }} .ps-cta {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (min-width: 750px) and (max-width: 1023px) {
+    #product-showcase-{{ section.id }} .product-showcase__item {
+      flex: 0 0 50%;
+      min-width: 50%;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const GSAP_URL = {{ 'gsap.min.js' | asset_url | json }};
+
+  function initShowcase() {
+    const section = document.getElementById('product-showcase-{{ section.id }}');
+    if (!section) return;
+
+    const track    = section.querySelector('.product-showcase__track');
+    const items    = Array.from(section.querySelectorAll('.product-showcase__item'));
+    const prevBtn  = section.querySelector('.product-showcase__arrow--prev');
+    const nextBtn  = section.querySelector('.product-showcase__arrow--next');
+    if (!items.length) return;
+
+    /* ── Carousel ─────────────────────────────────── */
+    function getVisible() {
+      if (window.innerWidth < 750)  return 1;
+      if (window.innerWidth < 1024) return 2;
+      return 3;
+    }
+
+    let current = 0;
+    const total = items.length;
+
+    function slideTo(index) {
+      const visible  = getVisible();
+      const maxIndex = Math.max(0, total - visible);
+      current = Math.max(0, Math.min(index, maxIndex));
+      const pct = current * (100 / visible);
+      gsap.to(track, { x: `-${pct}%`, duration: 0.55, ease: 'power3.inOut' });
+      prevBtn.style.display = current === 0        ? 'none' : 'flex';
+      nextBtn.style.display = current >= maxIndex  ? 'none' : 'flex';
+    }
+
+    slideTo(0);
+    prevBtn.addEventListener('click', () => slideTo(current - 1));
+    nextBtn.addEventListener('click', () => slideTo(current + 1));
+    window.addEventListener('resize', () => slideTo(current));
+
+    /* Touch swipe */
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) diff > 0 ? slideTo(current + 1) : slideTo(current - 1);
+    });
+
+    /* ── Hover: cocoa bean mask reveal ────────────── */
+    items.forEach(item => {
+      const imgHover = item.querySelector('.ps-img--hover');
+      const cta      = item.querySelector('.ps-cta');
+      if (!imgHover) return;
+
+      let tl = null;
+
+      item.addEventListener('mouseenter', () => {
+        if (window.innerWidth < 750) return;
+        if (tl) tl.kill();
+
+        tl = gsap.timeline();
+        tl.to(imgHover, {
+          maskSize: '280% 280%',
+          WebkitMaskSize: '280% 280%',
+          duration: 1.1,
+          ease: 'power2.inOut',
+          force3D: true
+        }, 0);
+        tl.to(cta, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.inOut'
+        }, 0.3);
+      });
+
+      item.addEventListener('mouseleave', () => {
+        if (window.innerWidth < 750) return;
+        if (tl) tl.kill();
+
+        tl = gsap.timeline();
+        tl.to(cta, {
+          autoAlpha: 0,
+          y: 10,
+          duration: 0.3,
+          ease: 'power2.inOut'
+        }, 0);
+        tl.to(imgHover, {
+          maskSize: '0% 0%',
+          WebkitMaskSize: '0% 0%',
+          duration: 0.75,
+          ease: 'power2.inOut',
+          force3D: true
+        }, 0.05);
+      });
+    });
+  }
+
+  if (typeof gsap !== 'undefined') {
+    initShowcase();
+  } else {
+    const s = document.createElement('script');
+    s.src = GSAP_URL;
+    s.onload = initShowcase;
+    document.head.appendChild(s);
+  }
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Produkt Showcase",
+  "tag": "section",
+  "class": "product-showcase-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button-Text",
+      "default": "Entdecke das Produkt"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_viewport_height",
+      "label": "Viewport-Höhe (vh) verwenden",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "viewport_height",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Höhe in vh",
+      "default": 70,
+      "info": "Aktiv wenn Viewport-Höhe aktiviert"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 300,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Mindesthöhe in px",
+      "default": 560,
+      "info": "Aktiv wenn Viewport-Höhe deaktiviert"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Produkt",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Produktname",
+          "default": "Kakao Nibs"
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Badge (z.B. Bestseller)",
+          "info": "Leer lassen um auszublenden"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Standard-Bild"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_hover",
+          "label": "Hover-Bild (optional)"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Hintergrundfarbe",
+          "default": "#3d2314"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Textfarbe",
+          "default": "#f9f0e6"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produkt Showcase",
+      "blocks": [
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "Kakao Nibs",
+            "background_color": "#3d2314",
+            "text_color": "#f9f0e6"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "Kakaopulver",
+            "background_color": "#7a4a2e",
+            "text_color": "#fff8f0"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "Kakaobutter",
+            "background_color": "#f5deb3",
+            "text_color": "#3d2314"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

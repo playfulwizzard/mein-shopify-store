@@ -1,35 +1,431 @@
-{% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
+{%- comment -%}
+  Blog-Übersichtsseite: Header (Titel, optionaler Untertext/Bild), Kategorie-Filterleiste
+  (native Artikel-Tags) und Artikel-Grid (Bild, Titel, Tag, Datum). Alle Inhalte kommen
+  direkt vom nativen Blog-/Artikel-Objekt — keine Metafelder/Metaobjekte nötig.
+{%- endcomment -%}
+{%- assign categories = 'Herencia Esmeraldas,Kakaowissen,Rituale & Achtsamkeit,Rezepte,Events,Kooperationen' | split: ',' -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
-{% endcomment %}
+<div class="blog-hero full-width">
+  <div class="blog-hero__pattern" aria-hidden="true"></div>
 
-<h1>{{ blog.title }}</h1>
+  <div class="blog-hero__inner">
+    <nav class="blog-hero__breadcrumb" aria-label="Brotkrümel-Navigation">
+      <a class="blog-hero__breadcrumb-link" href="{{ routes.root_url }}">Startseite</a>
+      <span class="blog-hero__breadcrumb-sep" aria-hidden="true">›</span>
+      <span class="blog-hero__breadcrumb-current" aria-current="page">{{ blog.title | escape }}</span>
+    </nav>
 
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {{ article.image | image_url: width: 1000 | image_tag }}
-      {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
+    <h1 class="blog-hero__heading">{{ blog.title | escape }}</h1>
+
+    {%- if section.settings.subheading != blank -%}
+      <div class="blog-hero__subheading rte">{{ section.settings.subheading }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.header_image != blank -%}
+    <div class="blog-hero__media">
+      {{- section.settings.header_image
+        | image_url: width: 1600
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          class: 'blog-hero__img',
+          alt: section.settings.header_image.alt | default: blog.title | escape
+      -}}
     </div>
-  {% endfor %}
-
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
   {%- endif -%}
-{% endpaginate %}
+</div>
+
+<div class="blog-grid">
+
+  {%- comment -%}── Kategorie-Filterleiste ──{%- endcomment -%}
+  <div class="blog-filter">
+    <div class="blog-filter__pills">
+      <span class="blog-filter__label">Kategorie:</span>
+      <a href="{{ blog.url }}" class="blog-filter__pill{% if current_tags == empty %} blog-filter__pill--active{% endif %}">Alle</a>
+      {%- for cat in categories -%}
+        {%- if blog.all_tags contains cat -%}
+          <a
+            href="{{ blog.url }}/tagged/{{ cat | handle }}"
+            class="blog-filter__pill{% if current_tags contains cat %} blog-filter__pill--active{% endif %}"
+          >{{ cat }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%}── Artikel-Grid ──{%- endcomment -%}
+  {% paginate blog.articles by 9 %}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="blog-grid__list" role="list">
+        {%- for article in blog.articles -%}
+          {%- assign delay = forloop.index0 | modulo: 3 | times: 0.1 | round: 2 -%}
+          <li class="blog-grid__item" data-reveal="stagger" data-reveal-delay="{{ delay }}">
+            <a class="blog-grid__link" href="{{ article.url }}">
+
+              <div class="blog-grid__media">
+                {%- if article.image != blank -%}
+                  {{- article.image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'blog-grid__img',
+                      alt: article.image.alt | default: article.title | escape
+                  -}}
+                {%- else -%}
+                  <div class="blog-grid__img-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+                {%- endif -%}
+              </div>
+
+              <div class="blog-grid__body">
+                {%- assign has_tags = false -%}
+                {%- for cat in categories -%}
+                  {%- if article.tags contains cat -%}
+                    {%- assign has_tags = true -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if has_tags -%}
+                  <div class="blog-grid__tags">
+                    {%- for cat in categories -%}
+                      {%- if article.tags contains cat -%}
+                        <span class="blog-grid__tag-chip">{{ cat }}</span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+                <h2 class="blog-grid__title">{{ article.title | escape }}</h2>
+                <p class="blog-grid__date">{{ article.published_at | time_tag: '%d. %B %Y' }}</p>
+              </div>
+
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="blog-grid__empty">Noch keine Beiträge vorhanden.</p>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="blog-grid__pagination" aria-label="Pagination">
+        {{ paginate | default_pagination }}
+      </nav>
+    {%- endif -%}
+  {% endpaginate %}
+
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   BLOG HERO
+══════════════════════════════════════════════════════ */
+.blog-hero {
+  position: relative;
+  background-color: var(--color-midnight);
+  padding-top: calc(var(--nav-height) + var(--space-xl));
+  padding-bottom: var(--space-xl);
+  overflow: hidden;
+}
+
+.blog-hero__pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://cdn.shopify.com/s/files/1/1032/5409/8250/files/pattern-line-lct-3.webp?v=1784054709');
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blog-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.blog-hero__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.blog-hero__breadcrumb-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-hero__breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.blog-hero__breadcrumb-sep {
+  opacity: 0.5;
+}
+
+.blog-hero__breadcrumb-current {
+  color: #fff;
+  opacity: 0.6;
+}
+
+.blog-hero__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h1);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-gold);
+  margin: 0 0 0.75rem;
+}
+
+.blog-hero__subheading {
+  max-width: 60ch;
+}
+
+.blog-hero__subheading.rte p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  color: #fff;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.blog-hero__media {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-xl);
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+}
+
+.blog-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════
+   FILTERLEISTE
+══════════════════════════════════════════════════════ */
+.blog-grid {
+  padding-block: var(--section-py, 4rem);
+}
+
+.blog-filter {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  padding-bottom: 2rem;
+}
+
+.blog-filter__pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.blog-filter__label {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+
+.blog-filter__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  color: var(--color-foreground);
+  background: transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.blog-filter__pill:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.blog-filter__pill--active {
+  background-color: var(--color-midnight);
+  border-color: var(--color-midnight);
+  color: #fff;
+}
+
+/* ══════════════════════════════════════════════════════
+   ARTIKEL-GRID
+══════════════════════════════════════════════════════ */
+.blog-grid__list {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  list-style: none;
+  padding-block: 0;
+  margin-block: 0;
+}
+
+.blog-grid__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  text-decoration: none;
+  color: var(--color-foreground);
+  transition: transform 0.3s ease;
+}
+
+.blog-grid__link:hover {
+  transform: translateY(-4px);
+}
+
+.blog-grid__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 0.5rem);
+  background-color: var(--color-cream);
+}
+
+.blog-grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.blog-grid__link:hover .blog-grid__img {
+  transform: scale(1.04);
+}
+
+.blog-grid__img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.3;
+}
+
+.blog-grid__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.blog-grid__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.blog-grid__tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 9999px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 600;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.blog-grid__title {
+  font-family: var(--font-display);
+  font-size: var(--type-h3, 1.4rem);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--color-foreground);
+  transition: color 0.2s ease;
+}
+
+.blog-grid__link:hover .blog-grid__title {
+  color: var(--color-gold);
+}
+
+.blog-grid__date {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.55;
+  margin: 0;
+}
+
+.blog-grid__empty {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  padding-block: 4rem;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.blog-grid__pagination {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  padding-top: 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .blog-hero {
+    padding-top: calc(var(--nav-height) + 2rem);
+  }
+
+  .blog-hero__heading {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+
+  .blog-grid__list {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.blog",
-  "settings": []
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Untertext",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "image_picker",
+      "id": "header_image",
+      "label": "Header-Bild",
+      "info": "Leer lassen um auszublenden"
+    }
+  ]
 }
 {% endschema %}

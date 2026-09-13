@@ -1,17 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
       "settings": {
-        "min_height": 600,
+        "media_type": "image",
+        "image": "shopify://shop_images/02_Hero.webp",
+        "video_url": "",
+        "min_height": 1000,
         "overlay_color": "#3d2314",
         "overlay_opacity": 40,
-        "heading": "Echte Kakao-Kultur",
-        "subheading": "Handverlesene Kakaoprodukte aus nachhaltigem Anbau",
-        "content_alignment": "center",
+        "overline": "DIREKT AUS ECUADOR · ZEREMONIELLE QUALITÄT",
+        "heading": "Kakao Online Shop",
+        "subheading": "Wilde Schokolade aus dem Dschungel Ecuadors",
+        "content_alignment": "left",
         "text_color": "#ffffff",
         "cta_label": "Jetzt entdecken",
-        "cta_url": "/collections/all"
+        "cta_url": "/collections/all",
+        "cta_primary_color": "#d9a123",
+        "cta_primary_text_color": "#09192d",
+        "cta_secondary_label": "Unsere Geschichte",
+        "cta_secondary_url": "",
+        "badge_image": "shopify://shop_images/Ebene_1_aa8020a7-5206-4665-b4f7-cdae5a53023e.svg"
+      }
+    },
+    "collection_grid_6U64Qf": {
+      "type": "collection-grid",
+      "blocks": {
+        "collection_item_NxJW3F": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "rohkakao",
+            "label": "",
+            "text": "Kakaomasse für Zeremonien und mehr"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_NxJW3F"
+      ],
+      "name": "Kategorie-Grid",
+      "settings": {
+        "bg_image": "shopify://shop_images/03_Kategorien-bg.webp",
+        "overlay_color": "#09192d",
+        "overlay_opacity": 0,
+        "heading": "Unsere Kategorien",
+        "subheading": "",
+        "columns": "2"
       }
     },
     "usp": {
@@ -20,6 +63,7 @@
         "usp-1": {
           "type": "usp_item",
           "settings": {
+            "icon": "shopify://shop_images/Hand-blau_4x_9a453f1e-de2a-4494-b00f-ca85b042153c.webp",
             "title": "100% Bio",
             "text": "Alle unsere Kakao-Produkte sind zertifiziert biologisch angebaut."
           }
@@ -27,6 +71,7 @@
         "usp-2": {
           "type": "usp_item",
           "settings": {
+            "icon": "shopify://shop_images/Cacao-blau_4x_234cc481-d1b9-4bc4-8100-441aacb04a2d.webp",
             "title": "Fair Trade",
             "text": "Direkte Partnerschaften mit Kakaobauern für faire Löhne."
           }
@@ -34,6 +79,7 @@
         "usp-3": {
           "type": "usp_item",
           "settings": {
+            "icon": "shopify://shop_images/Handschuetteln-blau_4x_bd053ad1-c43d-471d-9876-a6bc2a05fab6.webp",
             "title": "Handverlesen",
             "text": "Jede Bohne wird sorgfältig ausgewählt und verarbeitet."
           }
@@ -41,67 +87,560 @@
         "usp-4": {
           "type": "usp_item",
           "settings": {
+            "icon": "shopify://shop_images/pin-blau_4x_b01dada2-30e1-4d9b-a168-86739b6302f5.webp",
             "title": "Schneller Versand",
             "text": "Lieferung in 2–3 Werktagen direkt zu dir nach Hause."
           }
         }
       },
-      "block_order": ["usp-1", "usp-2", "usp-3", "usp-4"],
+      "block_order": [
+        "usp-1",
+        "usp-2",
+        "usp-3",
+        "usp-4"
+      ],
       "settings": {
-        "background_color": "#f9f5f0"
+        "heading": "",
+        "background_color": "#fff5d6"
       }
     },
-    "story": {
-      "type": "image-with-text",
+    "product_showcase": {
+      "type": "product-showcase",
+      "blocks": {
+        "card-1": {
+          "type": "product_card",
+          "settings": {
+            "title": "Kakao Nibs",
+            "badge_label": "Bestseller",
+            "url": "",
+            "image": "shopify://shop_images/Firefly_Gemini_Flash__Product_photo_of_a_kraft_paper_standing_pouch_bag_the_packaging_looks_exactly_like_28092.png",
+            "image_hover": "shopify://shop_images/Firefly_Gemini_Flash_The_same_kraft_paper_standing_pouch_bag_from_the_reference_image_Herencia_Esmeralda_948960.png",
+            "background_color": "#3d2314",
+            "text_color": "#09192d"
+          }
+        },
+        "card-2": {
+          "type": "product_card",
+          "settings": {
+            "title": "Kakaopulver",
+            "badge_label": "Bestseller",
+            "url": "",
+            "image": "shopify://shop_images/Firefly_Gemini_Flash__Product_photo_of_a_kraft_paper_standing_pouch_bag_the_packaging_looks_exactly_like_28092.png",
+            "image_hover": "shopify://shop_images/Firefly_Gemini_Flash__The_same_kraft_paper_standing_pouch_bag_from_the_reference_image_Herencia_Esmerald_28092.png",
+            "background_color": "#7a4a2e",
+            "text_color": "#09192d"
+          }
+        },
+        "card-3": {
+          "type": "product_card",
+          "settings": {
+            "title": "Kakaobutter",
+            "badge_label": "Bestseller",
+            "url": "",
+            "image": "shopify://shop_images/Firefly_Gemini_Flash__Product_photo_of_a_kraft_paper_standing_pouch_bag_the_packaging_looks_exactly_like_28092.png",
+            "image_hover": "shopify://shop_images/Firefly_Gemini_Flash_The_same_kraft_paper_standing_pouch_bag_from_the_reference_image_Herencia_Esmeralda_948960-2.png",
+            "background_color": "#f5deb3",
+            "text_color": "#3d2314"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ],
       "settings": {
-        "image_position": "left",
-        "image_ratio": "landscape",
-        "heading": "Unsere Geschichte",
-        "text": "<p>La Chocolatera wurde aus einer tiefen Leidenschaft für echten, unverfälschten Kakao geboren. Wir glauben daran, dass guter Kakao nicht nur schmeckt – er erzählt eine Geschichte von Boden, Sonne und Menschen.</p><p>Unsere Produkte kommen direkt von Kakaobauern, mit denen wir seit Jahren zusammenarbeiten. Fair, nachhaltig und mit vollem Respekt für die Natur.</p>",
-        "cta_label": "Mehr über uns",
-        "cta_url": "/pages/ueber-uns",
+        "cta_label": "Entdecke das Produkt",
+        "use_viewport_height": true,
+        "viewport_height": 70,
+        "min_height": 520
+      }
+    },
+    "about_hero_AwLCtV": {
+      "type": "about-hero",
+      "name": "About Hero",
+      "settings": {
+        "heading": "Aus dem Dschungel im Besitz der Bauerngemeinschaft",
+        "heading_emphasis": "und einer Geschichte",
+        "text": "<p>La Chocolatera wurde aus einer tiefen Leidenschaft für echten, unverfälschten Kakao geboren. Wir arbeiten direkt mit den Kakaobauern von der Genossenschaft Herencia Esmeraldas in Ecuador zusammen.  Unsere Produkte erzählen eine Geschichte von Boden, Sonne und Menschen.</p>",
+        "cta_primary_label": "Unsere Geschichte",
+        "cta_primary_url": "",
+        "cta_secondary_label": "Herencia Esmeraldas entdecken",
+        "cta_secondary_url": ""
+      }
+    },
+    "about_story_VTUjQ9": {
+      "type": "about-story",
+      "name": "Über uns – Story",
+      "settings": {
+        "overline_quote": "Über die Inhaberin",
+        "quote_heading": "Weil es mir wichtig ist, den Genuss bester Kakao-Produkte aus der Kultur Ecuadors auch hier zugänglich zu machen.",
+        "portrait_image": "shopify://shop_images/ecuador-img-3.webp",
+        "overline_story": "Miriams Geschichte",
+        "story_heading": "Eine Anthropologin mit Herz für Ecuador und für außergewöhnlichen Kakao",
+        "story_text": "<p>Miriam Greiner hat ecuadorianische Wurzeln und weiß seit Kindheitstagen, was es bedeutet, wenn Lebensmittel mehr sind als Nahrung. Wenn sie Kultur, Gemeinschaft und Geschichte tragen.</p><p>Auf einer Reise in ihre zweite Heimat Ecuador entdeckte Miriam die Produkte von Herencia Esmeraldas- Ein Kakao, der sie sofort in seinen Bann zog.</p>",
+        "quote_text": "Als Anthropologin interessiert mich nicht nur das Produkt – sondern wer es anbaut, warum, und was es für seine Gemeinschaft bedeutet.",
+        "quote_author": "Miriam",
+        "cta_label": "Zum Shop",
+        "cta_url": "",
+        "partner_map_url": "",
+        "partner_name": "Café Miriam",
+        "partner_url": "cafe-stephanskirchen.de",
+        "partner_location": "Stephanskirchen",
+        "values_overline": "Unsere Haltung",
+        "values_heading": "Was uns antreibt",
+        "values_text": "La Chocolatera steht für eine Art des Handels, die über Profit hinausgeht – für Produkte, die gut sind: für dich, für die Bauern und für die Erde.",
         "background_color": "#ffffff"
       }
     },
-    "categories": {
-      "type": "collection-grid",
-      "blocks": {},
-      "block_order": [],
+    "image_hotspots_YAP6Up": {
+      "type": "image-hotspots",
+      "blocks": {
+        "hotspot_NBLUWf": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 30,
+            "position_y": 40,
+            "tab_label": "Die Bohne",
+            "title": "Die Bohne als Herzstück",
+            "text": "<p>Beschreibung zum ersten Punkt.</p>",
+            "product": "",
+            "cta_label": "",
+            "cta_url": ""
+          }
+        },
+        "hotspot_FBwpdN": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 65,
+            "position_y": 60,
+            "tab_label": "Die Bauern",
+            "title": "Die Bauern vor Ort",
+            "text": "<p>Beschreibung zum zweiten Punkt.</p>",
+            "product": "",
+            "cta_label": "",
+            "cta_url": ""
+          }
+        },
+        "hotspot_mEWPty": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 80,
+            "position_y": 25,
+            "tab_label": "Der Mischwald",
+            "title": "Der Mischwald als Lebensraum",
+            "text": "<p>Beschreibung zum dritten Punkt.</p>",
+            "product": "",
+            "cta_label": "",
+            "cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_NBLUWf",
+        "hotspot_FBwpdN",
+        "hotspot_mEWPty"
+      ],
+      "name": "Bild-Hotspots",
       "settings": {
-        "heading": "Unsere Kategorien",
-        "columns": "3"
+        "heading": "Die Essenz von Herencia",
+        "background_style": "pattern",
+        "background_color": "#09192d",
+        "background_image": "shopify://shop_images/farmer-3.webp",
+        "pattern_size": 280,
+        "panel_background_color": "#fefcfa",
+        "corner_radius": 0,
+        "image": "shopify://shop_images/farmer-3.webp",
+        "image_bg": "#f0ebe4",
+        "pin_inactive_bg": "#ffffff",
+        "pin_inactive_color": "#3d2314",
+        "pin_active_bg": "#3d2314",
+        "pin_active_color": "#ffffff"
       }
     },
-    "featured": {
+    "comparison": {
+      "type": "comparison-table",
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Direktimport vom Produzenten",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "no",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Rohverarbeitung (kalt)",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "no",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Zeremonielle Qualität",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "no",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Bio-Qualität",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "yes",
+            "col2_custom": "",
+            "col3_value": "partial",
+            "col3_custom": ""
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Transparente Lieferkette",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "partial",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "label": "Faire Produzentenlöhne",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "yes",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "label": "Female Led Company",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "no",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        },
+        "row-8": {
+          "type": "row",
+          "settings": {
+            "label": "Aus Mischwäldern",
+            "col1_value": "yes",
+            "col1_custom": "",
+            "col2_value": "no",
+            "col2_custom": "",
+            "col3_value": "no",
+            "col3_custom": ""
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6",
+        "row-7",
+        "row-8"
+      ],
+      "settings": {
+        "heading": "Warum La Chocolatera die bessere Wahl ist",
+        "subtitle": "Nicht jeder Kakao ist gleich. Der Unterschied zwischen zeremoniellen Rohkakao von La Chocolatera, klassischem Fairtrade-Kakao und industriell verarbeitetem Kakao ist erheblich – hier siehst du warum.",
+        "footer_note": "Industriekakao wird erhitzt, geröstet und mit Zusätzen versetzt – dabei gehen wertvolle Inhaltsstoffe verloren. Klassischer Fairtrade-Kakao ist ein Schritt in die richtige Richtung, bleibt aber oft beim Thema Rohverarbeitung und Direktimport zurück. Zeremonieller Rohkakao von La Chocolatera vereint all das: bio, roh, direkt und fair – ohne Kompromisse.",
+        "col1_name": "La Chocolatera",
+        "col2_name": "Klassischer Fair Trade",
+        "col3_name": "Industriekakao",
+        "background_color": "#f9f5f0",
+        "col_background_color": "#ffffff",
+        "alt_row_background_color": "#f5ede0",
+        "featured_col_background_color": "#3d2314",
+        "featured_col_text_color": "#f9f0e6"
+      }
+    },
+    "cta_ceremony_Def9ge": {
+      "type": "cta-ceremony",
+      "name": "CTA Zeremonie",
+      "settings": {
+        "image": "shopify://shop_images/bg-cta.webp",
+        "enable_parallax": true,
+        "parallax_strength": 12,
+        "min_height": 600,
+        "overlay_color": "#09192d",
+        "overlay_opacity": 50,
+        "heading": "Tauche ein in die Kraft des Kakaos",
+        "body": "<p>Die Kakao-Zeremonie ist ein uraltes Ritual, das Körper, Geist und Seele verbindet. Echter zeremonieller Kakao öffnet das Herz — physisch und metaphorisch.</p>",
+        "emphasis": "Erlebe, was echter Kakao kann.",
+        "text_color": "#ffffff",
+        "cta_label": "Zeremonie entdecken",
+        "cta_url": "",
+        "cta_primary_color": "#d9a123",
+        "cta_primary_text_color": "#09192d",
+        "cta_secondary_label": "Produkte ansehen",
+        "cta_secondary_url": ""
+      }
+    },
+    "featured_products_dVKziH": {
       "type": "featured-products",
+      "name": "Highlight-Produkte",
       "settings": {
         "heading": "Highlight-Produkte",
+        "collection": "erweiterte-produke",
         "products_to_show": 4,
         "columns": "4",
         "show_price": true,
-        "cta_label": "Alle Produkte",
-        "cta_url": "/collections/all"
+        "cta_label": "",
+        "cta_url": ""
       }
     },
-    "banner": {
-      "type": "image-banner",
+    "b2b_banner": {
+      "type": "b2b-banner",
       "settings": {
-        "max_height": 400,
-        "image_position": "center center",
-        "full_width": true
+        "image": "shopify://shop_images/11_B2B-bg.webp",
+        "min_height": 500,
+        "enable_parallax": true,
+        "parallax_strength": 12,
+        "overlay_color": "#09192d",
+        "gradient_direction": "to top",
+        "content_position": "bottom-right",
+        "heading": "Kakao für Unternehmen & Gastro",
+        "body": "<p>Du führst ein Café, ein Restaurant oder bietest Kakao-Zeremonien an? Wir liefern zeremonielle Qualität auch in größeren Mengen — mit persönlicher Beratung und faire Konditionen.</p>",
+        "text_color": "#ffffff",
+        "cta_label": "B2B Anfrage stellen",
+        "cta_url": "",
+        "cta_style": "outline",
+        "cta_color": "#ffffff",
+        "cta_text_color": "#09192d"
       }
     },
-    "blog": {
-      "type": "blog-teaser",
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Die beste Schokolade und der beste Kakao überhaupt! Ich durfte bereits die Schokotafeln, das Kakaopulver, die Kakaomasse und die Nibs probieren und bin absolut begeistert. Dass zusätzlich alles fair und nachhaltig produziert wird, macht das Ganze für mich perfekt.",
+            "avatar": "shopify://shop_images/foto_1.webp",
+            "name": "Denise"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Für mich ist dieser Cacao nicht einfach ein Getränk, sondern eine bewusste Begleiterin für Herzöffnung, Weiblichkeit und tiefe Verbindung — im Alltag genauso wie in Zeremonien.",
+            "avatar": "shopify://shop_images/foto-4.webp",
+            "name": "Sue"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Der Kakao hat mich schon beim ersten mal Probieren durch seinen weich-cremigen und authentischen Geschmack überzeugt. Für mich der sanfte Energie-Boost am Morgen (für Schokoliebhaber😊)",
+            "avatar": "shopify://shop_images/foto_2.webp",
+            "name": "Andreas"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
       "settings": {
-        "heading": "Aus unserem Blog",
-        "articles_count": 3,
-        "show_image": true,
-        "show_date": true,
-        "show_excerpt": true,
-        "cta_label": "Alle Beiträge"
+        "heading": "Echte Stimmen, echte Gefühle",
+        "heading_color": "#ffffff",
+        "background_color": "#09192d",
+        "background_image": "shopify://shop_images/bg-pattern.webp",
+        "overlay_opacity": 85,
+        "corner_radius": 0,
+        "card_background_color": "#fefcfa",
+        "card_text_color": "#09192d",
+        "star_color": "#d9a123"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist der Unterschied zwischen zeremoniell und Industrie?",
+            "answer": "<p>Zeremonieller Kakao wird kalt und schonend verarbeitet, ohne Erhitzung oder Zusätze.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Warum ist die Schokolade so teuer?",
+            "answer": "<p>Weil er wirklich fair ist und keiner abgezockt wird wie beim industriellen Kakao.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Woher kommt euer Kakao genau?",
+            "answer": "<p>Aus der Provinz Los Ríos in Ecuador, von unserem Partner Miriam und ihrem Team.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich auch größere Mengen bestellen?",
+            "answer": "<p>Ja, über unser B2B-Angebot liefern wir auch für Cafés, Restaurants und Zeremonienleiter.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Ist der Versand klimafreundlich?",
+            "answer": "<p>Wir versuchen CO2-neutral zu versenden und kompensieren alle Emissionen.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Habt ihr eine Rückgabegarantie?",
+            "answer": "<p>Ja, 30 Tage Geld-zurück-Garantie wenn du nicht zufrieden bist.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "overline": "HÄUFIGE FRAGEN",
+        "heading": "Häufige Fragen",
+        "subheading": "Alles Wichtige rund ums Thema Rohkakao kaufen, Kakaobohnen aus Ecuador und zeremonielle Kakaoprodukte."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Bleib auf dem Laufenden",
+        "text": "Rezepte, Neuigkeiten aus Ecuador und exklusive Angebote — direkt in dein Postfach.",
+        "placeholder": "Deine E-Mail-Adresse",
+        "button_label": "Anmelden",
+        "success_message": "Danke! Bitte bestätige deine Anmeldung über den Link in deiner E-Mail.",
+        "background_color": "#09192d",
+        "text_color": "#ffffff",
+        "button_color": "#d9a123",
+        "button_text_color": "#09192d"
+      }
+    },
+    "instagram_feed": {
+      "type": "instagram-feed",
+      "blocks": {
+        "post1": {
+          "type": "post",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "post2": {
+          "type": "post",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "post3": {
+          "type": "post",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "post4": {
+          "type": "post",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "post5": {
+          "type": "post",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "post6": {
+          "type": "post",
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "post1",
+        "post2",
+        "post3",
+        "post4",
+        "post5",
+        "post6"
+      ],
+      "settings": {
+        "heading": "lachocolatera auf Instagram",
+        "subheading": "Folge uns für tägliche Kakao-Inspiration",
+        "instagram_url": "https://www.instagram.com/la_chocolatera_cacao_cafe/",
+        "cta_label": "Alle Beiträge ansehen",
+        "snapwidget_id": "",
+        "background_color": "#f5ede0",
+        "heading_color": "#09192d",
+        "text_color": "#09192d"
       }
     }
   },
-  "order": ["hero", "usp", "story", "categories", "featured", "banner", "blog"]
+  "order": [
+    "hero",
+    "collection_grid_6U64Qf",
+    "usp",
+    "product_showcase",
+    "about_hero_AwLCtV",
+    "about_story_VTUjQ9",
+    "image_hotspots_YAP6Up",
+    "comparison",
+    "cta_ceremony_Def9ge",
+    "featured_products_dVKziH",
+    "b2b_banner",
+    "testimonials",
+    "faq",
+    "newsletter",
+    "instagram_feed"
+  ]
 }

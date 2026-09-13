@@ -1,0 +1,321 @@
+{%- assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0 -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .testimonials__box {
+    background-color: {{ section.settings.background_color }};
+    border-radius: {{ section.settings.corner_radius }}px;
+  }
+  {%- if section.settings.background_image != blank -%}
+  #shopify-section-{{ section.id }} .testimonials__box {
+    background-image: url({{ section.settings.background_image | image_url: width: 1920 }});
+    background-size: cover;
+    background-position: center;
+  }
+  #shopify-section-{{ section.id }} .testimonials__overlay {
+    background-color: {{ section.settings.background_color }};
+    opacity: {{ overlay_opacity }};
+  }
+  {%- endif -%}
+  #shopify-section-{{ section.id }} .testimonials__heading {
+    color: {{ section.settings.heading_color }};
+  }
+  #shopify-section-{{ section.id }} .testimonials__card {
+    background-color: {{ section.settings.card_background_color }};
+    color: {{ section.settings.card_text_color }};
+  }
+  #shopify-section-{{ section.id }} .testimonials__stars {
+    color: {{ section.settings.star_color }};
+  }
+  #shopify-section-{{ section.id }} .testimonials__avatar-fallback {
+    background-color: {{ section.settings.star_color }};
+    color: {{ section.settings.card_background_color }};
+  }
+{% endstyle %}
+
+<div class="testimonials">
+  <div class="testimonials__box" data-reveal="fade-in">
+
+    {%- if section.settings.background_image != blank -%}
+      <div class="testimonials__overlay" aria-hidden="true"></div>
+    {%- endif -%}
+
+    <div class="testimonials__inner">
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="testimonials__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="testimonials__grid">
+          {%- for block in section.blocks -%}
+            <div class="testimonials__card" {{ block.shopify_attributes }}>
+
+              {%- if block.settings.rating > 0 -%}
+                <div class="testimonials__stars" aria-hidden="true">
+                  {%- for i in (1..5) -%}
+                    {%- if i <= block.settings.rating -%}★{%- else -%}☆{%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.quote != blank -%}
+                <p class="testimonials__quote">&quot;{{ block.settings.quote | escape }}&quot;</p>
+              {%- endif -%}
+
+              {%- if block.settings.name != blank -%}
+                <div class="testimonials__author">
+                  {%- if block.settings.avatar != blank -%}
+                    {{- block.settings.avatar | image_url: width: 96 | image_tag: loading: 'lazy', width: 48, height: 48, class: 'testimonials__avatar', alt: block.settings.name | escape -}}
+                  {%- else -%}
+                    <span class="testimonials__avatar-fallback" aria-hidden="true">{{ block.settings.name | slice: 0, 1 | upcase }}</span>
+                  {%- endif -%}
+                  <span class="testimonials__name">— {{ block.settings.name | escape }}</span>
+                </div>
+              {%- endif -%}
+
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+
+  .testimonials {
+    padding-block: var(--section-py, 5rem);
+  }
+
+  .testimonials__box {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .testimonials__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .testimonials__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonials__heading {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: 500;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+    text-align: center;
+    margin: 0 0 var(--space-xl);
+  }
+
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .testimonials__card {
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .testimonials__stars {
+    font-size: var(--type-body-lg);
+    letter-spacing: 0.15em;
+    line-height: 1;
+  }
+
+  .testimonials__quote {
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: var(--lh-body);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .testimonials__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+  }
+
+  .testimonials__avatar,
+  .testimonials__avatar-fallback {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .testimonials__avatar {
+    object-fit: cover;
+  }
+
+  .testimonials__avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--type-h4);
+    font-weight: 500;
+  }
+
+  .testimonials__name {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--type-body);
+  }
+
+  /* ── Mobile ────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .testimonials {
+      padding-block: var(--space-xl);
+    }
+    .testimonials__box {
+      padding: var(--space-lg) var(--space-md);
+    }
+    .testimonials__heading {
+      margin-bottom: var(--space-lg);
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kundenstimmen",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Echte Stimmen, echte Gefühle"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Überschriftfarbe",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Hintergrund"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Muster / Hintergrundbild",
+      "info": "Optional, wird mit der Hintergrundfarbe überblendet"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Überblendung Hintergrundfarbe",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 85,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Eckenradius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Karten"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Hintergrund",
+      "default": "#FEFCFA"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Textfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Sternfarbe",
+      "default": "#D9A123"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Stimme",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Bewertung",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Zitat",
+          "default": "Der beste Kakao, den ich je probiert habe."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Foto",
+          "info": "Optional, ohne Foto wird der Anfangsbuchstabe angezeigt"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Sarah M."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kundenstimmen",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

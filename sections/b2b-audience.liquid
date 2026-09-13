@@ -1,0 +1,366 @@
+{%- comment -%}
+  B2B – Für wen: Midnight-Hintergrund, zentrierte Überschrift, darunter
+  Karten-Raster (4 Spalten). Jede Karte: goldener Icon-Kreis (Bild
+  optional, sonst Anfangsbuchstabe der Überschrift als Platzhalter wie
+  bei ceremony-ritual-fit__usp), Titel, Text, Trennlinie, Bullet-Liste.
+{%- endcomment -%}
+
+{%- assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0 -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .b2ba {
+    background-color: {{ section.settings.background_color }};
+  }
+  {%- if section.settings.background_image != blank -%}
+  #shopify-section-{{ section.id }} .b2ba__bg-img {
+    background-image: url({{ section.settings.background_image | image_url: width: 1920 }});
+  }
+  #shopify-section-{{ section.id }} .b2ba__overlay {
+    background-color: {{ section.settings.background_color }};
+    opacity: {{ overlay_opacity }};
+  }
+  {%- endif -%}
+{% endstyle %}
+
+<div class="b2ba full-width">
+
+  {%- if section.settings.background_image != blank -%}
+    <div class="b2ba__bg-img" aria-hidden="true"></div>
+    <div class="b2ba__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="b2ba__inner">
+
+    <div class="b2ba__header">
+      {%- if section.settings.overline != blank -%}
+        <p class="b2ba__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="b2ba__heading" data-reveal="fade-up" data-reveal-delay="0.08">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="b2ba__grid">
+        {%- for block in section.blocks -%}
+          {%- assign delay = forloop.index0 | modulo: 4 | times: 0.08 | round: 2 -%}
+          <div class="b2ba__card" data-reveal="fade-up" data-reveal-delay="{{ delay }}" {{ block.shopify_attributes }}>
+
+            <div class="b2ba__icon">
+              {%- if block.settings.icon != blank -%}
+                {{- block.settings.icon | image_url: width: 88 | image_tag: loading: 'lazy', class: 'b2ba__icon-img', alt: '' -}}
+              {%- else -%}
+                <span class="b2ba__icon-letter" aria-hidden="true">{{ block.settings.heading | slice: 0, 1 | upcase }}</span>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.heading != blank -%}
+              <h3 class="b2ba__card-heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+
+            {%- if block.settings.text != blank -%}
+              <p class="b2ba__card-text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+
+            {%- assign bullet_list = block.settings.bullets | newline_to_br | split: '<br />' -%}
+            {%- if bullet_list.size > 0 -%}
+              <ul class="b2ba__bullets">
+                {%- for bullet in bullet_list -%}
+                  {%- assign bullet_trimmed = bullet | strip -%}
+                  {%- if bullet_trimmed != blank -%}
+                    <li>{{ bullet_trimmed | escape }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   B2B AUDIENCE — "Für wen"
+══════════════════════════════════════════════════════ */
+.b2ba {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--section-py, 5rem);
+}
+
+.b2ba__bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.b2ba__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.b2ba__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--page-width, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--page-margin, 20px);
+}
+
+.b2ba__header {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto var(--space-2xl);
+}
+
+.b2ba__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.b2ba__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: #fff;
+  margin: 0;
+}
+
+/* ── Karten-Raster ──────────────────────────────────────── */
+.b2ba__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.b2ba__card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.b2ba__icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+}
+
+.b2ba__icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.b2ba__icon-letter {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-midnight);
+  line-height: 1;
+}
+
+.b2ba__card-heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h4);
+  font-weight: 400;
+  line-height: var(--lh-subhead);
+  color: #fff;
+  margin: 0 0 0.75rem;
+}
+
+.b2ba__card-text {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 300;
+  line-height: var(--lh-body);
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 var(--space-md);
+}
+
+.b2ba__bullets {
+  list-style: none;
+  margin: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.b2ba__bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: rgba(255, 255, 255, 0.8);
+  line-height: var(--lh-body);
+}
+
+.b2ba__bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .b2ba__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .b2ba__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "B2B – Für wen",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "FÜR WEN"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Maßgeschneidert für Profis"
+    },
+    {
+      "type": "header",
+      "content": "Hintergrundmuster (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Muster / Hintergrundbild",
+      "info": "Optional, wird mit der Hintergrundfarbe überblendet"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Überblendung Hintergrundfarbe",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 85,
+      "unit": "%"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "audience",
+      "name": "Zielgruppe",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Leer lassen zeigt einen goldenen Platzhalter-Kreis mit Anfangsbuchstaben"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titel",
+          "default": "Gastronomie & Hotels"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Für Küchen, Desserts, Getränkekarten und Tasting-Menüs."
+        },
+        {
+          "type": "textarea",
+          "id": "bullets",
+          "label": "Stichpunkte",
+          "default": "Kakaomasse & Kuvertüre\nZeremonielle Zubereitung\nStorytelling für die Karte",
+          "info": "Ein Stichpunkt pro Zeile"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "B2B – Für wen",
+      "category": "B2B",
+      "blocks": [
+        {
+          "type": "audience",
+          "settings": {
+            "heading": "Gastronomie & Hotels",
+            "text": "Für Küchen, Desserts, Getränkekarten und Tasting-Menüs.",
+            "bullets": "Kakaomasse & Kuverture\nZeremonielle Zubereitung\nStorytelling für die Karte"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "heading": "Bean-to-Bar Manufakturen",
+            "text": "Direkt ab Bauernhof — sorgfältig fermentiert und getrocknet.",
+            "bullets": "Kakaobohnen direkt\nTransparente Herkunft\nKleinstmengen möglich"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "heading": "Patisserien & Konditoreien",
+            "text": "Premium-Zutaten für handwerkliche Qualität auf höchstem Niveau.",
+            "bullets": "Kakaobutter kalt gepresst\nKakaopulver versch. Fettgehalt\nVerlässliche Chargenqualität"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "heading": "Großhandel & Importeure",
+            "text": "Stabile Lieferkette, direkt aus Esmeraldas.",
+            "bullets": "Große Gebindemengen\nZertifizierte Dokumente\nPrivate Label möglich"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

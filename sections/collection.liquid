@@ -1,43 +1,452 @@
-{% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
+{%- assign badge_tags = 'bio,roh,bestseller,zeremoniell' | split: ',' -%}
+{%- assign sec = section.id -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
-{% endcomment %}
+<style>
+  #shopify-section-{{ sec }} .coll-grid {
+    padding-block: var(--section-py, 4rem);
+  }
 
-<h1>{{ collection.title }}</h1>
+  /* ── Filter Bar ────────────────────────────────────────── */
+  #shopify-section-{{ sec }} .coll-filter {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    padding-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
+  #shopify-section-{{ sec }} .coll-filter__pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__label {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    font-weight: 500;
+    color: var(--color-foreground, #333);
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 1rem;
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(0, 0, 0, 0.15);
+    color: var(--color-foreground, #333);
+    background: transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__pill:hover {
+    border-color: var(--color-gold, #D9A123);
+    color: var(--color-gold, #D9A123);
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__pill--active {
+    background-color: var(--color-midnight, #09192D);
+    border-color: var(--color-midnight, #09192D);
+    color: #ffffff;
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__sort {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__sort-label {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    font-weight: 500;
+    color: var(--color-foreground, #333);
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ sec }} .coll-filter__sort-select {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    color: var(--color-foreground, #333);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* ── Produkt-Grid ──────────────────────────────────────── */
+  #shopify-section-{{ sec }} .coll-grid__list {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    list-style: none;
+    padding-block: 0;
+    margin-block: 0;
+  }
+
+  /* ── Produktkarte ──────────────────────────────────────── */
+  #shopify-section-{{ sec }} .coll-grid__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--color-foreground, #333);
+    padding: 0.75rem;
+    margin: -0.75rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__item:hover {
+    transform: translateY(-4px);
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.3;
+  }
+
+  /* ── Badges ────────────────────────────────────────────── */
+  #shopify-section-{{ sec }} .coll-grid__badges {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.4;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__badge--bio         { background-color: #2D6A2D; }
+  #shopify-section-{{ sec }} .coll-grid__badge--roh         { background-color: #5C6B1A; }
+  #shopify-section-{{ sec }} .coll-grid__badge--bestseller  { background-color: #B56A1A; }
+  #shopify-section-{{ sec }} .coll-grid__badge--zeremoniell { background-color: #09192D; }
+
+  /* ── Card Body ─────────────────────────────────────────── */
+  #shopify-section-{{ sec }} .coll-grid__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__type {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.4);
+    margin: 0;
+    transition: color 0.2s ease;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__name {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0;
+    color: var(--color-foreground, #333);
+    transition: color 0.2s ease;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__price {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 1rem;
+    color: var(--color-gold, #D9A123);
+    margin: 0;
+    transition: color 0.2s ease;
+  }
+
+  /* ── "In den Warenkorb"-Button ─────────────────────────── */
+  #shopify-section-{{ sec }} .coll-grid__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    color: var(--color-midnight, #09192D);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__add:hover:not(:disabled) {
+    background-color: var(--color-midnight, #09192D);
+    color: #ffffff;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__add:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Abwechselnd Dunkelblau / Gold als Hover-Hintergrund der ganzen Card */
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(odd):hover {
+    background-color: var(--color-midnight, #09192D);
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(odd):hover .coll-grid__type,
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(odd):hover .coll-grid__name,
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(odd):hover .coll-grid__price,
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(odd):hover .coll-grid__add {
+    color: #ffffff;
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(even):hover {
+    background-color: var(--color-gold-light, #FFCE60);
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(even):hover .coll-grid__type,
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(even):hover .coll-grid__name,
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(even):hover .coll-grid__price,
+  #shopify-section-{{ sec }} .coll-grid__item:nth-child(even):hover .coll-grid__add {
+    color: var(--color-midnight, #09192D);
+  }
+
+  #shopify-section-{{ sec }} .coll-grid__empty {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    padding-block: 4rem;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  /* ── Pagination ────────────────────────────────────────── */
+  #shopify-section-{{ sec }} .coll-grid__pagination {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    padding-top: 3rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    #shopify-section-{{ sec }} .coll-filter {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #shopify-section-{{ sec }} .coll-grid__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #shopify-section-{{ sec }} .coll-grid__list {
+      gap: 0.75rem;
+    }
+  }
+</style>
+
+<div class="coll-grid">
+  {% paginate collection.products by 24 %}
+
+    {%- comment -%}── Filter-Bar ──{%- endcomment -%}
+    {%- if collection.all_tags.size > 0 -%}
+      <div class="coll-filter">
+
+        <div class="coll-filter__pills">
+          <span class="coll-filter__label">Filter:</span>
+          <a href="{{ collection.url }}" class="coll-filter__pill{% if current_tags == empty %} coll-filter__pill--active{% endif %}">Alle</a>
+          {%- for tag in collection.all_tags -%}
+            {%- unless badge_tags contains tag -%}
+              <a
+                href="{{ collection.url }}/{{ tag | handle }}"
+                class="coll-filter__pill{% if current_tags contains tag %} coll-filter__pill--active{% endif %}"
+              >{{ tag | capitalize }}</a>
+            {%- endunless -%}
+          {%- endfor -%}
         </div>
-      </div>
-    {% endfor %}
 
-    {{ paginate | default_pagination }}
+        <div class="coll-filter__sort">
+          <label class="coll-filter__sort-label" for="coll-sort-{{ sec }}">Sortieren:</label>
+          <select id="coll-sort-{{ sec }}" class="coll-filter__sort-select" onchange="var u=new URL(window.location.href);u.searchParams.set('sort_by',this.value);window.location.href=u.toString()">
+            <option value="manual"{% if collection.sort_by == 'manual' or collection.sort_by == blank %} selected{% endif %}>Standard</option>
+            <option value="best-selling"{% if collection.sort_by == 'best-selling' %} selected{% endif %}>Beliebtheit</option>
+            <option value="title-ascending"{% if collection.sort_by == 'title-ascending' %} selected{% endif %}>Name A–Z</option>
+            <option value="title-descending"{% if collection.sort_by == 'title-descending' %} selected{% endif %}>Name Z–A</option>
+            <option value="price-ascending"{% if collection.sort_by == 'price-ascending' %} selected{% endif %}>Preis ↑</option>
+            <option value="price-descending"{% if collection.sort_by == 'price-descending' %} selected{% endif %}>Preis ↓</option>
+            <option value="created-descending"{% if collection.sort_by == 'created-descending' %} selected{% endif %}>Neuheiten</option>
+          </select>
+        </div>
+
+      </div>
+    {%- endif -%}
+
+    {%- comment -%}── Produkt-Grid ──{%- endcomment -%}
+    {% if collection.products.size > 0 %}
+      <ul class="coll-grid__list" role="list">
+        {% for product in collection.products %}
+          {%- assign delay = forloop.index0 | modulo: 4 | times: 0.08 | round: 2 -%}
+          {%- assign card_variant = product.selected_or_first_available_variant -%}
+          <li class="coll-grid__item" data-reveal="stagger" data-reveal-delay="{{ delay }}">
+
+            <a class="coll-grid__link" href="{{ product.url }}">
+              <div class="coll-grid__media">
+                {%- if product.featured_image -%}
+                  {%- assign img_alt = product.featured_image.alt | default: product.title | escape -%}
+                  {{- product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'coll-grid__img', alt: img_alt -}}
+                {%- else -%}
+                  <div class="coll-grid__img-placeholder">
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  </div>
+                {%- endif -%}
+
+                <div class="coll-grid__badges" aria-hidden="true">
+                  {%- for b in badge_tags -%}
+                    {%- if product.tags contains b -%}
+                      <span class="coll-grid__badge coll-grid__badge--{{ b }}">{{ b | upcase }}</span>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            </a>
+
+            <div class="coll-grid__body">
+              {%- if product.product_type != blank -%}
+                <p class="coll-grid__type">{{ product.product_type | escape }}</p>
+              {%- endif -%}
+
+              <div class="coll-grid__title-row">
+                <a class="coll-grid__link" href="{{ product.url }}">
+                  <h2 class="coll-grid__name">{{ product.title | escape }}</h2>
+                </a>
+                <button
+                  type="button"
+                  class="coll-grid__add"
+                  data-variant-id="{{ card_variant.id }}"
+                  {% unless card_variant.available %}disabled{% endunless %}
+                >{% if card_variant.available %}In den Warenkorb{% else %}Ausverkauft{% endif %}</button>
+              </div>
+
+              <p class="coll-grid__price">{{ product.price | money }}</p>
+            </div>
+
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="coll-grid__empty">Keine Produkte gefunden.</p>
+    {% endif %}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="coll-grid__pagination" aria-label="Pagination">
+        {{ paginate | default_pagination }}
+      </nav>
+    {%- endif -%}
+
   {% endpaginate %}
 </div>
 
-{% stylesheet %}
-  .collection-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-  }
-{% endstylesheet %}
+<script>
+(function () {
+  var root = document.getElementById('shopify-section-{{ sec }}');
+  if (!root) return;
+
+  root.querySelectorAll('.coll-grid__add').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      var variantId = btn.dataset.variantId;
+      if (!variantId) return;
+
+      var originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '…';
+
+      fetch('{{ routes.cart_add_url }}.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: variantId, quantity: 1 })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function () {
+          btn.textContent = 'Hinzugefügt ✓';
+          return fetch('{{ routes.cart_url }}.js');
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (cart) {
+          var countEl = document.querySelector('.header__cart-count');
+          if (countEl) countEl.textContent = cart.item_count;
+        })
+        .catch(function () {
+          btn.textContent = originalText;
+        })
+        .finally(function () {
+          setTimeout(function () {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }, 1500);
+        });
+    });
+  });
+})();
+</script>
 
 {% schema %}
 {

@@ -1,0 +1,291 @@
+{%- comment -%}
+  B2B-Sorte: Zweispaltig auf Midnight-Hintergrund. Bild links mit
+  Unterschrift, Text + Kennzahlen-Karten rechts. Struktur angelehnt an
+  collection-quality.liquid (Bild/Text/Stats), Farbwelt an ceremony-hero
+  / b2b-hero (Midnight + Gold).
+{%- endcomment -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .b2b-variety {
+    background-color: {{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<div class="b2b-variety full-width">
+  <div class="b2b-variety__inner">
+
+    {%- comment -%}── Linke Spalte: Bild ──{%- endcomment -%}
+    <div class="b2b-variety__left" data-reveal="fade-in">
+      <div class="b2b-variety__media">
+        {%- if section.settings.image != blank -%}
+          {{- section.settings.image
+            | image_url: width: 1200
+            | image_tag: loading: 'lazy', class: 'b2b-variety__img', alt: section.settings.image.alt | default: section.settings.heading | escape -}}
+        {%- else -%}
+          <div class="b2b-variety__img-placeholder" aria-hidden="true"></div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.image_caption != blank -%}
+        <p class="b2b-variety__caption">{{ section.settings.image_caption | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%}── Rechte Spalte: Text + Kennzahlen ──{%- endcomment -%}
+    <div class="b2b-variety__right">
+
+      {%- if section.settings.overline != blank -%}
+        <p class="b2b-variety__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="b2b-variety__heading" data-reveal="fade-up" data-reveal-delay="0.08">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="b2b-variety__body" data-reveal="fade-up" data-reveal-delay="0.16">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="b2b-variety__stats" data-reveal="fade-up" data-reveal-delay="0.24">
+          {%- for block in section.blocks -%}
+            <div class="b2b-variety__stat" {{ block.shopify_attributes }}>
+              {%- if block.settings.label != blank -%}
+                <p class="b2b-variety__stat-label">{{ block.settings.label | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.value != blank -%}
+                <p class="b2b-variety__stat-value">{{ block.settings.value | newline_to_br }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   B2B VARIETY — "Die Sorte"
+══════════════════════════════════════════════════════ */
+.b2b-variety {
+  padding-block: var(--section-py, 5rem);
+}
+
+.b2b-variety__inner {
+  max-width: var(--page-width, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--page-margin, 20px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── Linke Spalte: Bild ─────────────────────────────────── */
+.b2b-variety__media {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.b2b-variety__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.b2b-variety__img-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.b2b-variety__caption {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Rechte Spalte: Text ────────────────────────────────── */
+.b2b-variety__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.b2b-variety__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: #fff;
+  margin: 0 0 var(--space-md);
+}
+
+.b2b-variety__body {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  font-weight: 300;
+  line-height: var(--lh-body);
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 var(--space-lg);
+}
+
+.b2b-variety__body p {
+  margin: 0 0 1em;
+}
+
+.b2b-variety__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Kennzahlen-Karten ──────────────────────────────────── */
+.b2b-variety__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.b2b-variety__stat {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+}
+
+.b2b-variety__stat-label {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 0.5rem;
+}
+
+.b2b-variety__stat-value {
+  font-family: var(--font-display);
+  font-size: var(--type-body-sm);
+  font-weight: 400;
+  line-height: var(--lh-subhead);
+  color: #fff;
+  margin: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .b2b-variety__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .b2b-variety__media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 540px) {
+  .b2b-variety__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "B2B – Die Sorte",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "header",
+      "content": "Bild (linke Spalte)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bild",
+      "info": "Kein Bild → dunkler Platzhalter"
+    },
+    {
+      "type": "text",
+      "id": "image_caption",
+      "label": "Bildunterschrift",
+      "default": "Esmeraldas, Ecuador · Arriba Nacional Varietät"
+    },
+    {
+      "type": "header",
+      "content": "Text (rechte Spalte)"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "DIE SORTE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Arriba Nacional\nFino de Aroma",
+      "info": "Zeilenumbruch für zweizeilige Darstellung"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>Arriba Nacional gilt als einer der edelsten Kakaos der Welt. Die Varietät macht weniger als 5% der globalen Kakaoproduktion aus und ist bekannt für ihr blumig-nuanciertes Aroma ohne Bitterkeit.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Kennzahl",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Bezeichnung",
+          "default": "Herkunft"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Wert",
+          "default": "Esmeraldas,\nEcuador",
+          "info": "Zeilenumbruch für zweizeilige Darstellung"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "B2B – Die Sorte",
+      "category": "B2B",
+      "blocks": [
+        { "type": "stat", "settings": { "label": "Herkunft", "value": "Esmeraldas,\nEcuador" } },
+        { "type": "stat", "settings": { "label": "Anbau", "value": "Biodynamisch\nMischkultur" } },
+        { "type": "stat", "settings": { "label": "Zertifikat", "value": "Bio DE-ÖKO-039\nFairtrade" } },
+        { "type": "stat", "settings": { "label": "Ernte", "value": "Handerlesen\nKalt verarbeitet" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

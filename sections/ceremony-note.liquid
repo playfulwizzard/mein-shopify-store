@@ -1,0 +1,100 @@
+{%- comment -%}
+  Dezenter Hinweis-Block (z.B. Tierkraftkarten): kleiner Text +
+  optionaler Produkt-Link. Eigene Section-Instanz, damit sie im
+  Customizer frei ein-/ausgeblendet und umsortiert werden kann.
+{%- endcomment -%}
+
+<div class="ceremony-note">
+  <div class="ceremony-note__inner">
+    {%- if section.settings.text != blank -%}
+      <div class="ceremony-note__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.product != blank -%}
+      {%- assign note_product = all_products[section.settings.product] -%}
+      {%- if note_product != blank -%}
+        <a class="ceremony-note__link" href="{{ note_product.url }}">
+          {{- section.settings.link_label | default: note_product.title | escape -}} →
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+
+.ceremony-note {
+  padding-block: var(--space-lg);
+  border-top: 1px solid rgba(9, 25, 45, 0.08);
+  border-bottom: 1px solid rgba(9, 25, 45, 0.08);
+}
+
+.ceremony-note__inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  text-align: center;
+}
+
+.ceremony-note__text.rte p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  opacity: 0.7;
+  margin: 0;
+}
+
+.ceremony-note__link {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  color: var(--color-gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ceremony-note__link:hover {
+  text-decoration: underline;
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Zeremonie – Hinweis",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Wusstest du? Zu jeder Kakaozeremonie passen unsere handgezeichneten Tierkraftkarten — als Impuls für Intention und Reflexion.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Produkt"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Produkt verknüpfen (z.B. Tierkraftkarten)"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link-Text",
+      "info": "Leer lassen verwendet automatisch den Produktnamen",
+      "default": "Tierkraftkarten entdecken"
+    }
+  ],
+  "presets": [
+    { "name": "Zeremonie – Hinweis", "category": "Kakaozeremonie" }
+  ]
+}
+{% endschema %}

@@ -1,4 +1,31 @@
+{%- if section.settings.background_pattern != blank -%}
+  {%- assign hotspots_pattern_url = section.settings.background_pattern | image_url: width: 400 -%}
+{%- else -%}
+  {%- assign hotspots_pattern_url = 'https://cdn.shopify.com/s/files/1/1032/5409/8250/files/pattern-line-lct-3.webp?v=1784054709' -%}
+{%- endif -%}
+
 {% style %}
+  #shopify-section-{{ section.id }} .hotspots {
+    background-color: {{ section.settings.background_color }};
+    border-radius: {{ section.settings.corner_radius }}px;
+  }
+  {% if section.settings.background_style == 'image' and section.settings.background_image != blank %}
+    #shopify-section-{{ section.id }} .hotspots {
+      background-image: url({{ section.settings.background_image | image_url: width: 1920 }});
+      background-size: cover;
+      background-position: center;
+    }
+  {% endif %}
+  #shopify-section-{{ section.id }} .hotspots__pattern {
+    background-image: url('{{ hotspots_pattern_url }}');
+    background-size: {{ section.settings.pattern_size }}px {{ section.settings.pattern_size }}px;
+  }
+  #shopify-section-{{ section.id }} .hotspots__layout {
+    border-radius: {{ section.settings.corner_radius }}px;
+  }
+  #shopify-section-{{ section.id }} .hotspots__info-col {
+    background-color: {{ section.settings.panel_background_color }};
+  }
   #shopify-section-{{ section.id }} .hotspots__image-col {
     background-color: {{ section.settings.image_bg }};
   }
@@ -14,20 +41,84 @@
     color: {{ section.settings.pin_active_color }};
     box-shadow: 0 3px 12px {{ section.settings.pin_active_bg | color_modify: 'alpha', 0.45 }};
   }
-  #shopify-section-{{ section.id }} .hotspots__panel-number {
-    background-color: {{ section.settings.pin_active_bg }};
-    color: {{ section.settings.pin_active_color }};
-  }
 {% endstyle %}
 
-<div class="hotspots">
-  {%- if section.settings.heading != blank -%}
-    <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+<div class="hotspots full-width">
+  {%- if section.settings.background_style == 'pattern' -%}
+    <div class="hotspots__pattern" aria-hidden="true"></div>
   {%- endif -%}
 
   <div class="hotspots__layout">
 
-    {%- comment -%} ── Linke Seite: Bild mit Pins ── {%- endcomment -%}
+    {%- comment -%} ── Linke Seite: Overline, Tabs, Info-Panels ── {%- endcomment -%}
+    <div class="hotspots__info-col">
+      {%- if section.settings.heading != blank -%}
+        <p class="hotspots__overline">{{ section.settings.heading | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="hotspots__tabs" role="tablist">
+          {%- for block in section.blocks -%}
+            <button
+              class="hotspots__tab{% if forloop.first %} is-active{% endif %}"
+              data-hotspot-pin="{{ block.id }}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              {{ forloop.index }}. {{ block.settings.tab_label | default: block.settings.title | escape }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="hotspots__panels">
+        {%- if section.blocks.size == 0 -%}
+          <p class="hotspots__empty">Füge Punkte über den Theme-Editor hinzu.</p>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          <div
+            class="hotspots__panel{% if forloop.first %} is-active{% endif %}"
+            data-hotspot-panel="{{ block.id }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.title != blank -%}
+              <h3 class="hotspots__panel-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+
+            {%- if block.settings.text != blank -%}
+              <div class="hotspots__panel-text rte">{{ block.settings.text }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.product != blank -%}
+              {%- assign pin_product = all_products[block.settings.product] -%}
+              {%- if pin_product != blank -%}
+                <a class="hotspots__panel-product" href="{{ pin_product.url }}">
+                  {%- if pin_product.featured_image != blank -%}
+                    {{- pin_product.featured_image
+                      | image_url: width: 120
+                      | image_tag: loading: 'lazy', alt: pin_product.title | escape
+                    -}}
+                  {%- endif -%}
+                  <div class="hotspots__panel-product-info">
+                    <span class="hotspots__panel-product-title">{{ pin_product.title | escape }}</span>
+                    <span class="hotspots__panel-product-price">{{ pin_product.price | money }}</span>
+                  </div>
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- if block.settings.cta_label != blank -%}
+              <a class="hotspots__panel-cta" href="{{ block.settings.cta_url | default: '#' }}">
+                {{- block.settings.cta_label | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} ── Rechte Seite: Bild mit Pins ── {%- endcomment -%}
     <div class="hotspots__image-col">
       <div class="hotspots__image-wrapper">
         {%- if section.settings.image != blank -%}
@@ -58,55 +149,6 @@
       </div>
     </div>
 
-    {%- comment -%} ── Rechte Seite: Info-Panels ── {%- endcomment -%}
-    <div class="hotspots__info-col">
-      {%- if section.blocks.size == 0 -%}
-        <p class="hotspots__empty">Füge Punkte über den Theme-Editor hinzu.</p>
-      {%- endif -%}
-
-      {%- for block in section.blocks -%}
-        <div
-          class="hotspots__panel{% if forloop.first %} is-active{% endif %}"
-          data-hotspot-panel="{{ block.id }}"
-          {{ block.shopify_attributes }}
-        >
-          <div class="hotspots__panel-number" aria-hidden="true">{{ forloop.index }}</div>
-
-          {%- if block.settings.title != blank -%}
-            <h3 class="hotspots__panel-title">{{ block.settings.title | escape }}</h3>
-          {%- endif -%}
-
-          {%- if block.settings.text != blank -%}
-            <div class="hotspots__panel-text rte">{{ block.settings.text }}</div>
-          {%- endif -%}
-
-          {%- if block.settings.product != blank -%}
-            {%- assign pin_product = all_products[block.settings.product] -%}
-            {%- if pin_product != blank -%}
-              <a class="hotspots__panel-product" href="{{ pin_product.url }}">
-                {%- if pin_product.featured_image != blank -%}
-                  {{- pin_product.featured_image
-                    | image_url: width: 120
-                    | image_tag: loading: 'lazy', alt: pin_product.title | escape
-                  -}}
-                {%- endif -%}
-                <div class="hotspots__panel-product-info">
-                  <span class="hotspots__panel-product-title">{{ pin_product.title | escape }}</span>
-                  <span class="hotspots__panel-product-price">{{ pin_product.price | money }}</span>
-                </div>
-              </a>
-            {%- endif -%}
-          {%- endif -%}
-
-          {%- if block.settings.cta_label != blank -%}
-            <a class="hotspots__panel-cta" href="{{ block.settings.cta_url | default: '#' }}">
-              {{- block.settings.cta_label | escape -}}
-            </a>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-    </div>
-
   </div>
 </div>
 
@@ -115,12 +157,12 @@
   document.querySelectorAll('.hotspots').forEach(function(container) {
     const pins    = container.querySelectorAll('[data-hotspot-pin]');
     const panels  = container.querySelectorAll('[data-hotspot-panel]');
-    const infoCol = container.querySelector('.hotspots__info-col');
+    const panelsCol = container.querySelector('.hotspots__panels');
     let current   = null;
 
     function activate(id) {
-      const prevPanel = infoCol.querySelector('.hotspots__panel.is-active');
-      const nextPanel = infoCol.querySelector('[data-hotspot-panel="' + id + '"]');
+      const prevPanel = panelsCol.querySelector('.hotspots__panel.is-active');
+      const nextPanel = panelsCol.querySelector('[data-hotspot-panel="' + id + '"]');
       if (!nextPanel || id === current) return;
 
       // Slide direction based on DOM order
@@ -161,11 +203,12 @@
       nextPanel.style.transform  = 'translateX(0)';
       nextPanel.style.opacity    = '1';
 
-      // Update pins
+      // Update pins & tabs
       pins.forEach(function(pin) {
         const active = pin.dataset.hotspotPin === id;
         pin.classList.toggle('is-active', active);
-        pin.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (pin.hasAttribute('aria-pressed')) pin.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (pin.hasAttribute('aria-selected')) pin.setAttribute('aria-selected', active ? 'true' : 'false');
       });
 
       current = id;
@@ -184,30 +227,212 @@
 </script>
 
 {% stylesheet %}
+  /* ──────────────────────────────────────────────────────────
+     HOTSPOTS — Grundstruktur
+     .hotspots ist full-width mit eigenem Hintergrund
+     (Farbe / Bild / wiederholendes Muster). Die Karte
+     (.hotspots__layout) sitzt zentriert in der Content-Spalte
+     und "schwebt" mit margin-block über dem Hintergrund.
+  ────────────────────────────────────────────────────────── */
   .hotspots {
-    padding: 4rem 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--content-grid);
   }
 
-  /* ── Layout ── */
+  .hotspots__pattern {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .hotspots__layout {
+    position: relative;
+    z-index: 1;
+    grid-column: 2;
+    margin-block: clamp(2.5rem, 6vw, 6rem);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border-radius: 4px;
     overflow: hidden;
+    box-shadow: 0 24px 60px rgba(9, 25, 45, 0.25);
   }
 
-  /* ── Linke Spalte: Bild ── */
+  /* ── Linke Spalte: Overline, Tabs & Panels ── */
+  .hotspots__info-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2.5rem, 5vw, 5rem);
+    gap: var(--space-md);
+    color: var(--color-midnight);
+  }
+
+  .hotspots__overline {
+    font-size: var(--type-overline);
+    letter-spacing: var(--ls-overline);
+    text-transform: uppercase;
+    color: var(--color-midnight);
+    opacity: 0.55;
+    margin: 0;
+  }
+
+  /* ── Pill-Tabs ── */
+  .hotspots__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .hotspots__tab {
+    font-family: var(--font-display);
+    font-size: var(--type-body);
+    font-weight: 500;
+    padding: 0.6rem 1.4rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+    color: var(--color-midnight);
+    opacity: 0.5;
+    white-space: nowrap;
+    transition: opacity 0.25s ease, border-color 0.25s ease;
+  }
+
+  .hotspots__tab.is-active {
+    opacity: 1;
+    border-color: var(--color-midnight);
+  }
+
+  .hotspots__tab:hover:not(.is-active) {
+    opacity: 0.8;
+  }
+
+  .hotspots__tab:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* ── Panels (CSS Grid stacking, height = tallest panel) ── */
+  .hotspots__panels {
+    display: grid;
+  }
+
+  .hotspots__panel {
+    grid-row: 1;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    /* Hidden state */
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+    visibility: hidden;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease;
+  }
+
+  .hotspots__panel.is-active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .hotspots__panel-title {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: 500;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+    color: var(--color-midnight);
+    margin: 0;
+  }
+
+  .hotspots__panel-text {
+    font-family: var(--font-body);
+    font-size: var(--type-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-midnight);
+    opacity: 0.75;
+  }
+
+  /* Produkt-Karte */
+  .hotspots__panel-product {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    background-color: rgba(9, 25, 45, 0.04);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    margin-top: auto;
+  }
+
+  .hotspots__panel-product img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .hotspots__panel-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hotspots__panel-product-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .hotspots__panel-product-price {
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  .hotspots__panel-product:hover .hotspots__panel-product-title {
+    text-decoration: underline;
+  }
+
+  /* CTA-Button */
+  .hotspots__panel-cta {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.5rem;
+    border: 2px solid currentColor;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--style-border-radius-inputs);
+    align-self: flex-start;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hotspots__panel-cta:hover {
+    background-color: var(--color-midnight);
+    color: var(--color-cream);
+  }
+
+  .hotspots__empty {
+    opacity: 0.5;
+    font-size: 0.9rem;
+  }
+
+  /* ── Rechte Spalte: Bild ── */
   .hotspots__image-col {
     position: relative;
-    background-color: #f0ebe4;
   }
 
   .hotspots__image-wrapper {
     position: relative;
     width: 100%;
     height: 100%;
-    min-height: 400px;
+    min-height: 480px;
   }
 
   .hotspots__image {
@@ -220,7 +445,7 @@
   .hotspots__image-placeholder {
     width: 100%;
     height: 100%;
-    min-height: 400px;
+    min-height: 480px;
   }
 
   .hotspots__image-placeholder svg {
@@ -307,148 +532,23 @@
     outline-offset: 3px;
   }
 
-  /* ── Rechte Spalte: Info ── */
-  .hotspots__info-col {
-    background-color: var(--color-background);
-    border: 1px solid rgba(0,0,0,0.08);
-    border-left: none;
-    /* CSS Grid stacking: all panels share the same cell → height = tallest panel, no jumping */
-    display: grid;
-    overflow: hidden;
-  }
-
-  /* ── Panels ── */
-  .hotspots__panel {
-    /* Stack all panels in the same grid cell */
-    grid-row: 1;
-    grid-column: 1;
-    padding: 2.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    /* Hidden state */
-    opacity: 0;
-    transform: translateX(100%);
-    pointer-events: none;
-    visibility: hidden;
-    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease;
-  }
-
-  .hotspots__panel.is-active {
-    opacity: 1;
-    transform: translateX(0);
-    pointer-events: auto;
-    visibility: visible;
-  }
-
-  .hotspots__panel-number {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    font-size: 0.85rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .hotspots__panel-title {
-    font-size: 1.35rem;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0;
-  }
-
-  .hotspots__panel-text {
-    font-size: 0.95rem;
-    line-height: 1.7;
-    opacity: 0.8;
-  }
-
-  /* Produkt-Karte */
-  .hotspots__panel-product {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    text-decoration: none;
-    color: inherit;
-    background-color: #f9f5f0;
-    border-radius: 4px;
-    padding: 0.75rem;
-    margin-top: auto;
-  }
-
-  .hotspots__panel-product img {
-    width: 64px;
-    height: 64px;
-    object-fit: cover;
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-
-  .hotspots__panel-product-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .hotspots__panel-product-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .hotspots__panel-product-price {
-    font-size: 0.85rem;
-    opacity: 0.7;
-  }
-
-  .hotspots__panel-product:hover .hotspots__panel-product-title {
-    text-decoration: underline;
-  }
-
-  /* CTA-Button */
-  .hotspots__panel-cta {
-    display: inline-block;
-    margin-top: 0.5rem;
-    padding: 0.65rem 1.5rem;
-    border: 2px solid currentColor;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    border-radius: var(--style-border-radius-inputs);
-    align-self: flex-start;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .hotspots__panel-cta:hover {
-    background-color: var(--color-foreground);
-    color: var(--color-background);
-  }
-
-  .hotspots__empty {
-    padding: 2rem;
-    opacity: 0.5;
-    font-size: 0.9rem;
-  }
-
   /* ── Responsive ── */
   @media (max-width: 768px) {
     .hotspots__layout {
       grid-template-columns: 1fr;
+      margin-block: clamp(1.5rem, 6vw, 3rem);
     }
 
-    .hotspots__info-col {
-      border-left: 1px solid rgba(0,0,0,0.08);
-      border-top: none;
-    }
-
-    .hotspots__panel {
-      padding: 1.75rem;
+    .hotspots__image-col {
+      order: -1;
     }
 
     .hotspots__image-wrapper {
-      min-height: 300px;
+      min-height: 320px;
+    }
+
+    .hotspots__info-col {
+      padding: clamp(1.75rem, 6vw, 2.5rem);
     }
   }
 {% endstylesheet %}
@@ -461,7 +561,75 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "Überschrift"
+      "label": "Overline",
+      "default": "Die Essenz von Herencia"
+    },
+    {
+      "type": "header",
+      "content": "Hintergrund"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Hintergrund-Art",
+      "options": [
+        { "value": "color", "label": "Farbe" },
+        { "value": "image", "label": "Bild" },
+        { "value": "pattern", "label": "Wiederholendes Muster" }
+      ],
+      "default": "pattern"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Hintergrundbild",
+      "info": "Wird genutzt, wenn Hintergrund-Art = Bild"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "Muster-Bild",
+      "info": "Leer lassen für das Standard-Kakao-Muster"
+    },
+    {
+      "type": "range",
+      "id": "pattern_size",
+      "label": "Muster-Größe",
+      "min": 80,
+      "max": 600,
+      "step": 20,
+      "default": 280,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Karte"
+    },
+    {
+      "type": "color",
+      "id": "panel_background_color",
+      "label": "Karten-Hintergrund (Textseite)",
+      "default": "#FEFCFA"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Eckenradius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Bild"
     },
     {
       "type": "image_picker",
@@ -538,6 +706,12 @@
         },
         {
           "type": "text",
+          "id": "tab_label",
+          "label": "Tab-Label (kurz)",
+          "info": "Leer lassen, um den Titel zu verwenden"
+        },
+        {
+          "type": "text",
           "id": "title",
           "label": "Titel",
           "default": "Punkt-Titel"
@@ -584,7 +758,8 @@
           "settings": {
             "position_x": 30,
             "position_y": 40,
-            "title": "Punkt 1",
+            "tab_label": "Die Bohne",
+            "title": "Die Bohne als Herzstück",
             "text": "<p>Beschreibung zum ersten Punkt.</p>"
           }
         },
@@ -593,8 +768,19 @@
           "settings": {
             "position_x": 65,
             "position_y": 60,
-            "title": "Punkt 2",
+            "tab_label": "Die Bauern",
+            "title": "Die Bauern vor Ort",
             "text": "<p>Beschreibung zum zweiten Punkt.</p>"
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 80,
+            "position_y": 25,
+            "tab_label": "Der Mischwald",
+            "title": "Der Mischwald als Lebensraum",
+            "text": "<p>Beschreibung zum dritten Punkt.</p>"
           }
         }
       ]

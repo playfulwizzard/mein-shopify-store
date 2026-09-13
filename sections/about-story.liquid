@@ -1,0 +1,687 @@
+{%- comment -%}
+  Über-uns Story: Zitat-Header oben, darunter Portrait links / Story +
+  Zitat + CTA + Partner-Zeile rechts.
+{%- endcomment -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .about-story {
+    background-color: {{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<div class="about-story" id="about-story">
+  <div class="about-story__inner">
+
+    {%- if section.settings.overline_quote != blank or section.settings.quote_heading != blank -%}
+      <div class="about-story__quote-header" data-reveal="fade-up">
+        {%- if section.settings.overline_quote != blank -%}
+          <p class="about-story__overline">{{ section.settings.overline_quote | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.quote_heading != blank -%}
+          <h2 class="about-story__quote-heading">“{{ section.settings.quote_heading | escape }}”</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="about-story__row">
+
+      <div class="about-story__portrait" data-reveal="fade-up">
+        {%- if section.settings.portrait_image != blank -%}
+          {{- section.settings.portrait_image
+            | image_url: width: 900
+            | image_tag:
+              loading: 'lazy',
+              class: 'about-story__portrait-img',
+              alt: section.settings.portrait_image.alt | default: section.settings.partner_name | escape
+          -}}
+        {%- else -%}
+          <div class="about-story__portrait-placeholder" aria-hidden="true">Bild</div>
+        {%- endif -%}
+      </div>
+
+      <div class="about-story__content" data-reveal="fade-up" data-reveal-delay="0.1">
+        {%- if section.settings.overline_story != blank -%}
+          <p class="about-story__overline">{{ section.settings.overline_story | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.story_heading != blank -%}
+          <h3 class="about-story__heading">{{ section.settings.story_heading | escape }}</h3>
+        {%- endif -%}
+
+        {%- if section.settings.story_text != blank -%}
+          <div class="about-story__text rte">{{ section.settings.story_text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.quote_text != blank -%}
+          <blockquote class="about-story__quote">
+            <p>„{{ section.settings.quote_text | escape }}"</p>
+            {%- if section.settings.quote_author != blank -%}
+              <cite>— {{ section.settings.quote_author | escape }}</cite>
+            {%- endif -%}
+          </blockquote>
+        {%- endif -%}
+
+        <div class="about-story__footer">
+          {%- if section.settings.cta_label != blank -%}
+            <a class="about-story__cta" href="{{ section.settings.cta_url | default: '#' }}">
+              {{- section.settings.cta_label | escape -}}
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.partner_name != blank -%}
+            {%- assign partner_map_url = section.settings.partner_map_url | default: 'https://maps.app.goo.gl/Jah58dPaRqefp4pg8' -%}
+            <a class="about-story__partner" href="{{ partner_map_url }}" target="_blank" rel="noopener" aria-label="{{ section.settings.partner_name | escape }} auf Google Maps öffnen">
+              <span class="about-story__partner-swatch" aria-hidden="true">
+                {{- 'icon-pin.svg' | inline_asset_content -}}
+              </span>
+              <span class="about-story__partner-info">
+                <span class="about-story__partner-name">{{ section.settings.partner_name | escape }}</span>
+                {%- if section.settings.partner_url != blank or section.settings.partner_location != blank -%}
+                  <span class="about-story__partner-meta">
+                    {%- if section.settings.partner_url != blank -%}{{ section.settings.partner_url | escape }}{%- endif -%}
+                    {%- if section.settings.partner_url != blank and section.settings.partner_location != blank -%} · {%- endif -%}
+                    {%- if section.settings.partner_location != blank -%}{{ section.settings.partner_location | escape }}{%- endif -%}
+                  </span>
+                {%- endif -%}
+              </span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+
+    {%- if section.settings.values_overline != blank or section.settings.values_heading != blank or section.blocks.size > 0 -%}
+      <div class="about-story__values">
+        {%- if section.settings.values_overline != blank or section.settings.values_heading != blank or section.settings.values_text != blank -%}
+          <div class="about-story__values-header">
+            {%- if section.settings.values_overline != blank -%}
+              <p class="about-story__overline" data-reveal="fade-up">{{ section.settings.values_overline | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.values_heading != blank -%}
+              <h2 class="about-story__values-heading" data-reveal="fade-up" data-reveal-delay="0.1">{{ section.settings.values_heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.values_text != blank -%}
+              <p class="about-story__values-subheading" data-reveal="fade-up" data-reveal-delay="0.18">{{ section.settings.values_text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="about-story__values-grid">
+            {%- for block in section.blocks -%}
+              <div class="about-story__value" data-reveal="fade-up" data-reveal-delay="{{ forloop.index0 | times: 0.1 | round: 2 }}" {{ block.shopify_attributes }}>
+                <div class="about-story__value-icon">
+                  {%- if block.settings.icon != blank -%}
+                    {{- block.settings.icon
+                      | image_url: width: 96
+                      | image_tag:
+                        loading: 'lazy',
+                        class: 'about-story__value-icon-img',
+                        alt: block.settings.heading | escape
+                    -}}
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="about-story__value-heading">{{ block.settings.heading | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="about-story__value-text rte">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   ABOUT STORY
+══════════════════════════════════════════════════════ */
+.about-story {
+  padding-block: clamp(4rem, 7vw, 6rem);
+}
+
+.about-story__inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+/* ── Zitat-Header ─────────────────────────────────────── */
+.about-story__quote-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-story__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 600;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.about-story__quote-heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-midnight);
+  margin: 0;
+  max-width: 34ch;
+}
+
+/* ── Row ──────────────────────────────────────────────── */
+.about-story__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.about-story__portrait {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg, 1rem);
+  overflow: hidden;
+  background-color: var(--color-cream);
+}
+
+.about-story__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-story__portrait-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.35;
+}
+
+.about-story__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-story__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h3, 1.4rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--color-midnight);
+  margin: 0 0 var(--space-md);
+}
+
+.about-story__text.rte p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  opacity: 0.85;
+  margin: 0;
+}
+
+.about-story__text.rte p + p {
+  margin-top: var(--space-sm);
+}
+
+.about-story__text.rte strong {
+  color: var(--color-midnight);
+}
+
+/* ── Zitat ────────────────────────────────────────────── */
+.about-story__quote {
+  margin: var(--space-lg) 0 0;
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-gold);
+}
+
+.about-story__quote p {
+  font-family: var(--font-display);
+  font-size: var(--type-h5, 1.15rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--lh-subhead, 1.4);
+  color: var(--color-foreground);
+  margin: 0;
+}
+
+.about-story__quote cite {
+  display: block;
+  margin-top: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-style: normal;
+  opacity: 0.6;
+}
+
+/* ── Footer: CTA + Partner ────────────────────────────── */
+.about-story__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.about-story__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cta-padding);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--type-cta);
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-midnight);
+  color: #fff;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.about-story__cta:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.about-story__partner {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+}
+
+.about-story__partner:hover .about-story__partner-swatch {
+  background-color: var(--color-gold);
+  color: #fff;
+}
+
+.about-story__partner:hover .about-story__partner-name {
+  color: var(--color-gold);
+}
+
+.about-story__partner-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: var(--color-cream-dark);
+  color: var(--color-gold);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.about-story__partner-swatch svg {
+  width: 1rem;
+  height: 1rem;
+  --icon-stroke-width: 1.5;
+}
+
+.about-story__partner-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.about-story__partner-name {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  color: var(--color-midnight);
+}
+
+.about-story__partner-meta {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  color: var(--color-foreground);
+  opacity: 0.55;
+}
+
+/* ── Werte ────────────────────────────────────────────── */
+.about-story__values {
+  margin-top: clamp(4rem, 7vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.about-story__values-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-story__values-heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-midnight);
+  margin: 0;
+}
+
+.about-story__values-subheading {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  opacity: 0.7;
+  margin: 0;
+  max-width: 52ch;
+}
+
+.about-story__values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.about-story__value {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: var(--radius-md, 0.875rem);
+  background-color: var(--color-cream-light);
+}
+
+.about-story__value-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm, 8px);
+  background-color: var(--color-gold);
+}
+
+.about-story__value-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 0.5rem;
+}
+
+.about-story__value-heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h3, 1.4rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-midnight);
+  margin: 0;
+}
+
+.about-story__value-text.rte p {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* ── Mobile ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .about-story__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .about-story__values-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-story__portrait {
+    aspect-ratio: 16 / 10;
+  }
+
+  .about-story__quote-heading {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .about-story__values-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Über uns – Story",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Zitat-Header"
+    },
+    {
+      "type": "text",
+      "id": "overline_quote",
+      "label": "Overline",
+      "default": "Über die Inhaberin"
+    },
+    {
+      "type": "text",
+      "id": "quote_heading",
+      "label": "Zitat-Überschrift",
+      "default": "Weil es mir wichtig ist, den Genuss bester Kakao-Produkte aus meiner Kultur auch hier zugänglich zu machen."
+    },
+    {
+      "type": "header",
+      "content": "Portrait"
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait_image",
+      "label": "Portraitbild"
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "text",
+      "id": "overline_story",
+      "label": "Overline",
+      "default": "Miriams Geschichte"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Zwischenüberschrift",
+      "default": "Eine Anthropologin mit Herz für Ecuador — und für außergewöhnlichen Kakao"
+    },
+    {
+      "type": "richtext",
+      "id": "story_text",
+      "label": "Fließtext",
+      "default": "<p>Miriam Greiner hat ecuadorianische Wurzeln und weiß seit Kindheitstagen, was es bedeutet, wenn Lebensmittel mehr sind als Nahrung — wenn sie Kultur, Gemeinschaft und Geschichte tragen.</p><p>Auf einer Reise in ihre zweite Heimat Ecuador entdeckte Miriam die Produkte von Herencia Esmeraldas — ein Kakao, der sie sofort in seinen Bann zog.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Zitat"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_text",
+      "label": "Zitat-Text",
+      "default": "Als Anthropologin interessiert mich nicht nur das Produkt – sondern wer es anbaut, warum, und was es für seine Gemeinschaft bedeutet."
+    },
+    {
+      "type": "text",
+      "id": "quote_author",
+      "label": "Zitat-Autor",
+      "default": "Miriam Greiner"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button-Text",
+      "default": "Zum Shop"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button-Link"
+    },
+    {
+      "type": "header",
+      "content": "Partner-Zeile"
+    },
+    {
+      "type": "url",
+      "id": "partner_map_url",
+      "label": "Google-Maps-Link (Pin-Icon)",
+      "info": "Öffnet in neuem Tab. Leer lassen für nicht verlinktes Icon."
+    },
+    {
+      "type": "text",
+      "id": "partner_name",
+      "label": "Name",
+      "default": "Café Miriam"
+    },
+    {
+      "type": "text",
+      "id": "partner_url",
+      "label": "Webseite (Text)",
+      "default": "cafe-stephanskirchen.de"
+    },
+    {
+      "type": "text",
+      "id": "partner_location",
+      "label": "Ort",
+      "default": "Stephanskirchen"
+    },
+    {
+      "type": "header",
+      "content": "Werte"
+    },
+    {
+      "type": "text",
+      "id": "values_overline",
+      "label": "Overline",
+      "default": "Unsere Haltung"
+    },
+    {
+      "type": "text",
+      "id": "values_heading",
+      "label": "Überschrift",
+      "default": "Was uns antreibt"
+    },
+    {
+      "type": "textarea",
+      "id": "values_text",
+      "label": "Unterüberschrift",
+      "default": "La Chocolatera steht für eine Art des Handels, die über Profit hinausgeht – für Produkte, die gut sind: für dich, für die Bauern und für die Erde.",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "header",
+      "content": "Design"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Wert",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Leer lassen zeigt einen goldenen Platzhalter — bitte eigenes Icon hochladen (idealerweise weiß/transparent, quadratisch)"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Überschrift",
+          "default": "Female Led"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Gegründet und geführt von einer Frau, mit einem Team aus Frauen.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Über uns – Story",
+      "category": "Über Uns",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "heading": "Female Led",
+            "text": "<p>Gegründet und geführt von einer Frau, mit einem Team aus Frauen. Wir glauben, dass weibliche Führung Empathie, Nachhaltigkeit und langfristiges Denken in den Mittelpunkt stellt.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "heading": "Direkter Handel",
+            "text": "<p>Kein Zwischenhändler, keine Anonymität. Wir kennen die Bauernfamilien persönlich, zahlen faire Preise und stehen in direktem Kontakt zu unseren Produzenten – in Ecuador wie anderswo.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "heading": "Stärkung Wertschöpfung in Ecuador",
+            "text": "<p>Als Anthropologin bringt Miriam ein tiefes Verständnis für lokale Kulturen und Gemeinschaften mit. Jedes Produkt trägt eine Geschichte – und wir erzählen sie mit dem Respekt, den sie verdient.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "heading": "Qualität ohne Kompromiss",
+            "text": "<p>Wir führen nur Produkte, von denen Miriam persönlich überzeugt ist. Kein Massenprodukt, keine Greenwashing-Labels – nur echte Qualität mit echter Herkunft und echter Geschichte dahinter.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

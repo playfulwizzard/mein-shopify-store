@@ -1,0 +1,81 @@
+/* =============================================================
+   La Chocolatera — Custom Fonts
+   Arida Medium  · Wotfard (Light / Regular / Medium / SemiBold / Bold)
+   ============================================================= */
+
+/* ── Arida Medium (Display / Headlines) ────────────────────── */
+@font-face {
+  font-family: "Arida";
+  src: url("{{ 'arida-medium.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'arida-medium.woff'  | asset_url }}") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Wotfard Light (Fliesstext gross) ───────────────────────── */
+@font-face {
+  font-family: "Wotfard";
+  src: url("{{ 'wotfard-light.woff2' | asset_url }}") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Wotfard Regular (Body / Fliesstext) ────────────────────── */
+@font-face {
+  font-family: "Wotfard";
+  src: url("{{ 'wotfard-regular.woff2' | asset_url }}") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Wotfard Medium (Captions / UI-Text) ────────────────────── */
+@font-face {
+  font-family: "Wotfard";
+  src: url("{{ 'wotfard-medium.woff2' | asset_url }}") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Wotfard SemiBold (Labels / H4 / H5) ───────────────────── */
+@font-face {
+  font-family: "Wotfard";
+  src: url("{{ 'wotfard-semibold.woff2' | asset_url }}") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Wotfard Bold (Overlines / Badges) ─────────────────────── */
+@font-face {
+  font-family: "Wotfard";
+  src: url("{{ 'wotfard-bold.woff2' | asset_url }}") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── CSS Custom Properties ──────────────────────────────────── */
+:root {
+  --font-display: "Arida",   Georgia, serif;
+  --font-body:    "Wotfard", Inter, system-ui, sans-serif;
+}
+
+/* ── Basis-Typografie ───────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 600;
+}

@@ -1,0 +1,305 @@
+{%- comment -%}
+  B2B-Hero: Vollflächiger Midnight-Hintergrund (kein Pflichtbild), zentrierter
+  Inhalt. Überschrift, Tag-Zeile (goldene Merkmale mit Punkt-Trenner über
+  Blocks) und Button-Paar (gefüllt + outline). Pattern angelehnt an
+  b2b-banner.liquid (CTA-Stile) und ceremony-hero.liquid (Struktur).
+{%- endcomment -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .b2b-hero {
+    min-height: {{ section.settings.min_height }}px;
+    background-color: {{ section.settings.background_color }};
+  }
+  {%- if section.settings.image != blank -%}
+  #shopify-section-{{ section.id }} .b2b-hero__overlay {
+    background: linear-gradient(to top, {{ section.settings.background_color }} 0%, {{ section.settings.background_color | color_modify: 'alpha', 0.4 }} 100%);
+  }
+  {%- endif -%}
+{% endstyle %}
+
+<div class="b2b-hero full-width">
+
+  {%- if section.settings.image != blank -%}
+    <div class="b2b-hero__media" aria-hidden="true">
+      {{- section.settings.image | image_url: width: 2400 | image_tag:
+          loading: 'eager', fetchpriority: 'high',
+          class: 'b2b-hero__bg-img',
+          alt: section.settings.heading | escape -}}
+    </div>
+    <div class="b2b-hero__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="b2b-hero__inner">
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="b2b-hero__heading" data-reveal="fade-up">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="b2b-hero__tags" data-reveal="fade-up" data-reveal-delay="0.1">
+        {%- for block in section.blocks -%}
+          <li class="b2b-hero__tag" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+      <div class="b2b-hero__ctas" data-reveal="fade-up" data-reveal-delay="0.2">
+        {%- if section.settings.primary_label != blank -%}
+          <a class="b2b-hero__cta b2b-hero__cta--filled" href="{{ section.settings.primary_url | default: '#' }}">
+            {{- section.settings.primary_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="b2b-hero__cta b2b-hero__cta--outline" href="{{ section.settings.secondary_url | default: '#' }}">
+            {{- section.settings.secondary_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   B2B HERO
+══════════════════════════════════════════════════════ */
+.b2b-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+.b2b-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.b2b-hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.b2b-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.b2b-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: auto;
+  max-width: 40rem;
+  padding: var(--space-2xl) var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.b2b-hero__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h1-5);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: #fff;
+  margin: 0;
+}
+
+.b2b-hero__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-light);
+}
+
+.b2b-hero__tag {
+  display: inline-flex;
+  align-items: center;
+}
+
+.b2b-hero__tag:not(:last-child)::after {
+  content: '·';
+  margin-left: 0.5rem;
+  color: var(--color-gold-light);
+  opacity: 0.6;
+}
+
+.b2b-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-top: var(--space-lg);
+}
+
+.b2b-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cta-padding);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--type-cta);
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+}
+
+.b2b-hero__cta:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.b2b-hero__cta--filled {
+  background-color: var(--color-gold);
+  color: var(--color-midnight);
+}
+
+.b2b-hero__cta--outline {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.b2b-hero__cta--outline:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Mobile ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .b2b-hero__heading {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .b2b-hero__ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .b2b-hero__cta {
+    width: 100%;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "B2B Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Mindesthöhe",
+      "min": 300,
+      "max": 800,
+      "step": 25,
+      "default": 550,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "header",
+      "content": "Hintergrundbild (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bild",
+      "info": "Optional. Leer lassen für einfarbigen Hintergrund wie im Mockup."
+    },
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift (H1)",
+      "default": "Bio-Kakao aus Ecuador. Direkt importiert. Für Profis."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primärer Button-Text",
+      "default": "Preisliste anfordern"
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "Primärer Button-Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Sekundärer Button-Text",
+      "default": "Sortiment ansehen"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Sekundärer Button-Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Merkmal",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Text",
+          "default": "Arriba Nacional"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "B2B Hero",
+      "category": "B2B",
+      "blocks": [
+        { "type": "tag", "settings": { "label": "Arriba Nacional" } },
+        { "type": "tag", "settings": { "label": "Fino de Aroma" } },
+        { "type": "tag", "settings": { "label": "Biodynamisch" } },
+        { "type": "tag", "settings": { "label": "Mischkultur" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

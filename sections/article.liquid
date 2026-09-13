@@ -1,64 +1,419 @@
-{% comment %}
-  This section is used in the article template to render the article page, which
-  displays the full content of the blog post and can optionally include a
-  comments section for customers (not shown in this example).
+{%- comment -%}
+  Artikelseite: Header-Bild, Breadcrumb, Titel, Meta (Datum/Autor) und Fließtext.
+  {{ article.content }} enthält bereits alle vom Rich-Text-Editor eingefügten
+  Zwischenbilder — kein zusätzliches Parsing nötig.
+{%- endcomment -%}
+{%- assign categories = 'Herencia Esmeraldas,Kakaowissen,Rituale & Achtsamkeit,Rezepte,Events,Kooperationen' | split: ',' -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/article
-{% endcomment %}
+<div class="article-hero full-width{% if article.image != blank %} article-hero--image{% endif %}">
+  <div class="article-hero__row">
+    <div class="article-hero__inner">
+      {%- render 'article-breadcrumb' -%}
 
-{% if article.image %}
-  {{ article.image | image_url: width: 1000 | image_tag }}
-{% endif %}
+      <h1 class="article-hero__title">{{ article.title | escape }}</h1>
 
-<h1>{{ article.title }}</h1>
-
-{% assign date = article.published_at | time_tag: format: 'date' %}
-<p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-
-{{ article.content }}
-
-{% if blog.comments_enabled? %}
-  <h2>{{ 'blog.article_comments' | t }}</h2>
-
-  <div id="comments">
-    {% paginate article.comments by 10 %}
-      {% for comment in article.comments %}
-        <div>
-          <p>{{ comment.author }}</p>
-          <p>
-            {{- comment.created_at | time_tag: format: 'date' -}}
-          </p>
-          <p>{{ comment.content }}</p>
+      {%- assign has_tags = false -%}
+      {%- for cat in categories -%}
+        {%- if article.tags contains cat -%}
+          {%- assign has_tags = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if has_tags -%}
+        <div class="article-hero__tags">
+          {%- for cat in categories -%}
+            {%- if article.tags contains cat -%}
+              <span class="article-hero__tag-chip">{{ cat }}</span>
+            {%- endif -%}
+          {%- endfor -%}
         </div>
-      {% endfor %}
+      {%- endif -%}
 
-      {{ paginate | default_pagination: anchor: 'comments' }}
-    {% endpaginate %}
+      <p class="article-hero__meta">
+        {{- article.published_at | time_tag: '%d. %B %Y' -}}
+        {%- if article.author != blank -%}
+          <span class="article-hero__meta-sep" aria-hidden="true">·</span>
+          {{- article.author -}}
+        {%- endif -%}
+      </p>
+    </div>
+
+    {%- if article.image != blank -%}
+      <div class="article-hero__media">
+        {{- article.image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            class: 'article-hero__img',
+            alt: article.image.alt | default: article.title | escape
+        -}}
+      </div>
+    {%- endif -%}
   </div>
+</div>
 
-  {% form 'new_comment', article %}
-    <h2>{{ 'blog.comment_form_title' | t }}</h2>
+<div class="article-body-wrap full-width">
+  <div class="article-body rte">
+    {{ article.content }}
+  </div>
+</div>
 
-    {{ form.errors | default_errors }}
+{%- if blog.comments_enabled? -%}
+  <div class="article-comments-wrap">
+    <div class="article-comments">
+      <h2 class="article-comments__heading">{{ 'blog.article_comments' | t }}</h2>
 
-    <div>
-      <label for="author">{{ 'blog.comment_form_name' | t }}</label>
-      <input type="text" name="comment[author]" id="author" value="{{ form.author }}" required>
+      {% paginate article.comments by 10 %}
+        {%- for comment in article.comments -%}
+          <div class="article-comment">
+            <p class="article-comment__author">{{ comment.author }}</p>
+            <p class="article-comment__date">{{- comment.created_at | time_tag: format: 'date' -}}</p>
+            <p class="article-comment__content">{{ comment.content }}</p>
+          </div>
+        {%- endfor -%}
+
+        {{ paginate | default_pagination: anchor: 'comments' }}
+      {% endpaginate %}
+
+      {% form 'new_comment', article, class: 'article-comment-form' %}
+        <h3 class="article-comment-form__heading">{{ 'blog.comment_form_title' | t }}</h3>
+
+        {{ form.errors | default_errors }}
+
+        <div class="article-comment-form__field">
+          <label for="author">{{ 'blog.comment_form_name' | t }}</label>
+          <input type="text" name="comment[author]" id="author" value="{{ form.author }}" required>
+        </div>
+
+        <div class="article-comment-form__field">
+          <label for="email">{{ 'blog.comment_form_email' | t }}</label>
+          <input type="email" name="comment[email]" id="email" value="{{ form.email }}" required>
+        </div>
+
+        <div class="article-comment-form__field">
+          <label for="body">{{ 'blog.comment_form_body' | t }}</label>
+          <textarea name="comment[body]" id="body" required>{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="article-comment-form__submit">{{ 'blog.comment_form_submit' | t }}</button>
+      {% endform %}
     </div>
+  </div>
+{%- endif -%}
 
-    <div>
-      <label for="email">{{ 'blog.comment_form_email' | t }}</label>
-      <input type="email" name="comment[email]" id="email" value="{{ form.email }}" required>
-    </div>
+{% stylesheet %}
 
-    <div>
-      <label for="body">{{ 'blog.comment_form_body' | t }}</label>
-      <textarea name="comment[body]" id="body" required>{{ form.body }}</textarea>
-    </div>
+/* ══════════════════════════════════════════════════════
+   ARTICLE HERO
+══════════════════════════════════════════════════════ */
+.article-hero {
+  position: relative;
+  padding-top: calc(var(--nav-height) + var(--space-xl));
+  padding-bottom: var(--space-xl);
+}
 
-    <input type="submit" value="{{ 'blog.comment_form_submit' | t }}">
-  {% endform %}
-{% endif %}
+.article-hero--image {
+  padding-top: 0;
+  background-color: var(--color-cream-dark);
+}
+
+.article-hero__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2xl);
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.article-hero--image .article-hero__row {
+  padding-top: calc(var(--nav-height) + var(--space-lg));
+}
+
+.article-hero__media {
+  flex: 1 1 45%;
+  overflow: hidden;
+}
+
+.article-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.article-hero__inner {
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── Breadcrumb ───────────────────────────────────────── */
+.article-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.article-breadcrumb__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.article-breadcrumb__sep {
+  opacity: 0.5;
+}
+
+.article-breadcrumb__current {
+  color: var(--color-foreground);
+  opacity: 0.6;
+}
+
+.article-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-hero__tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 9999px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 600;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.article-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--type-h1);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-midnight);
+  margin: 0.75rem 0 0.5rem;
+}
+
+.article-hero__meta {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.6;
+  margin: 0;
+}
+
+.article-hero__meta-sep {
+  margin-inline: 0.375rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   ARTICLE BODY
+══════════════════════════════════════════════════════ */
+.article-body-wrap {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+  background-color: var(--color-cream-light);
+}
+
+.article-body {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+}
+
+.article-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg, 0.5rem);
+  margin-block: var(--space-lg);
+}
+
+.article-body h2, .article-body h3, .article-body h4 {
+  font-family: var(--font-display);
+  color: var(--color-midnight);
+  font-weight: 400;
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.article-body p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  margin: 0 0 var(--space-md);
+}
+
+.article-body ul, .article-body ol {
+  padding-left: 1.5rem;
+  margin: 0 0 var(--space-md);
+}
+
+.article-body li {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  margin-bottom: 0.5rem;
+}
+
+.article-body blockquote {
+  margin: var(--space-lg) 0;
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--type-h3, 1.4rem);
+  color: var(--color-midnight);
+}
+
+/* ══════════════════════════════════════════════════════
+   COMMENTS
+══════════════════════════════════════════════════════ */
+.article-comments-wrap {
+  border-top: 1px solid rgba(9, 25, 45, 0.1);
+  padding-block: var(--space-2xl);
+}
+
+.article-comments {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.article-comments__heading {
+  font-family: var(--font-display);
+  color: var(--color-midnight);
+  font-weight: 400;
+  margin: 0 0 var(--space-lg);
+}
+
+.article-comment {
+  padding-block: var(--space-md);
+  border-bottom: 1px solid rgba(9, 25, 45, 0.08);
+}
+
+.article-comment__author {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-midnight);
+  margin: 0 0 0.25rem;
+}
+
+.article-comment__date {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  opacity: 0.55;
+  margin: 0 0 0.5rem;
+}
+
+.article-comment__content {
+  font-family: var(--font-body);
+  color: var(--color-foreground);
+  margin: 0;
+}
+
+.article-comment-form {
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.article-comment-form__heading {
+  font-family: var(--font-display);
+  color: var(--color-midnight);
+  font-weight: 400;
+  margin: 0;
+}
+
+.article-comment-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.article-comment-form__field label {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.article-comment-form__field input,
+.article-comment-form__field textarea {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  padding: 0.625rem 1rem;
+  border: 1.5px solid rgba(9, 25, 45, 0.2);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-foreground);
+}
+
+.article-comment-form__submit {
+  align-self: flex-start;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-midnight);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.article-comment-form__submit:hover {
+  opacity: 0.85;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .article-hero {
+    padding-top: calc(var(--nav-height) + 2rem);
+  }
+
+  .article-hero__row {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .article-hero--image .article-hero__row {
+    padding-top: calc(var(--nav-height) + 1.5rem);
+  }
+
+  .article-hero__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .article-hero__title {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+
+  .article-body {
+    padding-inline: var(--space-md);
+  }
+}
+
+{% endstylesheet %}
 
 {% schema %}
 {

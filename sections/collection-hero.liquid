@@ -1,0 +1,284 @@
+{%- comment -%}
+  Titel, Beschreibung und Hintergrundbild kommen bevorzugt direkt von der
+  Kollektion (im Collection-Editor gepflegt) — so zeigt jede Kollektion
+  automatisch ihre eigenen Inhalte. Die Section-Settings hier greifen nur
+  als Fallback, z.B. für eine zweizeilige Überschrift mit Gold-Akzent oder
+  wenn die Kollektion kein Bild hat (dann Standard-Muster).
+{%- endcomment -%}
+{%- assign ch_body = collection.description | default: section.settings.body -%}
+{%- assign ch_bg_image = collection.image | default: section.settings.background_image -%}
+{%- if section.settings.background_pattern != blank -%}
+  {%- assign ch_pattern_url = section.settings.background_pattern | image_url: width: 400 -%}
+{%- else -%}
+  {%- assign ch_pattern_url = 'https://cdn.shopify.com/s/files/1/1032/5409/8250/files/pattern-line-lct-3.webp?v=1784054709' -%}
+{%- endif -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .ch {
+    background-color: {{ section.settings.background_color | default: '#09192D' }};
+  }
+  #shopify-section-{{ section.id }} .ch__pattern {
+    background-image: url('{{ ch_pattern_url }}');
+    background-size: {{ section.settings.pattern_size }}px {{ section.settings.pattern_size }}px;
+  }
+{% endstyle %}
+
+<div class="ch full-width">
+  {%- if ch_bg_image != blank -%}
+    <div class="ch__bg-image" aria-hidden="true">
+      {{- ch_bg_image
+        | image_url: width: 2400
+        | image_tag: loading: 'eager', class: 'ch__bg-img', alt: ''
+      -}}
+    </div>
+  {%- else -%}
+    <div class="ch__pattern" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="ch__inner">
+    <div class="ch__card">
+
+      <nav class="ch__breadcrumb" aria-label="Brotkrümel-Navigation" data-reveal="fade-up">
+        <a class="ch__breadcrumb-link" href="{{ routes.root_url }}">Startseite</a>
+        <span class="ch__breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="ch__breadcrumb-current" aria-current="page">{{ collection.title | escape }}</span>
+      </nav>
+
+      {%- if collection.title != blank -%}
+        <h1 class="ch__heading" data-reveal="fade-up" data-reveal-delay="0.06">
+          {{- collection.title | escape -}}
+        </h1>
+      {%- elsif section.settings.heading != blank or section.settings.heading_emphasis != blank -%}
+        <h1 class="ch__heading" data-reveal="fade-up" data-reveal-delay="0.06">
+          {%- if section.settings.heading != blank -%}
+            {{- section.settings.heading | escape -}}
+          {%- endif -%}
+          {%- if section.settings.heading_emphasis != blank -%}
+            <em class="ch__heading-em">{{- section.settings.heading_emphasis | escape -}}</em>
+          {%- endif -%}
+        </h1>
+      {%- endif -%}
+
+      {%- if ch_body != blank -%}
+        <div class="ch__body" data-reveal="fade-up" data-reveal-delay="0.1">
+          {{- ch_body -}}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+
+  /* ──────────────────────────────────────────────────────────
+     COLLECTION HERO
+     Dunkler Vollbild-Hintergrund mit Kakao-Muster, Text in Card.
+  ────────────────────────────────────────────────────────── */
+  .ch {
+    position: relative;
+    padding-top: calc(var(--nav-height, 5rem) + var(--space-xl, 5rem));
+    padding-bottom: var(--space-xl, 5rem);
+    overflow: hidden;
+  }
+
+  .ch__pattern {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ch__bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .ch__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .ch__inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+  }
+
+  /* ── Card ─────────────────────────────────────────────── */
+  .ch__card {
+    background-color: var(--color-cream);
+    opacity: 0.9;
+    border-radius: var(--radius-lg, 1rem);
+    padding: var(--space-xl, 3rem) var(--space-2xl, 4rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Breadcrumb ───────────────────────────────────────── */
+  .ch__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: var(--space-lg, 2rem);
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-overline, 0.6875rem);
+    font-weight: 400;
+    letter-spacing: var(--ls-overline, 0.12em);
+    text-transform: uppercase;
+    color: var(--color-gold, #D9A123);
+  }
+
+  .ch__breadcrumb-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ch__breadcrumb-link:hover {
+    text-decoration: underline;
+  }
+
+  .ch__breadcrumb-sep {
+    opacity: 0.5;
+  }
+
+  .ch__breadcrumb-current {
+    color: var(--color-foreground);
+    opacity: 0.6;
+  }
+
+  /* ── Heading ──────────────────────────────────────────── */
+  .ch__heading {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-h1, clamp(2.25rem, 4vw, 3.5rem));
+    font-weight: 400;
+    line-height: var(--lh-heading, 1.08);
+    letter-spacing: var(--ls-heading, -0.02em);
+    color: var(--color-gold, #D9A123);
+    margin: 0 0 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ch__heading-em {
+    font-style: italic;
+    color: var(--color-gold, #D9A123);
+    font-weight: 400;
+  }
+
+  /* ── Body ─────────────────────────────────────────────── */
+  .ch__body {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-lg, 1.0625rem);
+    font-weight: 400;
+    line-height: var(--lh-body, 1.65);
+    color: var(--color-foreground);
+    opacity: 0.75;
+  }
+
+  .ch__body p { margin: 0 0 0.75em; }
+  .ch__body p:last-child { margin-bottom: 0; }
+
+  /* ── Mobile ───────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .ch {
+      padding-top: calc(var(--nav-height, 5rem) + 2rem);
+    }
+
+    .ch__card {
+      padding: var(--space-lg, 2rem);
+    }
+
+    .ch__heading {
+      font-size: clamp(2rem, 8vw, 2.75rem);
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "header",
+      "content": "Hintergrund"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Hintergrundbild (Fallback)",
+      "info": "Wird nur verwendet, wenn die Kollektion selbst kein Bild hat. Bild pro Kollektion bitte direkt im Kollektions-Editor unter \"Bild\" hochladen — das hat Vorrang. Ohne Bild (weder hier noch an der Kollektion): Standard-Muster (Raster)."
+    },
+    {
+      "type": "header",
+      "content": "Muster (nur ohne Hintergrundbild)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_pattern",
+      "label": "Muster-Bild",
+      "info": "Leer lassen für das Standard-Kakao-Muster"
+    },
+    {
+      "type": "range",
+      "id": "pattern_size",
+      "label": "Muster-Größe",
+      "min": 80,
+      "max": 600,
+      "step": 20,
+      "default": 240,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "paragraph",
+      "content": "Titel und Beschreibung kommen automatisch von der jeweiligen Kollektion (im Collection-Editor unter Titel/Beschreibung gepflegt). Die Felder unten greifen nur als Fallback, falls eine Kollektion keinen Titel hat."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift (Fallback)",
+      "default": "Rohkakao kaufen –"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis",
+      "label": "Überschrift (italic, gold, Fallback)",
+      "default": "direkt aus Ecuador",
+      "info": "Erscheint in der zweiten Zeile, kursiv in Goldfarbe — nur wenn die Kollektion keinen Titel hat"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text (Fallback)",
+      "default": "<p>Entdecke unsere vollständige Auswahl an Rohkakao in Bio-Qualität: von Kakaonibs über Kakaobutter und Kakaopulver bis hin zu zeremonieller Kakaomasse.</p>",
+      "info": "Wird nur angezeigt, wenn die Kollektion keine eigene Beschreibung hat"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Hero",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,61 +1,44 @@
 {% style %}
-  #shopify-section-{{ section.id }} .usp-bar {
+  #shopify-section-{{ section.id }} {
     background-color: {{ section.settings.background_color }};
   }
-{% endstyle %}
 
-<div class="usp-bar">
-  {%- if section.settings.heading != blank -%}
-    <h2 class="usp-bar__heading">{{ section.settings.heading | escape }}</h2>
-  {%- endif -%}
-
-  {%- if section.blocks.size > 0 -%}
-    <ul class="usp-bar__grid" role="list">
-      {%- for block in section.blocks -%}
-        <li class="usp-bar__item" {{ block.shopify_attributes }}>
-          {%- if block.settings.icon != blank -%}
-            <div class="usp-bar__icon">
-              {%- assign usp_icon_alt = block.settings.title | escape -%}
-              {{- block.settings.icon
-                | image_url: width: 80
-                | image_tag: alt: usp_icon_alt, loading: 'lazy'
-              -}}
-            </div>
-          {%- endif -%}
-          {%- if block.settings.title != blank -%}
-            <h3 class="usp-bar__title">{{ block.settings.title | escape }}</h3>
-          {%- endif -%}
-          {%- if block.settings.text != blank -%}
-            <p class="usp-bar__text">{{ block.settings.text | escape }}</p>
-          {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ul>
-  {%- endif -%}
-</div>
-
-{% stylesheet %}
-  .usp-bar {
-    padding: 3rem 0;
-  }
-
-  .usp-bar__heading {
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-  }
-
-  .usp-bar__grid {
+  /* .usp-bar: full-width mit eigenem Grid (wie .hero) */
+  #shopify-section-{{ section.id }} .usp-bar {
+    grid-column: 1 / -1;
+    background-color: {{ section.settings.background_color }};
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 2rem;
-    list-style: none;
-    padding: 0;
+    grid-template-columns: var(--content-grid, 1fr auto 1fr);
+    grid-template-rows: auto;
+  }
+
+  /* .usp-bar__inner sitzt in grid-column: 2 (Content-Spalte) */
+  #shopify-section-{{ section.id }} .usp-bar__inner {
+    grid-column: 2;
+    padding-inline: var(--page-margin, 20px);
+    padding-block: var(--section-py, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  #shopify-section-{{ section.id }} h3.usp-bar__heading {
+    text-align: center;
     margin: 0;
   }
 
-  .usp-bar__item {
+  #shopify-section-{{ section.id }} .usp-bar__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .usp-bar__item {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -63,39 +46,83 @@
     gap: 0.75rem;
   }
 
-  .usp-bar__icon {
-    width: 60px;
-    height: 60px;
+  #shopify-section-{{ section.id }} .usp-bar__icon {
+    width: 3.5rem;
+    height: 3.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .usp-bar__icon img {
+  #shopify-section-{{ section.id }} .usp-bar__icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
 
-  .usp-bar__title {
-    font-size: 1rem;
-    font-weight: 700;
-    margin: 0;
+  /* .usp-bar__title: H4 mit voller Kontrolle */
+  #shopify-section-{{ section.id }} h4.usp-bar__title {
+    font-family: var(--font-display, Georgia, serif) !important;
+    font-size: var(--type-h4, 1.375rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
   }
 
-  .usp-bar__text {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    opacity: 0.8;
+  #shopify-section-{{ section.id }} .usp-bar__text {
+    font-family: var(--font-body, Inter, sans-serif) !important;
+    font-size: var(--type-body-sm, 0.8125rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.6;
+    opacity: 0.65;
     margin: 0;
+    max-width: 24ch;
   }
 
-  @media (max-width: 768px) {
-    .usp-bar__grid {
+  @media (max-width: 900px) {
+    #shopify-section-{{ section.id }} .usp-bar__grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
-{% endstylesheet %}
+{% endstyle %}
+
+<div class="usp-bar full-width">
+<div class="usp-bar__inner">
+
+  {%- if section.settings.heading != blank -%}
+    <h3 class="usp-bar__heading">{{ section.settings.heading | escape }}</h3>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <ul class="usp-bar__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="usp-bar__item" {{ block.shopify_attributes }}>
+
+          {%- if block.settings.icon != blank -%}
+            {%- assign icon_alt = block.settings.title | escape -%}
+            <div class="usp-bar__icon">
+              {{- block.settings.icon
+                | image_url: width: 80
+                | image_tag: loading: 'lazy', alt: icon_alt
+              -}}
+            </div>
+          {%- endif -%}
+
+          {%- if block.settings.title != blank -%}
+            <h4 class="usp-bar__title">{{ block.settings.title | escape }}</h4>
+          {%- endif -%}
+
+          {%- if block.settings.text != blank -%}
+            <p class="usp-bar__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+</div>
+</div>
 
 {% schema %}
 {
@@ -105,8 +132,8 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "Überschrift",
-      "info": "Leer lassen um die Überschrift auszublenden"
+      "label": "Überschrift (H3)",
+      "info": "Leer lassen um auszublenden"
     },
     {
       "type": "color",
@@ -145,34 +172,10 @@
       "name": "USP-Leiste",
       "category": "Startseite",
       "blocks": [
-        {
-          "type": "usp_item",
-          "settings": {
-            "title": "100% Bio",
-            "text": "Alle unsere Kakao-Produkte sind zertifiziert biologisch angebaut."
-          }
-        },
-        {
-          "type": "usp_item",
-          "settings": {
-            "title": "Fair Trade",
-            "text": "Direkte Partnerschaften mit Kakaobauern für faire Löhne."
-          }
-        },
-        {
-          "type": "usp_item",
-          "settings": {
-            "title": "Handverlesen",
-            "text": "Jede Bohne wird sorgfältig ausgewählt und verarbeitet."
-          }
-        },
-        {
-          "type": "usp_item",
-          "settings": {
-            "title": "Schneller Versand",
-            "text": "Lieferung in 2–3 Werktagen direkt zu dir nach Hause."
-          }
-        }
+        { "type": "usp_item", "settings": { "title": "100% Bio",        "text": "Alle unsere Kakao-Produkte sind zertifiziert biologisch angebaut." } },
+        { "type": "usp_item", "settings": { "title": "Fair Trade",       "text": "Direkte Partnerschaften mit Kakaobauern für faire Löhne." } },
+        { "type": "usp_item", "settings": { "title": "Handverlesen",     "text": "Jede Bohne wird sorgfältig ausgewählt und verarbeitet." } },
+        { "type": "usp_item", "settings": { "title": "Schneller Versand","text": "Lieferung in 2–3 Werktagen direkt zu dir nach Hause." } }
       ]
     }
   ]

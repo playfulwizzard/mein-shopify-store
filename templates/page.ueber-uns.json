@@ -1,0 +1,252 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about_hero": {
+      "type": "about-hero",
+      "settings": {
+        "heading": "Kakao mit Herz –",
+        "heading_emphasis": "und einer Geschichte",
+        "text": "<p>La Chocolatera ist kein gewöhnlicher Kakao Online Shop. Hinter jedem Produkt steckt eine direkte menschliche Verbindung. Zu den Bauern in Ecuador, zu den Produzenten, zur Kultur des Kakaos.</p>",
+        "cta_primary_label": "Unsere Geschichte",
+        "cta_primary_url": "",
+        "cta_secondary_label": "Herencia Esmeraldas entdecken",
+        "cta_secondary_url": ""
+      }
+    },
+    "about_story": {
+      "type": "about-story",
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "heading": "Female Led",
+            "text": "<p>Gegründet und geführt von einer Frau, mit einem eingespielten Team. Wir glauben, dass weibliche Führung Empathie, Nachhaltigkeit und langfristiges Denken in den Mittelpunkt stellt.</p>"
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "heading": "Direkter Handel",
+            "text": "<p>Kein Zwischenhändler, keine Anonymität. Wir kennen die Bauernfamilien persönlich, zahlen faire Preise und stehen in direktem Kontakt zu unseren Produzenten. </p>"
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "heading": "Stärkung der Wertschöpfung in Ecuador",
+            "text": "<p>Als Anthropologin bringt Miriam ein tiefes Verständnis für lokale Kulturen und Gemeinschaften mit. Jedes Produkt trägt eine Geschichte. Wir erzählen sie mit dem Respekt, den es verdient.</p>"
+          }
+        },
+        "value_4": {
+          "type": "value",
+          "settings": {
+            "heading": "Qualität ohne Kompromiss",
+            "text": "<p>Wir führen nur Produkte, von denen Miriam persönlich überzeugt ist. Kein Massenprodukt, keine Greenwashing-Labels. Nur echte Qualität mit echter Herkunft und echter Geschichte dahinter.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "value_1",
+        "value_2",
+        "value_3",
+        "value_4"
+      ],
+      "settings": {
+        "overline_quote": "Über die Inhaberin",
+        "quote_heading": "Weil es mir wichtig ist, den Genuss bester Kakao-Produkte aus Ecuador auch hier zugänglich zu machen.",
+        "portrait_image": "shopify://shop_images/farmer-3.webp",
+        "overline_story": "Miriams Geschichte",
+        "story_heading": "Eine Anthropologin mit Herz für Ecuador und für außergewöhnlichen Kakao",
+        "story_text": "<p>Miriam hat ecuadorianische Wurzeln und weiß seit Kindheitstagen, was es bedeutet, wenn Lebensmittel mehr sind als Nahrung, wenn sie Kultur, Gemeinschaft und Geschichte tragen.</p><p>Auf einer ihrer Reisen nach Ecuador entdeckte Miriam die Produkte von Herencia Esmeraldas. Kakao und Schokolade, die sie sofort in ihren Bann zogen.</p>",
+        "quote_text": "Als Anthropologin interessiert mich nicht nur das Produkt, sondern wer es anbaut, warum, und was es für seine Gemeinschaft bedeutet.",
+        "quote_author": "Miriam Greiner",
+        "cta_label": "Zum Shop",
+        "cta_url": "",
+        "partner_map_url": "",
+        "partner_name": "Café Miriam",
+        "partner_url": "cafe-stephanskirchen.de",
+        "partner_location": "Stephanskirchen",
+        "values_overline": "Unsere Haltung",
+        "values_heading": "Was uns antreibt",
+        "values_text": "La Chocolatera steht für eine Art des Handels, die über Profit hinausgeht. Für Produkte, die gut sind: für dich, für die Bauern und für die Erde.",
+        "background_color": "#ffffff"
+      }
+    },
+    "about_brands": {
+      "type": "about-brands",
+      "settings": {
+        "background_color": "#fafaff",
+        "card_color": "#ffffff",
+        "overline": "Unsere Marken",
+        "heading": "Sorgfältig ausgewählt. Persönlich überzeugt.",
+        "subheading": "Wir vertreiben ausschließlich Marken, hinter denen wir zu 100% stehen. Mit direktem Kontakt zu den Produzenten und persönlicher Überzeugung von Qualität, Herkunft und Haltung.",
+        "submenu_link_1_label": "Herencia",
+        "submenu_link_1_url": "",
+        "submenu_link_2_label": "Merchant Coffee",
+        "submenu_link_2_url": ""
+      }
+    },
+    "brand_hero": {
+      "type": "brand-hero",
+      "settings": {
+        "anchor_id": "brand-herencia",
+        "media_type": "youtube",
+        "video_url": "https://www.youtube.com/watch?v=JcXIME49KP0",
+        "min_height": 600,
+        "overlay_color": "#09192d",
+        "overlay_opacity": 65,
+        "heading": "Herencia Esmeraldas",
+        "category": "Kakao · Ecuador",
+        "tagline": "Wilder Kakao aus dem Urwald Esmeraldas."
+      }
+    },
+    "brand_features": {
+      "type": "brand-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "heading": "Farmer Owned Company",
+            "text": "<p>Herencia Esmeraldas ist nicht irgendein Kakao-Label. Es ist eine bäuerliche Genossenschaft, die ihren eigenen Kakao verarbeitet und vermarktet. Die Bauernfamilien in der Provinz Esmeraldas sind nicht nur Produzenten, sondern Eigentümer. Das bedeutet: Gewinne bleiben in der Region, Entscheidungen werden gemeinsam getroffen, und die Qualität ist Ehrensache.</p>",
+            "tags": "Direktimport · Kein Zwischenhändler · Faire Löhne",
+            "image": "shopify://shop_images/ecuador-img-3.webp"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "heading": "Wilder Kakao aus dem Urwald",
+            "text": "<p>Der Kakao von Herencia Esmeraldas wächst nicht auf Plantagen. Er wächst im Urwald, als Unterholzpflanze im natürlichen Ökosystem. Die Kakaosorte Arriba Nacional hat sich über Jahrhunderte angepasst und entwickelt. Das Ergebnis ist ein Kakao mit einzigartigem Aromaprofil, hohem Theobromin-Gehalt und einer Tiefe, die industriell erzeugter Kakao niemals erreichen kann.</p>",
+            "tags": "Wilder Anbau · Biodiversität · Kein Monokultur-Anbau",
+            "image": "shopify://shop_images/ecuador-img.webp"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "heading": "Höchste Qualität",
+            "text": "<p>Zeremonieller Kakao in höchster Qualitätsstufe. Das ist der Anspruch von Herencia Esmeraldas. Jede Ernte wird handverlesen, die Fermentation sorgfältig überwacht, die Trocknung schonend durchgeführt. Kein Schritt wird dem Zufall überlassen. Das Resultat: ein Kakao, der in Europa zu den begehrtesten zeremoniellen Kakaoprodukten gehört.</p>",
+            "tags": "Zeremonielle Qualität · Handverlesene Ernte · Rohverarbeitung",
+            "image": "shopify://shop_images/20226-06-Herencia-172.webp"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ],
+      "settings": {
+        "overline": "",
+        "heading": ""
+      }
+    },
+    "brand_cta": {
+      "type": "brand-cta",
+      "settings": {
+        "background_color": "#fff5d6",
+        "heading": "Produkte von Herencia Esmeraldas",
+        "image": "shopify://shop_images/products-herencia.webp",
+        "cta_label": "Zu den Produkten",
+        "cta_url": "",
+        "secondary_label": "Zur Herstellerseite",
+        "secondary_url": ""
+      }
+    },
+    "brand_hero_merchant": {
+      "type": "brand-hero",
+      "settings": {
+        "anchor_id": "brand-merchant",
+        "media_type": "youtube",
+        "video_url": "https://www.youtube.com/watch?v=wbSTG9lhvWY",
+        "min_height": 600,
+        "overlay_color": "#09192d",
+        "overlay_opacity": 65,
+        "heading": "Merchant Coffee",
+        "category": "Specialty Coffee",
+        "tagline": "Sorgfältig geröstet, direkt gehandelt."
+      }
+    },
+    "brand_features_merchant": {
+      "type": "brand-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "heading": "Direkter Handel",
+            "text": "<p>Merchant & Friends arbeitet im direkten Handel mit ausgewählten Farmen, ohne unnötige Zwischenhändler. So bleibt mehr Wert bei den Menschen, die den Kaffee anbauen, und wir kennen die Herkunft jeder Charge genau.</p>",
+            "tags": "Direktimport · Transparente Herkunft · Faire Preise",
+            "image": "shopify://shop_images/Bildschirmfoto_2026-07-22_um_08.58.25.webp"
+          }
+        },
+        "feature_DGDyrM": {
+          "type": "feature",
+          "settings": {
+            "heading": "Farmer Owned Company",
+            "text": "<p>Herencia Esmeraldas ist nicht irgendein Kakao-Label — es ist eine bäuerliche Kooperative, die ihren eigenen Kakao verarbeitet und vermarktet.</p>",
+            "tags": "Direktimport · Kein Zwischenhändler · Faire Löhne"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "heading": "Sorgfältige Röstung",
+            "text": "<p>Jede Charge wird in kleinen Mengen geröstet, um das volle Aromaprofil der Bohne herauszuarbeiten, von fruchtig-hell bis schokoladig-vollmundig, je nach Herkunft und Verarbeitung.</p>",
+            "tags": "Kleinröstung · Frisch geröstet · Volles Aroma",
+            "image": "shopify://shop_images/simongehr_sgrail_raceday-77.webp"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "heading": "Specialty-Qualität",
+            "text": "<p>Nur Bohnen mit Specialty-Bewertung schaffen es ins Sortiment. Handverlesen, schonend verarbeitet und regelmäßig verkostet. Für ein gleichbleibend hohes Niveau in der Tasse.</p>",
+            "tags": "Specialty-Grade · Handverlesen · Regelmäßige Verkostung",
+            "image": "shopify://shop_images/wwn_schottland_2018_026_lowRES.webp"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_DGDyrM",
+        "feature_2",
+        "feature_3"
+      ],
+      "settings": {
+        "overline": "",
+        "heading": ""
+      }
+    },
+    "brand_cta_merchant": {
+      "type": "brand-cta",
+      "settings": {
+        "background_color": "#fff5d6",
+        "heading": "Produkte von Merchant & Friends",
+        "image": "shopify://shop_images/merchant-products.webp",
+        "cta_label": "Zu den Produkten",
+        "cta_url": "",
+        "secondary_label": "Zur Herstellerseite",
+        "secondary_url": ""
+      }
+    }
+  },
+  "order": [
+    "about_hero",
+    "about_story",
+    "about_brands",
+    "brand_hero",
+    "brand_features",
+    "brand_cta",
+    "brand_hero_merchant",
+    "brand_features_merchant",
+    "brand_cta_merchant"
+  ]
+}

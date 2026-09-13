@@ -1,9 +1,10 @@
 {%- assign featured_blog = blogs[section.settings.blog] -%}
+{%- assign stagger_delays = '0,0.1,0.2,0.3,0.4,0.4,0.4,0.4' | split: ',' -%}
 
 <div class="blog-teaser">
   <div class="blog-teaser__header">
     {%- if section.settings.heading != blank -%}
-      <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+      <h2 class="section-heading" data-reveal="fade-up">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
     {%- if section.settings.cta_label != blank -%}
       <a class="blog-teaser__all" href="{{ section.settings.cta_url | default: featured_blog.url | default: '/blogs' }}">
@@ -15,7 +16,8 @@
   {%- if featured_blog != blank and featured_blog.articles_count > 0 -%}
     <ul class="blog-teaser__grid" role="list">
       {%- for article in featured_blog.articles limit: section.settings.articles_count -%}
-        <li class="blog-teaser__item">
+        {%- assign d = forloop.index0 | at_most: 7 -%}
+        <li class="blog-teaser__item" data-reveal="stagger" data-reveal-delay="{{ stagger_delays[d] }}">
           <a class="blog-teaser__link" href="{{ article.url }}">
             {%- if section.settings.show_image and article.image != blank -%}
               <div class="blog-teaser__media">

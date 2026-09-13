@@ -1,0 +1,167 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ceremony_hero": {
+      "type": "ceremony-hero",
+      "settings": {
+        "heading": "Kakaozeremonie in München",
+        "intro": "<p>Eine Kakaozeremonie ist mehr als eine Tasse Kakao — sie ist ein Moment der Ruhe, der Verbindung und der bewussten Wahrnehmung. Bei La Chocolatera bringen wir dich mit zeremoniellem Kakao aus Ecuador in Kontakt mit einem jahrhundertealten Ritual.</p>"
+      }
+    },
+    "ceremony_intro": {
+      "type": "ceremony-intro",
+      "settings": {
+        "heading": "Was ist eine Kakaozeremonie?",
+        "text": "<p>Eine Kakaozeremonie ist ein achtsames Ritual, bei dem zeremonieller Kakao — reine, kalt verarbeitete Kakaomasse ohne Zusätze — in warmem Wasser zubereitet und gemeinsam getrunken wird. Ursprünglich stammt das Ritual aus Mittel- und Südamerika, wo Kakao seit Jahrhunderten als heilige Pflanze für Gemeinschaft, Klarheit und innere Einkehr genutzt wird.</p><p>Anders als beim alltäglichen Genuss steht bei der Zeremonie nicht der Geschmack im Vordergrund, sondern die bewusste Wirkung: Theobromin öffnet sanft das Herz, während die gemeinsame Stille und Intention Raum für Reflexion schaffen.</p>"
+      }
+    },
+    "ceremony_ritual_fit": {
+      "type": "ceremony-ritual-fit",
+      "blocks": {
+        "usp_1": {
+          "type": "usp",
+          "settings": {
+            "label": "Bio-zertifiziert"
+          }
+        },
+        "usp_2": {
+          "type": "usp",
+          "settings": {
+            "label": "Direct Trade"
+          }
+        },
+        "usp_3": {
+          "type": "usp",
+          "settings": {
+            "label": "Ohne Zusätze"
+          }
+        },
+        "usp_4": {
+          "type": "usp",
+          "settings": {
+            "label": "Zeremonielle Qualität"
+          }
+        }
+      },
+      "block_order": [
+        "usp_1",
+        "usp_2",
+        "usp_3",
+        "usp_4"
+      ],
+      "settings": {
+        "overline": "Zeremonieller Kakao",
+        "heading": "Warum eignet sich unser Kakao für Rituale?",
+        "text": "<p>Unser zeremonieller Kakao von Herencia Esmeraldas wird aus wild wachsenden Kakaobäumen im ecuadorianischen Urwald gewonnen, schonend kalt verarbeitet und ohne Zusätze zu 100% reiner Kakaomasse gepresst. Genau diese Reinheit macht ihn so besonders für Rituale: hoher Theobromin-Gehalt, volles Aromaprofil und eine Herkunft, die man bis zur Bauernfamilie zurückverfolgen kann.</p>",
+        "product": "zeremonieller-kakao",
+        "cta_label": "Jetzt entdecken"
+      }
+    },
+    "ceremony_teasers": {
+      "type": "ceremony-teasers",
+      "blocks": {
+        "teaser_workshop": {
+          "type": "teaser",
+          "settings": {
+            "heading": "Workshop",
+            "text": "Erlebe eine geführte Kakaozeremonie in der Gruppe — mit Anleitung, Austausch und gemeinsamer Stille.",
+            "link": "/pages/kakaozeremonie-workshop"
+          }
+        },
+        "teaser_ritual": {
+          "type": "teaser",
+          "settings": {
+            "heading": "Ritual",
+            "text": "Bringe die Kakaozeremonie als persönliches Ritual in deinen Alltag — Anleitung für die eigene Praxis zu Hause.",
+            "link": "/pages/kakaozeremonie-ritual"
+          }
+        }
+      },
+      "block_order": [
+        "teaser_workshop",
+        "teaser_ritual"
+      ],
+      "settings": {
+        "heading": "Workshop oder Ritual – finde deinen Weg",
+        "subheading": "Ob geführter Workshop in der Gruppe oder persönliches Ritual für zu Hause — hier findest du den passenden Einstieg in die Kakaozeremonie."
+      }
+    },
+    "ceremony_events": {
+      "type": "ceremony-events",
+      "settings": {
+        "heading": "Kakaozeremonien & Veranstaltungen",
+        "text": "Regelmäßig veranstalten wir geführte Kakaozeremonien in München und Umgebung — ob Wochenend-Workshop oder besonderer Anlass. Wirf einen Blick auf unsere nächsten Termine.",
+        "cta_label": "Alle Veranstaltungen ansehen"
+      }
+    },
+    "ceremony_note": {
+      "type": "ceremony-note",
+      "settings": {
+        "text": "<p>Wusstest du? Zu jeder Kakaozeremonie passen unsere handgezeichneten Tierkraftkarten — als Impuls für Intention und Reflexion.</p>",
+        "product": "kraftkrate-lowe",
+        "link_label": "Tierkraftkarten entdecken"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie läuft eine Kakaozeremonie ab?",
+            "answer": "<p>Eine Kakaozeremonie beginnt meist mit einer kurzen Einstimmung und einer persönlichen Intention. Anschließend wird der zeremonielle Kakao gemeinsam zubereitet und in Stille oder mit Musik getrunken. Je nach Format folgen Meditation, Austausch oder freie Reflexionszeit.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Wie viel Kakao wird für eine Zeremonie verwendet?",
+            "answer": "<p>Für eine klassische Zeremonie werden in der Regel <strong>20–40 g zeremonielle Kakaomasse</strong> pro Person verwendet, je nach gewünschter Intensität. Für Einsteiger empfehlen wir, mit der niedrigeren Menge zu beginnen.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Für wen eignet sich eine Kakaozeremonie?",
+            "answer": "<p>Grundsätzlich für alle, die Interesse an Achtsamkeit, Ritualen oder bewusster Gemeinschaft haben — ganz gleich ob mit oder ohne Vorerfahrung. Bei gesundheitlichen Vorerkrankungen (insbesondere Herz-Kreislauf) empfehlen wir vorab Rücksprache mit einem Arzt, da Theobromin anregend wirkt.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist der Unterschied zwischen Workshop und Ritual?",
+            "answer": "<p>Der <strong>Workshop</strong> ist eine geführte Gruppenzeremonie mit Anleitung vor Ort. Das <strong>Ritual</strong> ist für die eigene Praxis zu Hause gedacht — mit Anleitung, aber in deinem eigenen Tempo und Rahmen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "overline": "HÄUFIGE FRAGEN",
+        "heading": "FAQ – Kakaozeremonie",
+        "subheading": "Alles Wichtige rund um Ablauf, Dosierung und Teilnahme an einer Kakaozeremonie."
+      }
+    }
+  },
+  "order": [
+    "ceremony_hero",
+    "ceremony_intro",
+    "ceremony_ritual_fit",
+    "ceremony_teasers",
+    "ceremony_events",
+    "ceremony_note",
+    "faq"
+  ]
+}

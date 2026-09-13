@@ -9,12 +9,134 @@
  */
 {
   "sections": {
+    "collection_hero": {
+      "type": "collection-hero",
+      "settings": {
+        "background_color": "#09192d",
+        "pattern_size": 240,
+        "heading": "Kakao kaufen",
+        "heading_emphasis": "direkt aus Ecuador",
+        "body": "<p>Entdecke unsere vollständige Auswahl an Kakao in Bio-Qualität: von Kakaonibs über Kakaobutter und Kakaopulver bis hin zu zeremonieller Kakaomasse.</p>"
+      }
+    },
     "main": {
       "type": "collection",
       "settings": {}
+    },
+    "quality": {
+      "type": "collection-quality",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "Bio-zertifiziert"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Zwischenhändler"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "Roh",
+            "label": "Kaltverarbeitung unter 42°C"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "Ecuador",
+            "label": "Arriba Nacional Bohne"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
+      "settings": {
+        "background_color": "#f7f3ee",
+        "overlay_opacity": 15,
+        "overline": "HERKUNFT & QUALITÄT",
+        "heading": "Rohkakao direkt aus Ecuador – Qualität, die man schmeckt",
+        "body": "<p>Ecuador ist das Heimatland der Theobroma-Kakao-Pflanze und gilt seit Jahrhunderten als Anbaugebiet für den edelsten Kakao der Welt.</p><p>Unsere Kakaobohnen werden von Hand geerntet, sorgfältig fermentiert und schonend in der Sonne getrocknet.</p>",
+        "image_label": "Bild: Kakao-Farm\nEcuador · Arriba-Region",
+        "location_badge": "Arriba, Ecuador"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist Rohkakao und worin unterscheidet er sich von normalem Kakao?",
+            "answer": "<p><strong>Rohkakao</strong> wird unter 42°C kalt verarbeitet – ohne Röstung, ohne Erhitzung. Normaler Kakao hingegen wird bei über 100°C geröstet, dabei gehen wertvolle Antioxidantien, Enzyme und Nährstoffe verloren. Rohkakao kaufen bedeutet deshalb: deutlich höherer Nährstoffgehalt, intensiveres Aroma und volle bioaktive Wirkung.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Ist Rohkakao gesund? Was sind die Vorteile?",
+            "answer": "<p>Rohkakao ist eines der nährstoffreichsten Lebensmittel überhaupt. Er enthält <strong>Magnesium, Eisen, Theobromin, Phenylethylamin (PEA), Anandamid</strong> und eine hohe Konzentration an Flavonoiden. Diese fördern Fokus, Stimmung und Herzgesundheit.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Was sind bio Kakaonibs und wie verwendet man sie?",
+            "answer": "<p><strong>Bio Kakaonibs kaufen</strong> lohnt sich für alle, die Rohkakao pur erleben möchten. Kakaonibs sind grob gehackte Kakaobohnen – knusprig, leicht bitter, intensiv im Aroma. Sie eignen sich für Smoothies, Müsli, Salate, Backwaren und als gesunden Snack.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Wozu verwendet man Kakaobutter als Lebensmittel?",
+            "answer": "<p><strong>Kakaobutter kaufen</strong> als Lebensmittel eignet sich ideal für rohe Schokoladenrezepte, Backen, Smoothies und herzhafte Gerichte. <strong>Kakaobutter als Lebensmittel</strong> ist reich an gesunden Fettsäuren und Vitamin E. Kalt gepresste Kakaobutter hat einen dezenten Kakaogeschmack und eine cremige Konsistenz.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Was bedeutet Kakaopulver ohne Zucker?",
+            "answer": "<p><strong>Kakaopulver ohne Zucker</strong> ist reines Kakaopulver ohne Zusatzstoffe, Aromen oder Süßungsmittel. Beim <strong>roh Kakaopulver kaufen</strong> ohne Zucker erhält man ein echtes Superfoodzutat – flexibel dosierbar, für süße wie herzhafte Gerichte nutzbar.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist zeremonieller Kakao und wie unterscheidet er sich?",
+            "answer": "<p><strong>Zeremoniellen Kakao kaufen</strong> bedeutet, die reinste Form des Kakaos zu wählen: 100% Kakaomasse, kalt verarbeitet, ohne Zusätze, in zeremonieller Qualitätsstufe. <strong>Ritualkakao kaufen</strong> für Kakao Zeremonien braucht einen höheren Theobromin-Gehalt und ein volles Aromaprofil.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "overline": "HÄUFIGE FRAGEN",
+        "heading": "FAQ – Rohkakao kaufen",
+        "subheading": "Alles Wichtige rund ums Thema Rohkakao kaufen, Kakaobohnen aus Ecuador und zeremonielle Kakaoprodukte."
+      }
     }
   },
   "order": [
-    "main"
+    "collection_hero",
+    "main",
+    "quality",
+    "faq"
   ]
 }

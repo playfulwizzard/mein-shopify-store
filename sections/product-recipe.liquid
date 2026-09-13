@@ -1,0 +1,289 @@
+{%- comment -%}Rezept-Section für die Produktseite. Nur sichtbar wenn Titel oder Bild befüllt sind.{%- endcomment -%}
+
+{%- comment -%}
+  Titel, Zutaten, Zubereitung und Bild werden bevorzugt aus Produkt-Metafeldern
+  (custom.recipe_*) gelesen — so pflegt man sie pro Produkt direkt im
+  Produkt-Editor. Section-Settings bleiben als Fallback für Produkte ohne
+  gesetzte Metafelder. Overline und CTA bleiben bewusst Section-Settings.
+{%- endcomment -%}
+{%- assign recipe_heading = product.metafields.custom.recipe_heading.value | default: section.settings.heading -%}
+{%- assign recipe_image = product.metafields.custom.recipe_image.value | default: section.settings.image -%}
+
+{%- comment -%} rich_text_field-Metafelder brauchen `metafield_tag`, um als HTML statt als Roh-JSON zu rendern {%- endcomment -%}
+{%- if product.metafields.custom.recipe_ingredients.value != blank -%}
+  {%- assign recipe_ingredients = product.metafields.custom.recipe_ingredients | metafield_tag -%}
+{%- else -%}
+  {%- assign recipe_ingredients = section.settings.ingredients -%}
+{%- endif -%}
+
+{%- if product.metafields.custom.recipe_steps.value != blank -%}
+  {%- assign recipe_steps = product.metafields.custom.recipe_steps | metafield_tag -%}
+{%- else -%}
+  {%- assign recipe_steps = section.settings.steps -%}
+{%- endif -%}
+
+{%- if recipe_heading != blank or recipe_image != blank -%}
+
+<div class="product-recipe full-width">
+  <div class="product-recipe__inner">
+
+    {%- comment -%}── Text-Spalte ──{%- endcomment -%}
+    <div class="product-recipe__content">
+
+      {%- if section.settings.overline != blank -%}
+        <p class="product-recipe__overline" data-reveal="fade-up">
+          {{ section.settings.overline | escape }}
+        </p>
+      {%- endif -%}
+
+      {%- if recipe_heading != blank -%}
+        <h2 class="product-recipe__heading" data-reveal="fade-up" data-reveal-delay="0.08">
+          {{ recipe_heading | escape }}
+        </h2>
+      {%- endif -%}
+
+      {%- if recipe_ingredients != blank -%}
+        <div class="product-recipe__section" data-reveal="fade-up" data-reveal-delay="0.12">
+          <h3 class="product-recipe__label">Zutaten</h3>
+          <div class="product-recipe__rte rte">{{ recipe_ingredients }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if recipe_steps != blank -%}
+        <div class="product-recipe__section" data-reveal="fade-up" data-reveal-delay="0.18">
+          <h3 class="product-recipe__label">Zubereitung</h3>
+          <div class="product-recipe__rte rte">{{ recipe_steps }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <a
+          class="product-recipe__cta"
+          href="{{ section.settings.cta_url | default: '#' }}"
+          data-reveal="fade-up"
+          data-reveal-delay="0.22"
+        >{{ section.settings.cta_label | escape }}</a>
+      {%- endif -%}
+
+    </div>
+
+    {%- comment -%}── Bild-Spalte ──{%- endcomment -%}
+    {%- if recipe_image != blank -%}
+      <div class="product-recipe__media" data-reveal="fade-up" data-reveal-delay="0.06">
+        {{- recipe_image
+          | image_url: width: 900
+          | image_tag:
+            loading: 'lazy',
+            class: 'product-recipe__img',
+            alt: recipe_image.alt | default: recipe_heading | escape
+        -}}
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{%- endif -%}
+
+{% stylesheet %}
+
+.product-recipe {
+  background-color: var(--color-cream);
+  padding-block: var(--section-py);
+}
+
+.product-recipe__inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+/* ── Overline ──────────────────────────────────────── */
+.product-recipe__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+/* ── Heading ───────────────────────────────────────── */
+.product-recipe__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-midnight);
+  margin: 0 0 var(--space-lg);
+}
+
+/* ── Zutaten / Zubereitung ─────────────────────────── */
+.product-recipe__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.product-recipe__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.product-recipe__label {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  opacity: 0.6;
+  margin: 0;
+}
+
+.product-recipe__rte {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+}
+
+.product-recipe__rte p { margin: 0 0 0.5em; }
+.product-recipe__rte p:last-child { margin-bottom: 0; }
+
+.product-recipe__rte ul,
+.product-recipe__rte ol {
+  padding-left: 1.375rem;
+  margin: 0;
+}
+
+.product-recipe__rte li {
+  margin-bottom: 0.375rem;
+}
+
+/* ── CTA ────────────────────────────────────────────── */
+.product-recipe__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-midnight);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: opacity 0.2s;
+  align-self: flex-start;
+  margin-top: var(--space-sm);
+}
+
+.product-recipe__cta:hover {
+  opacity: 0.85;
+}
+
+/* ── Bild ───────────────────────────────────────────── */
+.product-recipe__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.product-recipe__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Mobile ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .product-recipe__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Bild kommt auf Mobile zuerst */
+  .product-recipe__media {
+    order: -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .product-recipe__heading {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rezept-Tipp",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "REZEPT-IDEE",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Rezept-Titel (Fallback)",
+      "default": "Heißer Zeremonie-Kakao mit Ingwer und Datteln",
+      "info": "Wird pro Produkt bevorzugt über das Metafeld „Rezept-Titel“ im Produkt-Editor gepflegt. Dieses Feld greift nur als Fallback und blendet gleichzeitig die gesamte Section aus, wenn leer und kein Metafeld gesetzt ist."
+    },
+    {
+      "type": "richtext",
+      "id": "ingredients",
+      "label": "Zutaten (Fallback)",
+      "info": "Wird pro Produkt bevorzugt über das Metafeld „Rezept: Zutaten“ im Produkt-Editor gepflegt. Dieses Feld greift nur als Fallback."
+    },
+    {
+      "type": "richtext",
+      "id": "steps",
+      "label": "Zubereitung (Fallback)",
+      "info": "Wird pro Produkt bevorzugt über das Metafeld „Rezept: Zubereitung“ im Produkt-Editor gepflegt. Dieses Feld greift nur als Fallback."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Rezept-Foto (Fallback)",
+      "info": "Wird pro Produkt bevorzugt über das Metafeld „Rezept-Foto“ im Produkt-Editor gepflegt. Dieses Feld greift nur als Fallback."
+    },
+    {
+      "type": "header",
+      "content": "Button (optional)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button-Text",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button-Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rezept-Tipp",
+      "category": "Produkt"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,403 @@
+{%- assign parallax_strength = section.settings.parallax_strength -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .b2b-banner {
+    min-height: {{ section.settings.min_height }}px;
+  }
+  #shopify-section-{{ section.id }} .b2b-banner__overlay {
+    background: linear-gradient({{ section.settings.gradient_direction }}, {{ section.settings.overlay_color }} 0%, transparent 100%);
+  }
+  #shopify-section-{{ section.id }} .b2b-banner__content {
+    color: {{ section.settings.text_color }};
+  }
+  #shopify-section-{{ section.id }} .b2b-banner__cta--filled {
+    background-color: {{ section.settings.cta_color }};
+    color: {{ section.settings.cta_text_color }};
+  }
+  #shopify-section-{{ section.id }} .b2b-banner__cta--outline {
+    border-color: {{ section.settings.cta_color }};
+    color: {{ section.settings.cta_color }};
+  }
+{% endstyle %}
+
+<div class="b2b-banner full-width b2b-banner--{{ section.settings.content_position }}"{% if section.settings.enable_parallax %} data-parallax="true" data-parallax-strength="{{ parallax_strength }}"{% endif %}>
+
+  {%- comment -%}── Hintergrundbild (absolut, hinter allem) ──{%- endcomment -%}
+  <div class="b2b-banner__media" aria-hidden="true">
+    {%- if section.settings.image != blank -%}
+      {{- section.settings.image | image_url: width: 2400 | image_tag:
+          loading: 'lazy',
+          class: 'b2b-banner__bg-media',
+          alt: section.settings.image.alt | default: section.settings.heading | escape -}}
+    {%- endif -%}
+  </div>
+
+  {%- comment -%}── Verlauf-Overlay ──{%- endcomment -%}
+  <div class="b2b-banner__overlay" aria-hidden="true"></div>
+
+  {%- comment -%}── Content ──{%- endcomment -%}
+  <div class="b2b-banner__inner">
+    <div class="b2b-banner__content">
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="b2b-banner__heading" data-reveal="fade-up">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="b2b-banner__body" data-reveal="fade-up" data-reveal-delay="0.12">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <a class="b2b-banner__cta b2b-banner__cta--{{ section.settings.cta_style }}" href="{{ section.settings.cta_url | default: '#' }}" data-reveal="fade-up" data-reveal-delay="0.25">
+          {{- section.settings.cta_label | escape -}}
+        </a>
+      {%- endif -%}
+
+    </div>
+  </div>
+
+</div>
+
+{% stylesheet %}
+
+  /* ──────────────────────────────────────────────────────────
+     B2B BANNER — Grundstruktur
+  ────────────────────────────────────────────────────────── */
+  .b2b-banner {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    grid-template-rows: 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Hintergrundbild mit Parallax-Raum ──────────────────── */
+  .b2b-banner__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .b2b-banner__bg-media {
+    position: absolute;
+    top: -15%;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    will-change: transform;
+  }
+
+  /* ── Verlauf-Overlay ─────────────────────────────────────── */
+  .b2b-banner__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* ── Content ─────────────────────────────────────────────── */
+  .b2b-banner__inner {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 2;
+    position: relative;
+
+    display: flex;
+    min-height: inherit;
+    padding-block: var(--section-py, 5rem);
+  }
+
+  .b2b-banner__content {
+    max-width: 28rem;
+    text-align: left;
+  }
+
+  .b2b-banner__heading {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: 500;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+    margin: 0 0 var(--space-md);
+  }
+
+  .b2b-banner__body {
+    font-family: var(--font-body);
+    font-size: var(--type-body-lg);
+    font-weight: 300;
+    line-height: var(--lh-body);
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  .b2b-banner__body p {
+    margin: 0;
+  }
+
+  .b2b-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-lg);
+    padding: var(--cta-padding);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--type-cta);
+    border-radius: var(--radius-pill);
+    transition: opacity 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .b2b-banner__cta:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .b2b-banner__cta--outline {
+    background-color: transparent;
+    border: 1.5px solid currentColor;
+  }
+
+  .b2b-banner__cta--outline:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .b2b-banner__cta--filled {
+    border: 1.5px solid transparent;
+  }
+
+  /* ── Positionierung des Content-Blocks ──────────────────── */
+  .b2b-banner--bottom-right .b2b-banner__inner {
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  .b2b-banner--bottom-left .b2b-banner__inner {
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .b2b-banner--top-right .b2b-banner__inner {
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+
+  .b2b-banner--top-left .b2b-banner__inner {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .b2b-banner--center .b2b-banner__inner {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .b2b-banner--center .b2b-banner__content {
+    text-align: center;
+  }
+
+  /* ── Mobile ────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .b2b-banner__content {
+      max-width: 100%;
+    }
+  }
+
+  /* ── Reduced Motion: kein Parallax-Versatz ──────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .b2b-banner__bg-media {
+      transform: none !important;
+    }
+  }
+
+{% endstylesheet %}
+
+<script>
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var sections = document.querySelectorAll('.b2b-banner[data-parallax="true"]');
+  if (!sections.length) return;
+
+  var ticking = false;
+
+  function update() {
+    sections.forEach(function(section) {
+      var media = section.querySelector('.b2b-banner__bg-media');
+      if (!media) return;
+
+      var rect = section.getBoundingClientRect();
+      var viewportHeight = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > viewportHeight) return;
+
+      var strength = parseFloat(section.dataset.parallaxStrength) || 15;
+      var progress = (rect.top + rect.height / 2 - viewportHeight / 2) / (viewportHeight / 2 + rect.height / 2);
+      var offset = progress * strength;
+
+      media.style.transform = 'translate3d(0, ' + offset + '%, 0)';
+    });
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "B2B Banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hintergrundbild"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hintergrundbild",
+      "info": "Empfohlen: min. 2000px breit, Querformat"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Mindesthöhe",
+      "min": 300,
+      "max": 900,
+      "step": 25,
+      "default": 500,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Parallax-Effekt aktivieren",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "parallax_strength",
+      "label": "Parallax-Intensität",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Verlauf-Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Farbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "select",
+      "id": "gradient_direction",
+      "label": "Verlaufsrichtung",
+      "options": [
+        { "value": "to top", "label": "Von unten nach oben" },
+        { "value": "to bottom", "label": "Von oben nach unten" },
+        { "value": "to right", "label": "Von links nach rechts" },
+        { "value": "to left", "label": "Von rechts nach links" },
+        { "value": "to top right", "label": "Von unten-links nach oben-rechts" },
+        { "value": "to top left", "label": "Von unten-rechts nach oben-links" }
+      ],
+      "default": "to top"
+    },
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Position",
+      "options": [
+        { "value": "bottom-right", "label": "Unten rechts" },
+        { "value": "bottom-left", "label": "Unten links" },
+        { "value": "top-right", "label": "Oben rechts" },
+        { "value": "top-left", "label": "Oben links" },
+        { "value": "center", "label": "Zentriert" }
+      ],
+      "default": "bottom-right"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Kakao für Unternehmen & Gastro"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>Du führst ein Café, ein Restaurant oder bietest Kakao-Zeremonien an? Wir liefern zeremonielle Qualität auch in größeren Mengen — mit persönlicher Beratung und faire Konditionen.</p>"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Textfarbe",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button-Text",
+      "default": "B2B Anfrage stellen"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button-Link"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "label": "Stil",
+      "options": [
+        { "value": "outline", "label": "Outline" },
+        { "value": "filled", "label": "Gefüllt" }
+      ],
+      "default": "outline"
+    },
+    {
+      "type": "color",
+      "id": "cta_color",
+      "label": "Button-Farbe",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "Button-Textfarbe (nur gefüllt)",
+      "default": "#09192D"
+    }
+  ],
+  "presets": [
+    { "name": "B2B Banner", "category": "Startseite" }
+  ]
+}
+{% endschema %}

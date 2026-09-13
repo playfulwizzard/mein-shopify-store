@@ -6,15 +6,17 @@
 
 {%- assign featured_collection = collections[section.settings.collection] -%}
 
+{%- assign stagger_delays = '0,0.1,0.2,0.3,0.4,0.4,0.4,0.4' | split: ',' -%}
 <div class="featured-products">
   {%- if section.settings.heading != blank -%}
-    <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+    <h2 class="section-heading" data-reveal="fade-up">{{ section.settings.heading | escape }}</h2>
   {%- endif -%}
 
   {%- if featured_collection != blank and featured_collection.products_count > 0 -%}
     <ul class="featured-products__grid" role="list">
       {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
-        <li class="featured-products__item">
+        {%- assign d = forloop.index0 | at_most: 7 -%}
+        <li class="featured-products__item" data-reveal="stagger" data-reveal-delay="{{ stagger_delays[d] }}">
           <a class="featured-products__link" href="{{ product.url }}">
             <div class="featured-products__media">
               {%- if product.featured_image != blank -%}

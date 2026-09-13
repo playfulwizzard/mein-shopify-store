@@ -1,0 +1,21 @@
+{%- comment -%}
+  Breadcrumb-Navigation für die Produktseite.
+  Erwartet: product, collection (aus dem umgebenden Kontext).
+  Klassischer Pfad: Startseite → Kollektion/Kategorie → Produktname (aktuelle Seite).
+  `collection` ist nur gesetzt, wenn die Seite über einen Kollektions-Link
+  aufgerufen wurde — sonst greift product.collections als Fallback, damit die
+  Kollektions-Ebene unabhängig vom Einstiegspunkt immer angezeigt wird.
+{%- endcomment -%}
+{%- assign breadcrumb_collection = collection | default: product.collections.first -%}
+<nav class="product-breadcrumb" aria-label="Brotkrümel-Navigation">
+  <a class="product-breadcrumb__link" href="{{ routes.root_url }}">Startseite</a>
+  <span class="product-breadcrumb__sep" aria-hidden="true">›</span>
+  {%- if breadcrumb_collection != blank -%}
+    <a class="product-breadcrumb__link" href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title | escape }}</a>
+    <span class="product-breadcrumb__sep" aria-hidden="true">›</span>
+  {%- elsif product.type != blank -%}
+    <span class="product-breadcrumb__link">{{ product.type | escape }}</span>
+    <span class="product-breadcrumb__sep" aria-hidden="true">›</span>
+  {%- endif -%}
+  <span class="product-breadcrumb__current" aria-current="page">{{ product.title | escape }}</span>
+</nav>

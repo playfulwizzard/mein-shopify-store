@@ -1,0 +1,346 @@
+{%- comment -%}
+  B2B – Warum La Chocolatera: Cream-Hintergrund, zweispaltig. Links
+  Overline/Heading/Text + Checklisten-Karten (Pattern wie ceremony-
+  ritual-fit__usp, nur horizontal). Rechts Bildplatzhalter (Midnight,
+  wie b2b-variety__img-placeholder) + Zitat-Karte mit goldenem
+  Rand-Akzent.
+{%- endcomment -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .b2bw {
+    background-color: {{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<div class="b2bw full-width">
+  <div class="b2bw__inner">
+
+    {%- comment -%}── Linke Spalte: Text + Checkliste ──{%- endcomment -%}
+    <div class="b2bw__left">
+
+      {%- if section.settings.overline != blank -%}
+        <p class="b2bw__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="b2bw__heading" data-reveal="fade-up" data-reveal-delay="0.08">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="b2bw__body" data-reveal="fade-up" data-reveal-delay="0.16">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- assign point_blocks = section.blocks | where: 'type', 'point' -%}
+      {%- if point_blocks.size > 0 -%}
+        <div class="b2bw__points" data-reveal="fade-up" data-reveal-delay="0.24">
+          {%- for block in point_blocks -%}
+            <div class="b2bw__point" {{ block.shopify_attributes }}>
+              <span class="b2bw__point-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="10" height="10" fill="none">
+                  <path d="M2 8.5L6 12.5L14 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="b2bw__point-text">
+                {%- if block.settings.heading != blank -%}
+                  <strong class="b2bw__point-heading">{{ block.settings.heading | escape }}</strong>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <span class="b2bw__point-desc">{{ block.settings.text | escape }}</span>
+                {%- endif -%}
+              </span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    {%- comment -%}── Rechte Spalte: Bild + Zitat ──{%- endcomment -%}
+    <div class="b2bw__right">
+
+      <div class="b2bw__media" data-reveal="fade-in">
+        {%- if section.settings.image != blank -%}
+          {{- section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'b2bw__img', alt: section.settings.image.alt | default: section.settings.heading | escape -}}
+        {%- else -%}
+          <div class="b2bw__img-placeholder" aria-hidden="true"></div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.quote_text != blank -%}
+        <blockquote class="b2bw__quote" data-reveal="fade-up" data-reveal-delay="0.1">
+          <p class="b2bw__quote-text">{{ section.settings.quote_text | escape }}</p>
+          {%- if section.settings.quote_author != blank -%}
+            <cite class="b2bw__quote-author">{{ section.settings.quote_author | escape }}</cite>
+          {%- endif -%}
+        </blockquote>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   B2B WHY — "Warum La Chocolatera"
+══════════════════════════════════════════════════════ */
+.b2bw {
+  padding-block: var(--section-py, 5rem);
+}
+
+.b2bw__inner {
+  max-width: var(--page-width, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--page-margin, 20px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── Linke Spalte ───────────────────────────────────────── */
+.b2bw__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.b2bw__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-midnight);
+  margin: 0 0 var(--space-md);
+}
+
+.b2bw__body {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  font-weight: 300;
+  line-height: var(--lh-body);
+  color: var(--color-foreground);
+  opacity: 0.8;
+  margin: 0 0 var(--space-lg);
+}
+
+.b2bw__body p {
+  margin: 0 0 1em;
+}
+
+.b2bw__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Checkliste ─────────────────────────────────────────── */
+.b2bw__points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.b2bw__point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-cream-light, #FBF6EC);
+  border-radius: var(--radius-md);
+}
+
+.b2bw__point-icon {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b2bw__point-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.b2bw__point-heading {
+  font-family: var(--font-display);
+  font-size: var(--type-body);
+  font-weight: 400;
+  color: var(--color-midnight);
+}
+
+.b2bw__point-desc {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 300;
+  color: var(--color-foreground);
+  opacity: 0.7;
+}
+
+/* ── Rechte Spalte: Bild ────────────────────────────────── */
+.b2bw__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+}
+
+.b2bw__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.b2bw__img-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-midnight);
+}
+
+/* ── Zitat-Karte ────────────────────────────────────────── */
+.b2bw__quote {
+  background-color: var(--color-midnight);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin: 0;
+}
+
+.b2bw__quote-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--type-body-lg);
+  line-height: var(--lh-body);
+  color: #fff;
+  margin: 0 0 var(--space-sm);
+}
+
+.b2bw__quote-author {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--type-body-sm);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .b2bw__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .b2bw__media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "B2B – Warum wir",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#FEFCFA"
+    },
+    {
+      "type": "header",
+      "content": "Text (linke Spalte)"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "WARUM LA CHOCOLATERA"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Wir kennen die\nMenschen hinter dem Kakao.",
+      "info": "Zeilenumbruch für zweizeilige Darstellung"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>La Chocolatera importiert direkt vom Familienbetrieb in Esmeraldas, Ecuador. Kein Broker, kein Zwischenhandel. Das bedeutet: faire Preise für die Bauern, transparente Herkunft für Sie und gleichbleibend hohe Qualität.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Bild (rechte Spalte)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bild",
+      "info": "Kein Bild → dunkler Platzhalter"
+    },
+    {
+      "type": "header",
+      "content": "Zitat"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_text",
+      "label": "Zitat",
+      "default": "Wir wollen, dass jeder, der unseren Kakao verarbeitet, weiß, wer ihn angebaut hat."
+    },
+    {
+      "type": "text",
+      "id": "quote_author",
+      "label": "Autor",
+      "default": "Miriam Vera, La Chocolatera Ecuador"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Checkpunkt",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titel",
+          "default": "Farmer Owned"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Beschreibung",
+          "default": "Der Betrieb gehört der Familie Vera seit 3 Generationen"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "B2B – Warum wir",
+      "category": "B2B",
+      "blocks": [
+        { "type": "point", "settings": { "heading": "Farmer Owned", "text": "Der Betrieb gehört der Familie Vera seit 3 Generationen" } },
+        { "type": "point", "settings": { "heading": "Produktion vor Ort", "text": "Verarbeitung in Ecuador — nicht erst beim Import" } },
+        { "type": "point", "settings": { "heading": "Bio-zertifiziert", "text": "EU-Bio DE-ÖKO-039 · jährlich geprüft" } },
+        { "type": "point", "settings": { "heading": "Stabile Partnerschaft", "text": "Langfristige Abnahmevereinbarungen möglich" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

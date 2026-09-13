@@ -1,18 +1,187 @@
 {% style %}
-  {% # Loads all font variantions with display: swap %}
+  {% # Shopify Font Face (Fallback-Font aus Theme-Settings) %}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 
   :root {
+    /* ── Shopify Theme Settings ─────────────────────────────── */
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--style:  {{ settings.type_primary_font.style }};
     --font-primary--weight: {{ settings.type_primary_font.weight }};
-    --page-width: {{ settings.max_page_width }};
-    --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
+    --page-width:           {{ settings.max_page_width }};
+    --page-margin:          {{ settings.min_page_margin }}px;
+    --color-background:     {{ settings.background_color }};
+    --color-foreground:     {{ settings.foreground_color }};
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+
+    /* ── La Chocolatera — Brand Fonts ───────────────────────── */
+    --font-display: "Arida",   Georgia, "Times New Roman", serif;
+    --font-body:    "Wotfard", Inter, system-ui, -apple-system, sans-serif;
+
+    /* ── Brand Colors ───────────────────────────────────────── */
+    --color-midnight:    #09192D;
+    --color-midnight-80: rgba(9, 25, 45, 0.8);
+    --color-gold:        #D9A123;
+    --color-gold-light:  #FFCE60;
+    --color-gold-900:    #5C3D08;
+    --color-violet-800:  #3D3260;
+    --color-cream:       #FEFCFA;
+    --color-cream-dark:  #F3E9DA;
+    --color-cream-light: #FBF6EC;
+    --color-lavender:    #FAFAFF;
+
+    /* ── Type Scale (entspricht Figma Design System) ────────── */
+    /*    Formel: clamp(mobile, fluid, desktop)                  */
+    /*    Desktop-Werte orientieren sich an den Figma-Werten     */
+
+    /* Hero / Display  → Figma: 52px */
+    --type-display: clamp(2.5rem, 4vw + 0.5rem, 3.375rem);
+    /* h1             → Figma: 82px */
+    --type-h1:      clamp(2.5rem, 4vw + 1.5rem, 5.125rem);
+    /* h1.5 (Section-Heading) → zwischen H1 (82px) und H2 (44px) */
+    --type-h1-5:    clamp(2.75rem, 4.5vw + 0.5rem, 4rem);
+    /* h2             → Figma: 44px */
+    --type-h2:      clamp(2.5rem, 2vw + 2rem, 2.75rem);
+    /* h3             → Design System: 33px */
+    --type-h3:      clamp(1.625rem, 2.5vw + 0.25rem, 2.0625rem);
+    /* h4             → Figma: 20px */
+    --type-h4:      clamp(1.125rem, 1.25vw, 1.375rem);
+    /* h5             → Figma: 15px */
+    --type-h5:      1rem;
+    /* Body Large     → Figma: 16-17px */
+    --type-body-lg: 1.0625rem;
+    /* Body           → Figma: 15px */
+    --type-body:    0.9375rem;
+    /* Body Small     → Figma: 13px */
+    --type-body-sm: 0.8125rem;
+    /* Caption        → Figma: 12px */
+    --type-caption: 0.75rem;
+    /* Overline       → Figma: 11px */
+    --type-overline: 0.6875rem;
+    /* Label          → Figma: 14px */
+    --type-label:   0.875rem;
+    /* CTA / Button   → Figma: 20px */
+    --type-cta:     1.25rem;
+
+    /* ── Line Heights ──────────────────────────────────────── */
+    --lh-display: 1.05;
+    --lh-heading: 1.1;
+    --lh-subhead: 1.25;
+    --lh-body:    1.6;
+    --lh-caption: 1.5;
+
+    /* ── Letter Spacing ─────────────────────────────────────── */
+    --ls-overline: 0.12em;
+    --ls-display:  -0.01em;
+    --ls-heading:  -0.005em;
+
+    /* ── Spacing Scale ──────────────────────────────────────── */
+    --space-xs:  0.5rem;    /*  8px */
+    --space-sm:  1rem;      /* 16px */
+    --space-md:  1.5rem;    /* 24px */
+    --space-lg:  2.5rem;    /* 40px */
+    --space-xl:  4rem;      /* 64px */
+    --space-2xl: 5rem;      /* 80px */
+
+    /* ── CTA / Button Padding → Figma: 10px 20px ────────────── */
+    --cta-padding: 0.625rem 1.25rem;
+
+    /* ── Section Padding ────────────────────────────────────── */
+    --section-py: clamp(3rem, 5vw, 5rem);
+
+    /* ── Radius ─────────────────────────────────────────────── */
+    --radius-sm:  6px;
+    --radius-md:  12px;
+    --radius-lg:  20px;
+    --radius-pill: 9999px;
+
+    /* ── Nav height (fixed header) ──────────────────────────── */
+    --nav-height: 5rem;
+  }
+
+  /* ── Global Typography ──────────────────────────────────── */
+  body {
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: var(--lh-body);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--type-h1);
+    font-weight: 400;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: 400;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    font-weight: 400;
+    line-height: var(--lh-subhead);
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: var(--lh-subhead);
+  }
+
+  h4 { font-size: var(--type-h4); }
+  h5 { font-size: var(--type-h5); }
+
+  /* ── Heading-LG — visuell wie H1, semantisch H2/H3 ──────
+     Für Section-Headings, wenn das echte H1 bereits anderswo
+     auf der Seite vergeben ist (z.B. Seitentitel).
+  ────────────────────────────────────────────────────────── */
+  .heading-lg {
+    font-family: var(--font-display);
+    font-size: var(--type-h1-5);
+    font-weight: 400;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+  }
+
+  /* Section heading utility */
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: 400;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-heading);
+    margin-bottom: var(--space-lg);
+  }
+
+  /* ── Buttons — Arida als Display-Font ───────────────────
+     Gilt für alle CTA-Links & Buttons im Theme.
+     Klasse .lc-btn für direkte Verwendung,
+     + automatisch auf alle *__cta und *-cta Elemente.
+  ────────────────────────────────────────────────────────── */
+  .lc-btn,
+  a[class*="__cta"],
+  a[class*="-cta"],
+  .ps-cta,
+  .blog-teaser__all {
+    font-family: var(--font-display, Georgia, serif);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Overlines global — immer Regular (400) ─────────────
+     Overlines sind dünn & luftig, kein Bold.
+  ────────────────────────────────────────────────────────── */
+  [class*="__overline"],
+  [class*="-overline"],
+  .overline {
+    font-weight: 400 !important;
   }
 {% endstyle %}

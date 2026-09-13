@@ -1,0 +1,12 @@
+{%- comment -%}
+  Breadcrumb-Navigation für die Artikelseite.
+  Erwartet: article, blog (aus dem umgebenden Kontext).
+  Pfad: Startseite → Blog → Artikelname (aktuelle Seite).
+{%- endcomment -%}
+<nav class="article-breadcrumb" aria-label="Brotkrümel-Navigation">
+  <a class="article-breadcrumb__link" href="{{ routes.root_url }}">Startseite</a>
+  <span class="article-breadcrumb__sep" aria-hidden="true">›</span>
+  <a class="article-breadcrumb__link" href="{{ blog.url }}">{{ blog.title | escape }}</a>
+  <span class="article-breadcrumb__sep" aria-hidden="true">›</span>
+  <span class="article-breadcrumb__current" aria-current="page">{{ article.title | escape }}</span>
+</nav>

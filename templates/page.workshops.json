@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "workshops_hero": {
+      "type": "ceremony-hero",
+      "settings": {
+        "heading": "Kakao Workshops in Rosenheim & München",
+        "intro": "<p>In unseren Workshops nehmen wir uns Zeit für Kakao – für seine Herkunft, seine Verarbeitung und die Menschen, die ihn anbauen. Hier erfährst du, was dich erwartet, findest Eindrücke vergangener Termine und den Zugang zu unseren aktuellen Terminen.</p>",
+        "image": "shopify://shop_images/header-workshop.webp"
+      }
+    },
+    "workshops_erwartet": {
+      "type": "text-bullets",
+      "blocks": {
+        "b1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Kleine Gruppen"
+          }
+        },
+        "b2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Verkostung verschiedener Kakaoprodukte"
+          }
+        },
+        "b3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Einblicke aus unseren Reisen nach Ecuador"
+          }
+        },
+        "b4": {
+          "type": "bullet",
+          "settings": {
+            "text": "Gemeinsamer Abschluss mit Ritualkakao"
+          }
+        },
+        "b5": {
+          "type": "bullet",
+          "settings": {
+            "text": "Dauer: [Platzhalter]"
+          }
+        },
+        "b6": {
+          "type": "bullet",
+          "settings": {
+            "text": "Preis: [Platzhalter]"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "text_color": "#333333",
+        "display_heading": "Was dich erwartet",
+        "image": "shopify://shop_images/20226-06-Herencia-184.webp",
+        "image_position": "left",
+        "mobile_image_position": "above",
+        "heading": "Ablauf im Workshop",
+        "intro": "<p>Wir arbeiten bewusst in kleinen Gruppen, damit genug Raum für Fragen und Verkostung bleibt. Ein Workshop beginnt mit einer kurzen Einführung, führt über die Verkostung unterschiedlicher Kakaoprodukte bis hin zu einem gemeinsamen Abschluss mit Ritualkakao. Vorkenntnisse brauchst du keine.</p>"
+      }
+    },
+    "workshops_themen": {
+      "type": "text-bullets",
+      "blocks": {
+        "t1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Herkunft & Anbau in Agroforstsystemen in Esmeraldas"
+          }
+        },
+        "t2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Fermentation, Trocknung und Röstung"
+          }
+        },
+        "t3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Unterschied industrielle vs. handwerkliche Verarbeitung"
+          }
+        },
+        "t4": {
+          "type": "bullet",
+          "settings": {
+            "text": "Direkter Handel und die wirtschaftliche Situation der Produzenten"
+          }
+        },
+        "t5": {
+          "type": "bullet",
+          "settings": {
+            "text": "Gemeinsame Verkostung"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "settings": {
+        "background_color": "#f5f4ff",
+        "text_color": "#333333",
+        "display_heading": "Themen im Workshop",
+        "image": "shopify://shop_images/AMK-06.webp",
+        "image_position": "right",
+        "mobile_image_position": "above",
+        "heading": "Inhalte im Überblick",
+        "intro": ""
+      }
+    },
+    "workshops_termine": {
+      "type": "ceremony-events",
+      "settings": {
+        "heading": "Nächste Termine",
+        "text": "Alle aktuellen Termine, Preise und die Anmeldung findest du auf unserer Buchungsseite.",
+        "cta_label": "Zu den Terminen",
+        "cta_url": "#TODO-externe-terminseite",
+        "open_in_new_tab": true
+      }
+    },
+    "workshops_faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Brauche ich Vorkenntnisse für den Workshop?",
+            "answer": "<p>Nein — du brauchst keine Vorkenntnisse. Wir arbeiten in kleinen Gruppen und begleiten dich Schritt für Schritt, von der Verkostung bis zum gemeinsamen Abschluss mit Ritualkakao.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange dauert ein Workshop und was kostet die Teilnahme?",
+            "answer": "<p>Dauer und Preis findest du auf unserer Terminseite — dort kannst du dich auch direkt für den nächsten Termin anmelden. [Platzhalter, bis Dauer/Preis final feststehen]</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Wo finden die Workshops statt?",
+            "answer": "<p>Unsere Workshops finden regelmäßig in Rosenheim und München statt — die aktuellen Orte und Termine siehst du auf unserer Buchungsseite.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "overline": "HÄUFIGE FRAGEN",
+        "heading": "FAQ – Workshops",
+        "subheading": "Alles Wichtige rund um Ablauf, Vorkenntnisse und Termine unserer Workshops."
+      }
+    }
+  },
+  "order": [
+    "workshops_hero",
+    "workshops_erwartet",
+    "workshops_themen",
+    "workshops_termine",
+    "workshops_faq"
+  ]
+}

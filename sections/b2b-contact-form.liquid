@@ -1,0 +1,497 @@
+{%- comment -%}
+  B2B – Kontaktformular: nutzt Shopifys natives Kontaktformular
+  ({% form 'contact' %}) — kein externer Formular-Service, keine
+  eigene Backend-Logik nötig. Shopify sendet die Anfrage automatisch
+  an die in den Store-Einstellungen (Einstellungen → Benachrichtigungen)
+  hinterlegte Empfänger-E-Mail. Zusatzfelder (contact[Firma],
+  contact[Bereich] usw.) erscheinen als eigene Zeilen in dieser E-Mail.
+
+  Die Section trägt die Anchor-ID `anchor_id` (Default:
+  b2b-anfrage-formular) — alle "Preis auf Anfrage"-Buttons auf der
+  Seite (Hero, Sortiment, CTA-Banner) verlinken per #anchor genau
+  hierher. ID hier und dort synchron halten.
+{%- endcomment -%}
+
+{%- assign category_list = section.settings.categories | newline_to_br | split: '<br />' -%}
+{%- assign trust_blocks = section.blocks | where: 'type', 'trust_point' -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .b2bf {
+    background-color: {{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<div class="b2bf full-width" id="{{ section.settings.anchor_id | default: 'b2b-anfrage-formular' }}">
+  <div class="b2bf__inner">
+
+    <div class="b2bf__header">
+      {%- if section.settings.overline != blank -%}
+        <p class="b2bf__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="b2bf__heading" data-reveal="fade-up" data-reveal-delay="0.08">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="b2bf__subheading" data-reveal="fade-up" data-reveal-delay="0.14">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="b2bf__card" data-reveal="fade-up" data-reveal-delay="0.2">
+      {%- form 'contact', id: 'b2b-contact-form', class: 'b2bf__form' -%}
+
+        <div class="b2bf__grid">
+
+          <div class="b2bf__field">
+            <label class="b2bf__label" for="b2bf-company-{{ section.id }}">Firma / Unternehmen *</label>
+            <input
+              type="text"
+              name="contact[Firma / Unternehmen]"
+              id="b2bf-company-{{ section.id }}"
+              class="b2bf__input"
+              placeholder="Ihr Firmenname"
+              required
+            >
+          </div>
+
+          <div class="b2bf__field">
+            <label class="b2bf__label" for="b2bf-name-{{ section.id }}">Ansprechpartner *</label>
+            <input
+              type="text"
+              name="contact[name]"
+              id="b2bf-name-{{ section.id }}"
+              class="b2bf__input"
+              placeholder="Ihr Name"
+              required
+            >
+          </div>
+
+          <div class="b2bf__field">
+            <label class="b2bf__label" for="b2bf-email-{{ section.id }}">E-Mail-Adresse *</label>
+            <input
+              type="email"
+              name="contact[email]"
+              id="b2bf-email-{{ section.id }}"
+              class="b2bf__input"
+              value="{{ form.email }}"
+              placeholder="firma@beispiel.de"
+              required
+            >
+          </div>
+
+          <div class="b2bf__field">
+            <label class="b2bf__label" for="b2bf-phone-{{ section.id }}">Telefon</label>
+            <input
+              type="tel"
+              name="contact[phone]"
+              id="b2bf-phone-{{ section.id }}"
+              class="b2bf__input"
+              value="{{ form.phone }}"
+              placeholder="+49 …"
+            >
+          </div>
+
+          <div class="b2bf__field b2bf__field--full">
+            <label class="b2bf__label" for="b2bf-area-{{ section.id }}">Ihr Bereich *</label>
+            <select
+              name="contact[Bereich]"
+              id="b2bf-area-{{ section.id }}"
+              class="b2bf__input b2bf__select"
+              required
+            >
+              <option value="" disabled selected hidden>{{ section.settings.categories_placeholder | escape }}</option>
+              {%- for category in category_list -%}
+                {%- assign category_trimmed = category | strip -%}
+                {%- if category_trimmed != blank -%}
+                  <option value="{{ category_trimmed | escape }}">{{ category_trimmed | escape }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          </div>
+
+          <div class="b2bf__field b2bf__field--full">
+            <label class="b2bf__label" for="b2bf-interest-{{ section.id }}">Interesse / Gewünschte Produkte</label>
+            <textarea
+              name="contact[body]"
+              id="b2bf-interest-{{ section.id }}"
+              class="b2bf__input b2bf__textarea"
+              rows="4"
+              placeholder="Welche Produkte interessieren Sie? Ungefährer Bedarf / Abnahmemenge …"
+            >{{ form.body }}</textarea>
+          </div>
+
+        </div>
+
+        <div class="b2bf__footer">
+          <label class="b2bf__consent">
+            <input type="checkbox" name="contact[Einwilligung]" value="Zugestimmt" required>
+            <span>{{ section.settings.consent_label }} *</span>
+          </label>
+
+          <button type="submit" class="b2bf__submit">
+            {{- section.settings.button_label | escape -}}
+          </button>
+        </div>
+
+        {%- if form.errors -%}
+          <p class="b2bf__message b2bf__message--error">{{ form.errors.messages['form'] }}</p>
+        {%- endif -%}
+
+        {%- if form.posted_successfully? -%}
+          <p class="b2bf__message b2bf__message--success">{{ section.settings.success_message | escape }}</p>
+        {%- endif -%}
+
+      {%- endform -%}
+    </div>
+
+    {%- if trust_blocks.size > 0 -%}
+      <ul class="b2bf__trust" data-reveal="fade-up" data-reveal-delay="0.28">
+        {%- for block in trust_blocks -%}
+          <li {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% stylesheet %}
+
+/* ══════════════════════════════════════════════════════
+   B2B CONTACT FORM
+══════════════════════════════════════════════════════ */
+.b2bf {
+  padding-block: var(--section-py, 5rem);
+}
+
+.b2bf__inner {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: var(--page-margin, 20px);
+}
+
+.b2bf__header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.b2bf__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.b2bf__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-midnight);
+  margin: 0 0 var(--space-sm);
+}
+
+.b2bf__subheading {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  font-weight: 300;
+  color: var(--color-foreground);
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* ── Karte ──────────────────────────────────────────────── */
+.b2bf__card {
+  background-color: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: 0 1px 3px rgba(9, 25, 45, 0.06), 0 12px 32px rgba(9, 25, 45, 0.06);
+}
+
+.b2bf__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.b2bf__field--full {
+  grid-column: 1 / -1;
+}
+
+.b2bf__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.b2bf__label {
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  color: var(--color-midnight);
+}
+
+.b2bf__input {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  color: var(--color-foreground);
+  background-color: #fff;
+  border: 1px solid rgba(9, 25, 45, 0.15);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+  width: 100%;
+}
+
+.b2bf__input::placeholder {
+  color: rgba(9, 25, 45, 0.35);
+}
+
+.b2bf__input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 1px;
+}
+
+.b2bf__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%2309192D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem;
+}
+
+.b2bf__textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+/* ── Footer: Consent + Submit ───────────────────────────── */
+.b2bf__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(9, 25, 45, 0.1);
+}
+
+.b2bf__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.85;
+  max-width: 26rem;
+  cursor: pointer;
+}
+
+.b2bf__consent input {
+  margin-top: 0.2rem;
+  accent-color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.b2bf__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cta-padding);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--type-cta);
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-gold);
+  color: var(--color-midnight);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.b2bf__submit:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.b2bf__message {
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+}
+
+.b2bf__message--error {
+  color: #C0392B;
+}
+
+.b2bf__message--success {
+  color: #2D6A2D;
+}
+
+/* ── Trust-Zeile ────────────────────────────────────────── */
+.b2bf__trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+}
+
+.b2bf__trust li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: var(--font-body);
+  font-size: var(--type-body-sm);
+  color: var(--color-foreground);
+  opacity: 0.7;
+}
+
+.b2bf__trust li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .b2bf__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .b2bf__card {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .b2bf__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .b2bf__submit {
+    width: 100%;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "B2B – Kontaktformular",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#FAFAFF"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor-ID",
+      "default": "b2b-anfrage-formular",
+      "info": "Muss mit der Anchor-ID übereinstimmen, auf die die \"Preis auf Anfrage\"-Buttons weiter oben auf der Seite verlinken (Hero, Sortiment, CTA-Banner)."
+    },
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "KONTAKT & PREISLISTE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Anfrage stellen"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Untertitel",
+      "default": "Fülle das Formular aus — wir melden uns innerhalb von 24 Stunden mit der Preisliste."
+    },
+    {
+      "type": "header",
+      "content": "Bereichs-Auswahl"
+    },
+    {
+      "type": "textarea",
+      "id": "categories",
+      "label": "Optionen",
+      "default": "Gastronomie & Hotels\nBean-to-Bar Manufakturen\nPatisserien & Konditoreien\nGroßhandel & Importeure\nSonstiges",
+      "info": "Ein Bereich pro Zeile"
+    },
+    {
+      "type": "text",
+      "id": "categories_placeholder",
+      "label": "Platzhalter-Text",
+      "default": "Gastronomie / Bean-to-Bar / Patisserie / Großhandel"
+    },
+    {
+      "type": "header",
+      "content": "Einwilligung & Button"
+    },
+    {
+      "type": "text",
+      "id": "consent_label",
+      "label": "Einwilligungstext",
+      "default": "Ich stimme der Verarbeitung meiner Daten gemäß Datenschutzerklärung zu."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button-Text",
+      "default": "Preisliste anfordern"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Erfolgsmeldung",
+      "default": "Danke für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden bei Ihnen."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_point",
+      "name": "Vertrauens-Hinweis",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Text",
+          "default": "Antwort innerhalb 24h"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "B2B – Kontaktformular",
+      "category": "B2B",
+      "blocks": [
+        { "type": "trust_point", "settings": { "label": "Antwort innerhalb 24h" } },
+        { "type": "trust_point", "settings": { "label": "Keine Weitergabe von Daten" } },
+        { "type": "trust_point", "settings": { "label": "Unverbindliche Anfrage" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

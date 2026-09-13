@@ -1,0 +1,12 @@
+{%- case value -%}
+  {%- when 'yes' -%}
+    <span class="ct-value ct-value--yes" aria-label="Ja">✓</span>
+  {%- when 'no' -%}
+    <span class="ct-value ct-value--no" aria-label="Nein">✗</span>
+  {%- when 'partial' -%}
+    <span class="ct-value ct-value--partial">Teilweise</span>
+  {%- when 'custom' -%}
+    {%- if custom != blank -%}
+      <span class="ct-value ct-value--text">{{ custom | escape }}</span>
+    {%- endif -%}
+{%- endcase -%}

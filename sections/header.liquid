@@ -1,70 +1,270 @@
-<header>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+<header class="site-header{% unless template.name == 'index' %} site-header--solid{% endunless %}" id="site-header">
+  <div class="site-header__inner">
 
-  <div class="header__menu">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      <shopify-account menu="{{ section.settings.customer_account_menu }}">
-        {{ 'icon-account.svg' | inline_asset_content }}
-      </shopify-account>
-    {% endif %}
-
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
-      {% endif %}
-
-      {{ 'icon-cart.svg' | inline_asset_content }}
+    {%- comment -%} Logo {%- endcomment -%}
+    <a class="header__logo-link" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        {%- assign logo_alt = shop.name | escape -%}
+        {{- section.settings.logo
+          | image_url: width: 320
+          | image_tag:
+            class: 'header__logo-img',
+            alt: logo_alt,
+            loading: 'eager'
+        -}}
+      {%- else -%}
+        <span class="header__logo-wordmark">
+          <span class="header__logo-name">{{ shop.name }}</span>
+          {%- if section.settings.logo_tagline != blank -%}
+            <span class="header__logo-tagline">{{ section.settings.logo_tagline | escape }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
     </a>
+
+    {%- comment -%} Navigation {%- endcomment -%}
+    <nav class="header__nav" aria-label="Hauptnavigation">
+      {%- for link in section.settings.menu.links -%}
+        <a class="header__nav-link" href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- comment -%} Icons {%- endcomment -%}
+    <div class="header__icons">
+      {%- if shop.customer_accounts_enabled -%}
+        <shopify-account class="header__icon-btn" menu="{{ section.settings.customer_account_menu }}">
+          {{ 'icon-account.svg' | inline_asset_content }}
+        </shopify-account>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header__icon-btn" aria-label="Warenkorb ({{ cart.item_count }})">
+        {%- if cart.item_count > 0 -%}
+          <span class="header__cart-count">{{ cart.item_count }}</span>
+        {%- endif -%}
+        {{ 'icon-cart.svg' | inline_asset_content }}
+      </a>
+    </div>
+
   </div>
 </header>
 
 {% stylesheet %}
-  header {
-    height: 5rem;
+
+  /* ────────────────────────────────────────────────────────────
+     SITE HEADER
+     position: fixed, transparent → scrolled: midnight
+     Innen: max-width-Container aligned am Content-Grid
+  ──────────────────────────────────────────────────────────── */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    height: var(--nav-height, 5rem);
+    background-color: transparent;
+    transition:
+      background-color 0.4s ease,
+      box-shadow       0.4s ease;
+  }
+
+  /* Scrolled (Startseite) bzw. immer (alle anderen Seiten): Midnight-Hintergrund */
+  .site-header.is-scrolled,
+  .site-header--solid {
+    background-color: var(--color-midnight, #09192D);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  /* ── Inner: richtige Breite, am Content-Grid ausgerichtet ── */
+  .site-header__inner {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    height: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 2rem;
   }
-  header a {
-    position: relative;
+
+  /* ── Logo ──────────────────────────────────────────────── */
+  .header__logo-link {
     text-decoration: none;
-    color: var(--color-foreground);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .header__logo-img {
+    height: 3rem;
+    width: auto;
+    display: block;
+  }
+
+  /* Text-Logo (Fallback wenn kein Bild) */
+  .header__logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .header__logo-name {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.01em;
+  }
+
+  .header__logo-tagline {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-top: 1px;
+  }
+
+  /* ── Navigation ────────────────────────────────────────── */
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .header__nav-link {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .header__nav-link:hover {
+    color: var(--color-gold, #D9A123);
+  }
+
+  /* ── Icons ─────────────────────────────────────────────── */
+  .header__icons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .header__icon-btn {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    cursor: pointer;
   }
-  header a sup {
+
+  .header__icon-btn:hover {
+    color: var(--color-gold, #D9A123);
+  }
+
+  .header__icon-btn svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: currentColor;
+    stroke: currentColor;
+    display: block;
+  }
+
+  /* Warenkorb-Badge */
+  .header__cart-count {
     position: absolute;
-    left: 100%;
-    overflow: hidden;
-    max-width: var(--page-margin);
+    top: 0;
+    right: 0;
+    min-width: 1rem;
+    height: 1rem;
+    padding: 0 3px;
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1rem;
+    text-align: center;
+    background: var(--color-gold, #D9A123);
+    color: var(--color-midnight, #09192D);
+    border-radius: 9999px;
   }
-  header svg {
-    width: 2rem;
+
+  /* ── Mobile ────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .header__nav {
+      display: none;
+    }
   }
-  header .header__menu,
-  header .header__icons {
-    display: flex;
-    gap: 1rem;
+
+  @media (max-width: 480px) {
+    .site-header__inner {
+      padding-inline: 1.25rem;
+    }
   }
+
 {% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    var header = document.getElementById('site-header');
+    if (!header) return;
+
+    // Transparent bis 80px gescrollt (ca. erste 10vh)
+    var threshold = 80;
+
+    function update() {
+      if (window.scrollY > threshold) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
   "name": "t:general.header",
   "settings": [
     {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo-Bild",
+      "info": "Weisses PNG auf transparentem Hintergrund empfohlen"
+    },
+    {
+      "type": "text",
+      "id": "logo_tagline",
+      "label": "Tagline unter Logo",
+      "default": "KAKAO & CO.",
+      "info": "Nur sichtbar wenn kein Logo-Bild hochgeladen ist"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:labels.menu",
+      "default": "main-menu"
     },
     {
       "type": "link_list",

@@ -1,142 +1,232 @@
-{% style %}
-  #shopify-section-{{ section.id }} .collection-grid__grid {
-    grid-template-columns: repeat({{ section.settings.columns }}, 1fr);
-  }
-{% endstyle %}
+{%- assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0 -%}
 
-<div class="collection-grid">
+<style>
+  #shopify-section-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background-color: {{ section.settings.overlay_color | default: '#09192D' }};
+  }
+
+  #shopify-section-{{ section.id }} .cg-bg {
+    grid-column: 1 / -1;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  #shopify-section-{{ section.id }} .cg-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .cg-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  #shopify-section-{{ section.id }} .cg-inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    padding-block: var(--section-py, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .cg-heading {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-h2, clamp(1.75rem, 2.5vw, 2.375rem));
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: #fff;
+    margin: 0 0 1rem;
+    max-width: 22ch;
+  }
+
+  #shopify-section-{{ section.id }} .cg-subheading {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-lg, 1.0625rem);
+    color: rgba(255,255,255,0.6);
+    margin: 0 0 3.5rem;
+    max-width: 52ch;
+  }
+
+  #shopify-section-{{ section.id }} .cg-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns | default: 4 }}, 1fr);
+    gap: 2.5rem 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .cg-item-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    gap: 1.25rem;
+  }
+
+  #shopify-section-{{ section.id }} .cg-media {
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .cg-media img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,0.45));
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94),
+                filter 0.4s ease;
+  }
+
+  #shopify-section-{{ section.id }} .cg-item-link:hover .cg-media img {
+    transform: translateY(-10px);
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.55));
+  }
+
+  #shopify-section-{{ section.id }} .cg-placeholder {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.15;
+  }
+
+  #shopify-section-{{ section.id }} .cg-placeholder svg {
+    height: 100%;
+    width: auto;
+    fill: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .cg-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .cg-title {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-h3, clamp(1.375rem, 2vw, 1.75rem));
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+    transition: color 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .cg-item-link:hover .cg-title {
+    color: #D9A123;
+  }
+
+  #shopify-section-{{ section.id }} .cg-text {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  @media (max-width: 900px) {
+    #shopify-section-{{ section.id }} .cg-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #shopify-section-{{ section.id }} .cg-media img,
+    #shopify-section-{{ section.id }} .cg-placeholder {
+      height: 200px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #shopify-section-{{ section.id }} .cg-grid {
+      gap: 1.5rem 1rem;
+    }
+    #shopify-section-{{ section.id }} .cg-media img,
+    #shopify-section-{{ section.id }} .cg-placeholder {
+      height: 140px;
+    }
+  }
+</style>
+
+{%- comment -%}── Hintergrundbild ──{%- endcomment -%}
+<div class="cg-bg" aria-hidden="true">
+  {%- if section.settings.bg_image != blank -%}
+    {{- section.settings.bg_image | image_url: width: 2400 | image_tag: loading: 'lazy', alt: '' -}}
+  {%- endif -%}
+</div>
+
+<div
+  class="cg-overlay"
+  style="background-color:{{ section.settings.overlay_color }};opacity:{{ overlay_opacity }};"
+  aria-hidden="true"
+></div>
+
+<div class="cg-inner">
+
   {%- if section.settings.heading != blank -%}
-    <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+    <h2 class="cg-heading">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+
+  {%- if section.settings.subheading != blank -%}
+    <p class="cg-subheading">{{ section.settings.subheading | escape }}</p>
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
-    <ul class="collection-grid__grid" role="list">
+    <ul class="cg-grid" role="list">
       {%- for block in section.blocks -%}
-        {%- assign collection = collections[block.settings.collection] -%}
-        <li class="collection-grid__item" {{ block.shopify_attributes }}>
-          <a class="collection-grid__link" href="{{ collection.url }}">
-            <div class="collection-grid__media">
-              {%- if collection.featured_image != blank -%}
-                {{- collection.featured_image
-                  | image_url: width: 800
+        {%- assign col = collections[block.settings.collection] -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="cg-item-link" href="{{ col.url | default: '#' }}">
+
+            <div class="cg-media">
+              {%- if col.featured_image != blank -%}
+                {{- col.featured_image
+                  | image_url: width: 600
                   | image_tag:
                     loading: 'lazy',
-                    alt: collection.featured_image.alt | default: collection.title | escape
+                    alt: col.featured_image.alt | default: col.title | escape
                 -}}
               {%- else -%}
-                {{ 'collection-1' | placeholder_svg_tag }}
+                <div class="cg-placeholder">{{ 'collection-1' | placeholder_svg_tag }}</div>
               {%- endif -%}
             </div>
-            <div class="collection-grid__overlay" aria-hidden="true"></div>
-            <h3 class="collection-grid__title">{{ collection.title | escape }}</h3>
+
+            <div class="cg-body">
+              <h3 class="cg-title">
+                {{- block.settings.label | default: col.title | escape -}}
+              </h3>
+              {%- if block.settings.text != blank -%}
+                <p class="cg-text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+
           </a>
         </li>
       {%- endfor -%}
     </ul>
   {%- endif -%}
+
 </div>
-
-{% stylesheet %}
-  .collection-grid {
-    padding: 4rem 0;
-  }
-
-  .collection-grid__grid {
-    display: grid;
-    gap: 1.5rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .collection-grid__item {
-    position: relative;
-  }
-
-  .collection-grid__link {
-    display: block;
-    position: relative;
-    overflow: hidden;
-    border-radius: 4px;
-    text-decoration: none;
-    color: #ffffff;
-  }
-
-  .collection-grid__media {
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-  }
-
-  .collection-grid__media img,
-  .collection-grid__media svg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .collection-grid__link:hover .collection-grid__media img {
-    transform: scale(1.04);
-  }
-
-  .collection-grid__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%);
-    transition: opacity 0.3s ease;
-  }
-
-  .collection-grid__link:hover .collection-grid__overlay {
-    opacity: 0.8;
-  }
-
-  .collection-grid__title {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 1.25rem;
-    right: 1.25rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0;
-  }
-
-  @media (max-width: 768px) {
-    .collection-grid__grid {
-      grid-template-columns: repeat(2, 1fr) !important;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .collection-grid__grid {
-      grid-template-columns: 1fr !important;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
   "name": "Kategorie-Grid",
   "tag": "section",
-  "settings": [
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Überschrift",
-      "default": "Unsere Kategorien"
-    },
-    {
-      "type": "select",
-      "id": "columns",
-      "label": "Spalten",
-      "options": [
-        { "value": "2", "label": "2" },
-        { "value": "3", "label": "3" },
-        { "value": "4", "label": "4" }
-      ],
-      "default": "3"
-    }
-  ],
   "blocks": [
     {
       "type": "collection_item",
@@ -146,8 +236,79 @@
           "type": "collection",
           "id": "collection",
           "label": "Kollektion"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Titel (überschreibt Collection-Name)",
+          "info": "Leer lassen für automatischen Collection-Namen"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Beschreibung",
+          "default": "Kakaomasse für Zeremonien und mehr"
         }
       ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hintergrund"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Hintergrundbild",
+      "info": "Ohne Bild: dunkles Midnight-Blau"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Hintergrundfarbe",
+      "default": "#09192D"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay-Stärke",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift (H2)",
+      "default": "Entdecke was das Beste Ecuadors dir zu bieten hat"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Unterüberschrift",
+      "info": "Optional"
+    },
+    {
+      "type": "header",
+      "content": "Raster"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Spalten (Desktop)",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
     }
   ],
   "presets": [

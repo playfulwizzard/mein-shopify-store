@@ -1,0 +1,123 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rituale_hero": {
+      "type": "ceremony-hero",
+      "settings": {
+        "heading": "Kakao Rituale",
+        "intro": "<p>Rituale sind so individuell wie die Menschen, die sie gestalten. Auf dieser Seite geben wir dir Impulse, wie du dein eigenes Kakaoritual vertiefen kannst – zeitlich, mit kleinen Hilfsmitteln oder ganz in Stille. Wie du deinen Ritualkakao zubereitest.</p>",
+        "image": "shopify://shop_images/header-ritual.webp"
+      }
+    },
+    "rituale_rhythmus": {
+      "type": "ceremony-intro",
+      "settings": {
+        "heading": "Deine Zeit, dein Rhythmus",
+        "text": "<p>Ein Ritual kann morgens den Tag eröffnen, nachmittags eine bewusste Unterbrechung sein oder abends den Tag ausklingen lassen. Manche verbinden ihr Ritual mit besonderen Anlässen – einem Neumond, einem Jahreswechsel, dem Beginn einer Reise. Wichtig ist nicht der Zeitpunkt, sondern die Aufmerksamkeit, die du ihm gibst.</p>",
+        "background_color": "#09192d",
+        "text_color": "#fefcfa"
+      }
+    },
+    "rituale_impulse": {
+      "type": "text-bullets",
+      "blocks": {
+        "i1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Drei Fragen für dein Notizbuch: Was möchte ich heute loslassen? Wofür bin ich dankbar? Welche Intention begleitet mich?"
+          }
+        },
+        "i2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Eine kurze Atemübung vor dem ersten Schluck"
+          }
+        },
+        "i3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Stille oder Musik – beides hat seinen Platz"
+          }
+        },
+        "i4": {
+          "type": "bullet",
+          "settings": {
+            "text": "Ritual zu zweit oder in der Gruppe: Intentionen laut aussprechen oder einfach gemeinsam schweigen"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "background_color": "#fefcfa",
+        "text_color": "#333333",
+        "display_heading": "Impulse für dein Ritual",
+        "image": "shopify://shop_images/20226-06-Herencia-184.webp",
+        "image_position": "left",
+        "mobile_image_position": "above",
+        "heading": "Kleine Hilfsmittel für die Praxis",
+        "intro": ""
+      }
+    },
+    "rituale_produkte": {
+      "type": "product-picks",
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "product": "kraftkrate-lowe"
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "product": "kraftkarte-fuchs"
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "product": "kraftkarte-bar"
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "product": "zeremonieller-kakao"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "overline": "FÜR DEIN RITUAL",
+        "heading": "Passende Produkte",
+        "text": "<p>Manche begleiten ihr Ritual mit einer Tierkraftkarte – die Karten zeigen Tiere aus dem Lebensraum, in dem unser Kakao wächst, etwa Jaguar oder Kolibri. Sie geben keine Antworten vor, sondern laden dazu ein, eine Frage aus einer anderen Perspektive zu betrachten.</p><p>Für den Kakao selbst eignet sich reine Kakaomasse ohne Zusätze am besten – sie lässt sich mit Gewürzen wie Zimt, Kardamom oder einer Prise Chili variieren, warm oder kalt zubereiten.</p>",
+        "columns": "4",
+        "show_price": true
+      }
+    }
+  },
+  "order": [
+    "rituale_hero",
+    "rituale_rhythmus",
+    "rituale_impulse",
+    "rituale_produkte"
+  ]
+}

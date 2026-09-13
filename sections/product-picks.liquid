@@ -1,0 +1,263 @@
+{%- comment -%}
+  Produktvorschau: Überschrift + Fließtext, darunter eine handverlesene
+  Reihe von Produkten (ein Block = ein Produkt-Picker) — für Fälle, in
+  denen die passenden Produkte nicht alle in derselben Kollektion liegen
+  (anders als featured-products.liquid, das eine ganze Kollektion lädt).
+  Kartenstil/CSS-Klassen an featured-products.liquid angelehnt, damit
+  beide Produkt-Raster gleich aussehen. Reine Verlinkung, kein
+  Warenkorb-Button (wie im Vorbild).
+{%- endcomment -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .product-picks__grid {
+    grid-template-columns: repeat({{ section.settings.columns }}, 1fr);
+  }
+{% endstyle %}
+
+{%- assign product_blocks = section.blocks | where: 'type', 'product' -%}
+
+<div class="product-picks">
+  <div class="product-picks__header">
+    {%- if section.settings.overline != blank -%}
+      <p class="product-picks__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="product-picks__heading" data-reveal="fade-up" data-reveal-delay="0.06">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="product-picks__text rte" data-reveal="fade-up" data-reveal-delay="0.12">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if product_blocks.size > 0 -%}
+    <ul class="product-picks__grid" role="list">
+      {%- for block in product_blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- assign d = forloop.index0 | at_most: 7 -%}
+        <li class="product-picks__item" data-reveal="stagger" data-reveal-delay="{{ d | times: 0.1 }}" {{ block.shopify_attributes }}>
+          <a class="product-picks__link" href="{{ p.url | default: '#' }}">
+            <div class="product-picks__media">
+              {%- if p.featured_image != blank -%}
+                {{- p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: p.featured_image.alt | default: p.title | escape -}}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="product-picks__info">
+              <h3 class="product-picks__title">{{ p.title | default: 'Produkt wählen' | escape }}</h3>
+              {%- if section.settings.show_price and p != blank -%}
+                <p class="product-picks__price">
+                  {%- if p.compare_at_price > p.price -%}
+                    <span class="product-picks__price--compare">{{ p.compare_at_price | money }}</span>
+                  {%- endif -%}
+                  <span>{{ p.price | money }}</span>
+                </p>
+              {%- endif -%}
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <p class="product-picks__empty">Noch keine Produkte ausgewählt — im Theme-Editor über „Block hinzufügen" Produkte einfügen.</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+
+.product-picks {
+  padding: var(--section-py, 4rem) var(--page-margin, 20px);
+  max-width: var(--page-width, 90rem);
+  margin-inline: auto;
+}
+
+.product-picks__header {
+  max-width: 40rem;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+
+.product-picks__overline {
+  font-family: var(--font-body);
+  font-size: var(--type-overline);
+  font-weight: 400;
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.product-picks__heading {
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  margin: 0 0 var(--space-md);
+}
+
+.product-picks__text.rte p {
+  font-family: var(--font-body);
+  font-size: var(--type-body-lg);
+  font-weight: 300;
+  line-height: var(--lh-body);
+  opacity: 0.8;
+  margin: 0;
+}
+
+.product-picks__text.rte p + p {
+  margin-top: var(--space-sm);
+}
+
+/* ── Produkt-Raster (Stil wie featured-products.liquid) ─── */
+.product-picks__grid {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-picks__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-picks__media {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #f9f5f0;
+}
+
+.product-picks__media img,
+.product-picks__media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-picks__link:hover .product-picks__media img {
+  transform: scale(1.03);
+}
+
+.product-picks__info {
+  padding: 0.875rem 0 0;
+}
+
+.product-picks__title {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  line-height: 1.4;
+}
+
+.product-picks__price {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.product-picks__price--compare {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.product-picks__empty {
+  opacity: 0.6;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+@media (max-width: 768px) {
+  .product-picks__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-picks__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Produktvorschau",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Passende Produkte"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Fließtext",
+      "info": "Leer lassen um auszublenden"
+    },
+    {
+      "type": "header",
+      "content": "Raster"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Spalten",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Preis anzeigen",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Produkt",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Produktvorschau",
+      "category": "Text",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

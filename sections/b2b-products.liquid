@@ -1,0 +1,400 @@
+{%- comment -%}
+  B2B-Sortiment: Produktraster im gleichen visuellen Stil wie die
+  Kollektionsseite (coll-grid__* in collection.liquid), aber ohne
+  Warenkorb-Funktion. Merchant wählt Produkte direkt über den nativen
+  "product"-Picker im Editor aus (echte Produktdaten: Bild, Titel, Typ).
+  Statt Preis/"In den Warenkorb" gibt es überall einen Link
+  "Preis auf Anfrage", der zur Anfrage-Formular-Section weiter unten
+  auf der Seite springt (Anchor-ID über `form_anchor` konfigurierbar —
+  muss mit der ID der Formular-Section übereinstimmen).
+{%- endcomment -%}
+
+{%- assign sec = section.id -%}
+{%- assign form_href = '#' | append: section.settings.form_anchor -%}
+
+<style>
+  #shopify-section-{{ sec }} .b2bp {
+    background-color: {{ section.settings.background_color }};
+    padding-block: var(--section-py, 5rem);
+  }
+
+  #shopify-section-{{ sec }} .b2bp__inner {
+    max-width: var(--page-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+  }
+
+  #shopify-section-{{ sec }} .b2bp__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__overline {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-overline, 0.6875rem);
+    font-weight: 400;
+    letter-spacing: var(--ls-overline, 0.12em);
+    text-transform: uppercase;
+    color: var(--color-gold, #D9A123);
+    margin: 0 0 0.75rem;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__heading {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-h2, clamp(2.5rem, 2vw + 2rem, 2.75rem));
+    font-weight: 500;
+    line-height: var(--lh-heading, 1.1);
+    letter-spacing: var(--ls-heading, -0.005em);
+    color: var(--color-midnight, #09192D);
+    margin: 0;
+    max-width: 26ch;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--cta-padding, 0.625rem 1.25rem);
+    text-decoration: none;
+    font-family: var(--font-body, Inter, sans-serif);
+    font-weight: 600;
+    font-size: var(--type-cta, 1.25rem);
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--color-midnight, #09192D);
+    color: #fff;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__cta:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  /* ── Produkt-Grid ──────────────────────────────────────── */
+  #shopify-section-{{ sec }} .b2bp__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns | default: 4 }}, 1fr);
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ── Produktkarte (Stil identisch zur Kollektionsseite) ── */
+  #shopify-section-{{ sec }} .b2bp__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--color-foreground, #333);
+  }
+
+  #shopify-section-{{ sec }} .b2bp__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__card:hover .b2bp__img {
+    transform: scale(1.03);
+  }
+
+  #shopify-section-{{ sec }} .b2bp__img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-midnight, #09192D);
+    opacity: 0.9;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__badge {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.25rem;
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-midnight, #09192D);
+    background-color: var(--color-gold, #D9A123);
+    line-height: 1.4;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__type {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    color: rgba(0, 0, 0, 0.5);
+    margin: 0;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__name {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0;
+    color: var(--color-midnight, #09192D);
+  }
+
+  #shopify-section-{{ sec }} .b2bp__request-cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    padding: 0.4rem 1rem;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: var(--type-body-sm, 0.8125rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-pill, 9999px);
+    border: 1.5px solid var(--color-midnight, #09192D);
+    background: transparent;
+    color: var(--color-midnight, #09192D);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__request-cta:hover {
+    background-color: var(--color-midnight, #09192D);
+    color: #fff;
+  }
+
+  #shopify-section-{{ sec }} .b2bp__empty {
+    opacity: 0.6;
+  }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    #shopify-section-{{ sec }} .b2bp__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    #shopify-section-{{ sec }} .b2bp__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<div class="b2bp full-width" id="{{ section.settings.anchor_id | default: 'b2b-sortiment' }}">
+  <div class="b2bp__inner">
+
+    <div class="b2bp__header">
+      <div>
+        {%- if section.settings.overline != blank -%}
+          <p class="b2bp__overline" data-reveal="fade-up">{{ section.settings.overline | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="b2bp__heading" data-reveal="fade-up" data-reveal-delay="0.08">{{ section.settings.heading | newline_to_br }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.cta_label != blank -%}
+        <a class="b2bp__cta" href="{{ form_href }}" data-reveal="fade-up" data-reveal-delay="0.16">
+          {{- section.settings.cta_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- assign product_blocks = section.blocks | where: 'type', 'product_card' -%}
+    {%- if product_blocks.size > 0 -%}
+      <ul class="b2bp__grid" role="list">
+        {%- for block in product_blocks -%}
+          {%- assign p = block.settings.product -%}
+          <li class="b2bp__card" {{ block.shopify_attributes }}>
+
+            <a class="b2bp__link" href="{{ p.url | default: '#' }}">
+              <div class="b2bp__media">
+                {%- if p.featured_image != blank -%}
+                  {{- p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'b2bp__img', alt: p.featured_image.alt | default: p.title | escape -}}
+                {%- else -%}
+                  <div class="b2bp__img-placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'b2bp__img-placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.badge_label != blank -%}
+                  <span class="b2bp__badge">{{ block.settings.badge_label | escape }}</span>
+                {%- endif -%}
+              </div>
+            </a>
+
+            <div class="b2bp__body">
+              {%- assign subtitle = block.settings.subtitle | default: p.type -%}
+              {%- if subtitle != blank -%}
+                <p class="b2bp__type">{{ subtitle | escape }}</p>
+              {%- endif -%}
+
+              <a class="b2bp__link" href="{{ p.url | default: '#' }}">
+                <h3 class="b2bp__name">{{ p.title | default: 'Produkt wählen' | escape }}</h3>
+              </a>
+
+              <a class="b2bp__request-cta" href="{{ form_href }}">
+                {{- block.settings.price_label | default: 'Preis auf Anfrage' | escape -}}
+              </a>
+            </div>
+
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="b2bp__empty">Noch keine Produkte ausgewählt — im Theme-Editor über „Block hinzufügen“ Produkte aus dem Sortiment einfügen.</p>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "B2B – Sortiment",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Hintergrundfarbe",
+      "default": "#FEFCFA"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor-ID dieser Section",
+      "default": "b2b-sortiment",
+      "info": "Für Sprunglinks, z.B. vom \"Sortiment ansehen\"-Button im Hero"
+    },
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "DAS SORTIMENT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Vollständige Produktlinie\nfür den B2B-Bezug",
+      "info": "Zeilenumbruch für zweizeilige Darstellung"
+    },
+    {
+      "type": "header",
+      "content": "Anfrage-Button (oben rechts)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button-Text",
+      "default": "Preisliste auf Anfrage"
+    },
+    {
+      "type": "header",
+      "content": "Anfrage-Formular"
+    },
+    {
+      "type": "text",
+      "id": "form_anchor",
+      "label": "Anchor-ID der Formular-Section",
+      "default": "b2b-anfrage-formular",
+      "info": "Alle „Preis auf Anfrage“-Links auf dieser Seite springen zu dieser ID. Muss mit der ID übereinstimmen, die später der Kontaktformular-Section (weiter unten auf der Seite) gegeben wird."
+    },
+    {
+      "type": "header",
+      "content": "Raster"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Spalten (Desktop)",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Produkt",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt",
+          "info": "Bild, Titel und Warengruppe werden automatisch aus dem Produkt übernommen. Es wird kein Warenkorb-Button angezeigt."
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Badge (optional)",
+          "info": "z.B. KERNPRODUKT, NEU, SAISONAL — leer lassen für kein Badge"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Untertitel (überschreibt Warengruppe)",
+          "info": "Leer lassen für automatische Warengruppe des Produkts"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Button-Text",
+          "default": "Preis auf Anfrage"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "B2B – Sortiment",
+      "category": "B2B",
+      "blocks": [
+        { "type": "product_card", "settings": { "badge_label": "Kernprodukt" } },
+        { "type": "product_card" },
+        { "type": "product_card" },
+        { "type": "product_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}
