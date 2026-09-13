@@ -53,8 +53,18 @@ git checkout feature/mein-feature
 shopify theme dev --store=lachocolatera-test.myshopify.com
 ```
 
-Theme-Vorschau: `https://lachocolatera-test.myshopify.com/?preview_theme_id=198718816586`
-Theme-Editor: `https://lachocolatera-test.myshopify.com/admin/themes/198718816586/editor`
+`shopify theme dev` startet einen lokalen Hot-Reload-Server auf einem **Development-Theme**, das an diesen Rechner gebunden ist (Theme-ID lokal in `.shopify/`, nicht versioniert). Änderungen werden dabei **nie automatisch live** gepusht.
+
+### Aktuelle Themes in der Library (Stand 2026-09-13)
+
+| Rolle | Name | ID | Link |
+|---|---|---|---|
+| live | La Chocolatera Dev | `199437320522` | https://lachocolatera-test.myshopify.com/ |
+| unpublished (Rollback-Option) | Horizon | `198718095690` | https://lachocolatera-test.myshopify.com/?preview_theme_id=198718095690 |
+
+⚠️ Das La-Chocolatera-Design ist seit 2026-09-13 live. Rollback bei Problemen: `shopify theme publish --theme=198718095690` (Horizon bleibt als unveröffentlichtes Theme erhalten, nichts wurde gelöscht).
+
+⚠️ Wichtig: Auf dem Live-/vormaligen Staging-Theme werden Inhalte teils direkt im Shopify-Editor gepflegt (Produkte, Texte, Bilder). Vor jedem erneuten `shopify theme push` **immer zuerst `shopify theme pull --theme=199437320522`** ausführen, um diese Online-Änderungen lokal nachzuziehen — sonst werden sie beim Push überschrieben.
 
 ## Theme-Struktur
 
